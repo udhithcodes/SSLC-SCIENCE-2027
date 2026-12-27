@@ -49,5 +49,6 @@ def health_check():
     return {
         "status": "ok",
         "service": settings.app_name,
+        "database_dialect": engine.dialect.name,
         "supabase_configured": settings.supabase_configured,
     }

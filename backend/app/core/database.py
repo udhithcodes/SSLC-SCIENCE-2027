@@ -10,8 +10,8 @@ class Base(DeclarativeBase):
 
 def _build_engine():
     settings = get_settings()
-    url = settings.database_url.strip()
-    # Normalize postgres:// to postgresql+psycopg2:// for SQLAlchemy 2.0
+    url = settings.resolved_database_url
+    # Normalize postgres:// to postgresql+psycopg2:// for SQLAlchemy 2.0 (Neon / Supabase)
     if url.startswith("postgres://"):
         url = url.replace("postgres://", "postgresql+psycopg2://", 1)
     elif url.startswith("postgresql://") and "+psycopg2" not in url and "+asyncpg" not in url:
@@ -23,6 +23,7 @@ def _build_engine():
         url,
         connect_args=connect_args,
         pool_pre_ping=not is_sqlite,
+        pool_recycle=300 if not is_sqlite else -1,
         future=True,
     )
     if is_sqlite:
