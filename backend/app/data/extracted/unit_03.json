@@ -1,0 +1,2303 @@
+{
+  "unit_number": 3,
+  "unit_title": "Thermal Physics",
+  "subject": "Physics",
+  "pdf_file": "Namma Kalvi 10th Science Full Guide – Don Science Guide (Full Guide with Unit Question Papers and Creative Questions) – Physics Guide (Unit 1 to 3) – English Medium MAT.NO. 218802.pdf",
+  "page_range": [
+    56,
+    77
+  ],
+  "notes": {
+    "points_to_remember": [],
+    "formulae": [],
+    "mind_map_page": null
+  },
+  "questions": [
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The value of universal gas constant",
+      "options": [
+        {
+          "label": "a",
+          "text": "3.81 mol-1 K-1"
+        },
+        {
+          "label": "b",
+          "text": "8.03 mol-' K-1"
+        },
+        {
+          "label": "c",
+          "text": "1.38 mol- K-1"
+        },
+        {
+          "label": "d",
+          "text": "8.31 ] mol-1 K-1"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) 8.31 ] mol-' K-1",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "If a substance is heated or cooled, the change in mass of that substance is",
+      "options": [
+        {
+          "label": "a",
+          "text": "positive"
+        },
+        {
+          "label": "b",
+          "text": "negative"
+        },
+        {
+          "label": "c",
+          "text": "zero"
+        },
+        {
+          "label": "d",
+          "text": "none of the above"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "c Zero",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "If a substance is heated or cooled, the linear expansion occurs along the axis of",
+      "options": [
+        {
+          "label": "a",
+          "text": "Xor -X"
+        },
+        {
+          "label": "b",
+          "text": "Y or -Y"
+        },
+        {
+          "label": "c",
+          "text": "both a and b"
+        },
+        {
+          "label": "d",
+          "text": "a or b"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) a or b",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Temperature is the average _of the molecules of a substance difference in TE and P.E difference in K.E and T.E",
+      "options": [
+        {
+          "label": "a",
+          "text": "difference in K.E and P.E"
+        },
+        {
+          "label": "b",
+          "text": "sum of P.E and K.E"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) difference in T.E and P.E",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "In the Given diagram, the possible direction of heat energy transformation is 303 K 304 K 305 K C a) A < B, A < C, B + C A→B, A<C, B→C",
+      "options": [
+        {
+          "label": "b",
+          "text": "AB, AC, B→C"
+        },
+        {
+          "label": "c",
+          "text": "."
+        },
+        {
+          "label": "d",
+          "text": "A«B, A→C, B+C"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) A ‹ B, A « C, B < C",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The value of Avogadro number _***",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "6.023x 1023",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The temperature and heat are _ quantities.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Scalar",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "One calorie is the amount of heat energy required to raise the temperature of of water through",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "1 gram, 1° C",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "4",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "According to Boyle's law, the shape of the graph between pressure and reciprocal of volume is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Straight line",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "For a given heat in liquid, the apparent expansion is more than that of real expansion. * * For a given heat in liquid, the real expansion is more than that of apparent expansion.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Thermal energy always flows from a system at higher temperature to a system at lower temperature.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "According to Charle's law, at constant pressure, the temperature is inversely proportional to volume.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nAccording to Charle's law at constant pressure, the temperature is directly proportional\nto volume.",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Match the Following",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "1) Linear expansion a) change in volume 2) Superficial expansion b) hot body to cold body 3) Cubical expansion c) 1.381 × 10-23 JK-1 4) Heat transformation d) change in length 5) Boltzmann constant - e) change in area",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "c) Both assertion and reason false.",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Assertion: There is no effect on other end when one end of the rod is only heated. Reason: Heat always flows from a region of lower temperature to higher temperature of the rod.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "Ans: (c) Both assertion and reason false",
+      "original_number": "2",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: Gas is highly compressible than solid and liquid Reason: Interatomic or intermolecular distance in the gas is comparably high.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "(a) Both the assertion and the reason are true and the reason is the correct explanation\nof the assertion.\nVI. Answer in briefly",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "Ans: (c) Both assertion and reason false",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define one calorie. * One calorie is defined as the amount of heat energy required to raise the temperature of 1 gram of water through 1° C.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "Ans: (c) Both assertion and reason false",
+      "original_number": "2",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Distinguish between linear, superficial and cubical expansion. * Linear Expansion Superficial Expansion Cubical Expansion When a body is heated or If there is an increase in the If there is an increase in the cooled, the length of the area of a solid object due to volume of a solid due to body changed due to change heating, then the expansion heating, then the expansion is in its temperature, then the is called as superficial called as cubical expansion. expansion is called as linear expansion. expansion. The ratio of increase in length The ratio of the increase The ratio of the increase of the body per degree rise in in ratio of the body per in volume of the water of temperature is called as the degree rise in temperature the body per degree rise co-efficient of linear to its unit area is called as in temperature to its unit expansion. co-efficient of superficial volume is called as co-efficient expansion. of cubical expansion. This is otherwise called as This is otherwise called as This is otherwise called as longitudinal expansion. Areal expansion. volumetric expansion.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "Ans: (c) Both assertion and reason false",
+      "original_number": "3",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "What is co-efficient of cubical expansion? • The ratio of the increase in volume of the body per degree rise in temperature to its unit volume is called as co-efficient of cubical expansion. • SI unit - K-1. • Co - efficient of cubical expansion can be expressed as AV = 0, AT",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "Ans: (c) Both assertion and reason false",
+      "original_number": "4",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "State Boyle's law When the temperature of a gas is kept constant, the volume of the fixed mass of the gas is inversely proportional to its pressure.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "Ans: (c) Both assertion and reason false",
+      "original_number": "5",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "State-the law of volume Charless law is otherwise called as the law of volume. It states that when the pressure of gas is kept constant, the volume of the gas is directly proportional to the temperature of the gas.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "Ans: (c) Both assertion and reason false",
+      "original_number": "6",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Distinguish between ideal gas and real gas. * * Ideal gas Real gas If the atoms or molecules of a gas do If the molecules or atoms of a gases interact not interact with each other, then the with each other with a definite amount of gas is said to be ideal gas. intermolecular or interatomic force of attraction, then the gases are said to be real gases.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "Ans: (c) Both assertion and reason false",
+      "original_number": "7",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "What is co-efficient of real expansion? • Co-efficient of real-expansion is defined as the ratio of the true rise in the volume of the liquid per degree rise in temperature to its unit volume. • Its SI unit is K-1",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 62,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "Ans: (c) Both assertion and reason false",
+      "original_number": "8",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "What is co-efficient of apparent expansion? • Co-efficient of apparent expansion is defined as the ratio of the apparent rise in the volume of the liquid per degree rise in temperature to its volume. • Its SI unit is K-1",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 62,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Numerical problems:",
+      "original_number": "1",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Find the final temperature of a copper rod. Whose area of cross section changes from 10 m? to 11 m? due to heating. The copper rod is initially kept at 90 K. (Co-efficient of superficial expansion is 0.0021/K)",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Solution:\nGiven:\nДА = 11m? -10 m₴ = 1 m?\nFormula used:\nДА\nT, = 90 K\nAo\n\"A = 0.0021/K\nТ2 = ?\n= ад ДТ\n1m\n10m\n= 0.0021 [T2 -90]\n0.1 = 0.0021 [T2 - 90] =\n0.1\n0.0021\n+90 = 12\nT2 = 137.61 K\nSo the final temperature of a copper rod is 137.61 K",
+      "pdf_page": 62,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Numerical problems:",
+      "original_number": "2",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Calculate the co-efficient of cubical expansion of a zinc bar. Whose volume is increased 0.25 m' from 0.3 m' due to the change in its temperature of 50 K. Solution: Given: Formula used: Change in volume (AV) = 0.25 m3 Co-efficient of Original volume (Vo) = 0.3 m' cubical expansion Change in Temperature AT = 50 K AV av = × AT av = ?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "AV\n0.25\n= ayAT =\n0.3\n= ay x 50\nav =\n0.05\n0.25 × 50\n- = 0.0167K*\nCo-efficient of cubical expansion of Zinc bar 0.0167 K",
+      "pdf_page": 62,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer in detail",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Derive the ideal gas equation. • The ideal gas equation is an equation, which relates to all the properties of an ideal gas. • An ideal gas obeys Boyle's law and Charles' law and Avogadro's law. • According to Boyle's law, PV = constant --(1) • According to Charles's law, V/T = constant ----- (2) • According to Avogadro's law, V/n = constant -----(3) After combining equations (1), (2) and (3), you can get the following equation. PV/nT = constant -----(4) The above relation is called the combined law of gases. • If you consider a gas, which contains y moles of the gas, the number of atoms contained will be equal to u times the Avogadro number, Na• i.e. n = uNA• -----(5) Using equation (5), equation (4) can be written as PV/ uN/T = constant The value of the constant in the above equation is taken to be kg, which is called as Boltzmann constant (1.38 × 10-23 JK-1). Hence, we have the following equation: PV/ UNAT = kB PV = uNA Kg T Here, uNAk = R, which is termed as universal gas constant whose value is 8.31 ] mol ' K-1. PV = RT - (6) Ideal gas equation is also called as equation of state because it gives the relation between the state variables and it is used to describe the state of any gas. 2. Explain the experiment of measuring the real and apparent expansion of a liquid with a neat diagram. Aim: To measure real and aparent expansion of liquid. Apparatus Required: Round bottomed flask, a narrow glass tube with a scale, burner. Procedure: • The liquid whose real and apparent expansion is to be determined is poured in a container up to a level. • Mark this level as L,• • Now, heat the container and the liquid using a burner. • Initially, the container receives the thermal energy and it expands. • As a result, the volume of the liquid appears to have reduced. • Mark this reduced level of liquid as Lz• • On further heating, the thermal energy supplied to the liquid through the container results in the expansion of the liquid. • Hence, the level of liquid rises to Lz: • Now, the difference between the levels L, and L is called as apparent expansion. Apparent expansion = Lz - L,• • The difference between the levels L, and L is called real expansion. Real expansion = L3 - Lz• Result: • The real expansion is always more than that of apparent expansion. Real Expansion Apparent Real and apparent expansion of liquid",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 63,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IX. Higher Order Thinking Skills (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "If you keep ice at 0° C and water at 0°C in either of your hands, in which hand you will feel more chillness? Why?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• 0°C ice is colder than water.\n• This can be explained in terms of the latent heat of fusion (336 kJ) which is required to\nconvert ice at 0°C to water at 0°C.\n• In simpler terms water at 0°C has higher heat content than ice at the same temperature.\n• Thus we conclude ice at 0°C is colder.",
+      "pdf_page": 64,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Temperature is the",
+      "options": [
+        {
+          "label": "a",
+          "text": "average kinetic energy of the molecules"
+        },
+        {
+          "label": "b",
+          "text": "average potential energy of the molecules."
+        },
+        {
+          "label": "c",
+          "text": "total energy of the molecules."
+        },
+        {
+          "label": "d",
+          "text": "none of the above"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) average kinetic energy theory of the molecules",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The absolute scale of temperature of a body is * 100 K",
+      "options": [
+        {
+          "label": "a",
+          "text": "1K"
+        },
+        {
+          "label": "b",
+          "text": "0K"
+        },
+        {
+          "label": "d",
+          "text": "None"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) 0K",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Two or more physical system or bodies are said to be in equilibrium",
+      "options": [
+        {
+          "label": "a",
+          "text": "if there is a flow of thermal energy between the systems."
+        },
+        {
+          "label": "b",
+          "text": "if there is no net flow of thermal energy between the systems"
+        },
+        {
+          "label": "c",
+          "text": "if there may or may not be a flow of thermal energy between the systems."
+        },
+        {
+          "label": "d",
+          "text": "None of the above"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) thermal energy between the",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Unit of heat energy i Celsius",
+      "options": [
+        {
+          "label": "a",
+          "text": "Kelvin"
+        },
+        {
+          "label": "b",
+          "text": "Calorie"
+        },
+        {
+          "label": "d",
+          "text": "Fahrenheit"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) calorie",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "When a body is heated or cooled",
+      "options": [
+        {
+          "label": "a",
+          "text": "the mass of the system is also altered"
+        },
+        {
+          "label": "b",
+          "text": "the mass of the system is not altered"
+        },
+        {
+          "label": "c",
+          "text": "the mass of the system may or may not be altered"
+        },
+        {
+          "label": "d",
+          "text": "none of the above"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) the mass of the system is not altered",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "6",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "For any exchange of heat",
+      "options": [
+        {
+          "label": "a",
+          "text": "heat gained by the cold system is equal to the heat lost by the hot system."
+        },
+        {
+          "label": "b",
+          "text": "heat gained by the cold system is more than the heat lost by the system."
+        },
+        {
+          "label": "c",
+          "text": "heat gained by the cold system is lesser than the heat lost by the system."
+        },
+        {
+          "label": "d",
+          "text": "none of the above."
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "is equal to the heat lost by the",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "7",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "One kilo calorie is defined as the amount of heat energy required to rise the temperature of",
+      "options": [
+        {
+          "label": "a",
+          "text": "1 kg through 1°C"
+        },
+        {
+          "label": "b",
+          "text": "1 g through 1°C"
+        },
+        {
+          "label": "c",
+          "text": "1 kg through 100°C"
+        },
+        {
+          "label": "d",
+          "text": "1 g through 100°C"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) 1 kg through 1°C",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "8",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "When a certain amount of heat energy is given to the substance",
+      "options": [
+        {
+          "label": "a",
+          "text": "Temperature of the substance rises"
+        },
+        {
+          "label": "b",
+          "text": "The substance may change its state"
+        },
+        {
+          "label": "c",
+          "text": "The substance will expand"
+        },
+        {
+          "label": "d",
+          "text": "All the above"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) All the above",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "9",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Rise in temperature depends on the",
+      "options": [
+        {
+          "label": "a",
+          "text": "nature and mass of the substance"
+        },
+        {
+          "label": "b",
+          "text": "nature of the substance only"
+        },
+        {
+          "label": "c",
+          "text": "mass of the substance only"
+        },
+        {
+          "label": "d",
+          "text": "none of the above"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) nature and mass of the substance",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "10",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The SI unit of co-efficient of linear expansion is K-I",
+      "options": [
+        {
+          "label": "b",
+          "text": "K"
+        },
+        {
+          "label": "c",
+          "text": "mK"
+        },
+        {
+          "label": "d",
+          "text": "m-lK-1"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) K-",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "11",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The co-efficient of linear expansion is",
+      "options": [
+        {
+          "label": "a",
+          "text": "different for different material"
+        },
+        {
+          "label": "b",
+          "text": "same for all the metals"
+        },
+        {
+          "label": "c",
+          "text": "independent on the nature of the metals"
+        },
+        {
+          "label": "d",
+          "text": "different for same metals under different conditions"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) different for different material if there is no net flow of",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "12",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "SI unit of co-efficient of real expansion is K-I",
+      "options": [
+        {
+          "label": "b",
+          "text": "K"
+        },
+        {
+          "label": "c",
+          "text": "mK"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) K-1 systems",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "13",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the statements given below is true?",
+      "options": [
+        {
+          "label": "a",
+          "text": "The real expansion is always more than that of apparent expansion"
+        },
+        {
+          "label": "b",
+          "text": "The real expansion and apparent expansion are equal"
+        },
+        {
+          "label": "c",
+          "text": "The real expansion is always lesser than that of apparent expansion"
+        },
+        {
+          "label": "d",
+          "text": "None of the above"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) the real expansion is always more than that of apparent expansion",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "14",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Charles's law is otherwise called as",
+      "options": [
+        {
+          "label": "a",
+          "text": "law of mass"
+        },
+        {
+          "label": "b",
+          "text": "law of temperature"
+        },
+        {
+          "label": "c",
+          "text": "law of pressure"
+        },
+        {
+          "label": "d",
+          "text": "law of volume"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) law of volume heat gained by the cold system V",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "15",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "According to Avogadro's law is constant n = a constant",
+      "options": [
+        {
+          "label": "b",
+          "text": "PV = a constant"
+        },
+        {
+          "label": "d",
+          "text": "Vn = a constant"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) = a constant hot system",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "16",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Practically in an ideal gas",
+      "options": [
+        {
+          "label": "a",
+          "text": "there is no interaction of molecules"
+        },
+        {
+          "label": "b",
+          "text": "the interaction of molecules are weaker"
+        },
+        {
+          "label": "c",
+          "text": "the interaction of molecules are stronger"
+        },
+        {
+          "label": "d",
+          "text": "the interaction of molecules are either weaker or stronger"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "the interaction of molecules are weaker",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "17",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "An ideal gas obeys",
+      "options": [
+        {
+          "label": "a",
+          "text": "Boyle's law"
+        },
+        {
+          "label": "b",
+          "text": "Avogadro's law"
+        },
+        {
+          "label": "c",
+          "text": "Charles's law"
+        },
+        {
+          "label": "d",
+          "text": "All the above"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) All the above",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "18",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The value of Boltzmann's constant is *",
+      "options": [
+        {
+          "label": "a",
+          "text": "1.38x 10-23 JK-1"
+        },
+        {
+          "label": "b",
+          "text": "13.8x 10-23 JK-1"
+        },
+        {
+          "label": "c",
+          "text": "1.38x 10-21 JK-1"
+        },
+        {
+          "label": "d",
+          "text": "1.38x 10-22 JK-1"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "1.38x 10-23 JK-1",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Temperature is the average _of the molecules.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Kinetic energy",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Absolute temperature is also known as",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "thermodynamic temperature",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Heat is a quantity.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "scalar",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "4",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The _ of a system is not altered when it is heated or cooled.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "mass",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "5",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The change in dimension due to rise in temperature is called _of the object.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Thermal expression",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "6",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Co-efficient of superficial expansion is for different metals.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "different",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "7",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The Co-efficient of cubical expansion of liquid is independent of",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Temperature",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "8",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The SI unit of co-efficient of real expansion is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "K-l",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "9",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The real expansion is always _ than that of apparent expansion.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "more",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "10",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Ideal gas equation is also called as _",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Equation of state",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "For any exchange of heat, the heat gained by the cold system is equal to heat lost by the hot system.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "One calorie is defined as the amount of heat energy required to rise the temperature of 1 kg of water to 1° C.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nOne calorie is defined as the amount of heat energy required to rise the temperature\nof 1 gram of water to 1°C.",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "At constant temperature and pressure the volume of the gas is directly proportional to number of atoms or molecules present in it.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "4",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Ideal gases do not obey Boyle's law and Charle's law.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nIdeal gases obey Boyle's law and charle's law.",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "5",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "SI unit of temperature is joule.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nSI unit of temperature is kelvin.",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "6",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "The expansion of the liquid apparently observed without considering the expansion of the container is called as real expansion. False: The expansion of a liquid apparently observed without considering the expansion of the container is called apparent expansion.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "7",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "All forms of matter undergo expansion on heating.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false, if",
+      "original_number": "8",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "In the ideal gas equation PV = RT; R is known as Boltzmann's constant. * False In the ideal gas equation PV = RT; R is known as Universal gas constant.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: Solids undergo expansion on heating. Reason: When a solid is heated, the atoms gain energy and vibrate more vigorously.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "(a) Both the assertion and the reason are true and the reason is the correct explanation\nof the assertion.",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "2",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: Ideal gas equation is called as equation of state. Reason: An ideal gas obeys Boyle's law and Charles's law and Avogadro's law.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "(b) Both the assertion and the reason are true but the reason is not the correct\nexplanation of the assertion.",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "3",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: If two bodies are said to be in thermal equilibrium, then they will be at the same temperature. Reason: There will be a transfer of heat energy from the hot body to the cold body until a thermal equilibrium is established between them",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "(a) Both the assertion and the reason are true and the reason is the correct\nexplanation of the assertion.\nVI. Answer in briefly",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define temperature. Temperature is defined as the degree of hotness of a body. It is also defined as the property which determines whether a body is in equilibrium or not with the surroundings.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "2",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define absolute scale of temperature. (or) Define thermodynamic temperature. The temperature measured in relation to absolute zero using the kelvin scale is known as absolute temperature.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "3",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define thermal equilibrium. Two or more physical systems or bodies are said to be in thermal equilibrium if there is no net flow of thermal energy between the systems.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "4",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define thermal energy. Thermal energy is a form of energy which is transferred between any two bodies due to the difference in their temperatures.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "5",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "What is meant by heating? The process in which heat energy flows from a body at a higher temperature to another object at lower temperature is known as heating.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "6",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define kilo calorie. One kilo calorie is defined as the amount of heat energy required to rise the temperature of 1 kilogram of water through 1°C.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "7",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "What are the effects of heat energy? • The temperature of the substance rises. • The substance may change its state from solid to liquid or from liquid to gas. • The substance will expand when heated",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "8",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "What do you mean by thermal expansion of the object? The change in dimension due to rise in temperature is called thermal expansion of the object.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "9",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define co-efficient of linear expansion. Give its unit. * • The ratio of increase in length of the body per degree rise in temperature to its length is called as the co-efficient of liner expansion. • It's unit is K-1 • It can be expressed as, AL = a, AT",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "10",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define co-efficient of superficial expansion. Give its unit. • The ratio of increase in area of the body per degree rise in temperature to its unit area is called as the co-efficient of superficial expansion. • It's unit is K-1. • It can be expressed as, ДА A = a, AT",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "11",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "What do you mean by real expansion of the liquid? If a liquid is heated directly without using any container, then the expansion that you observe is termed as real expansion of the liquid.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "12",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "What do you mean by apparent expansion of the liquid? The expansion of a liquid apparently observed without considering the expansion of the container is called the apparent expansion of the liquid.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "13",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "What are the three fundamental lays of gases? • Boyle's law • Charles's law • Avogadro's law.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "14",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "State Avogadro's law. * Avogadro's law states that at constant pressure and temperature, the volume of a gas is directly proportional to number of atoms or molecules present in it.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "15",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "What do you mean by Avogadro's number? • It is the total number of atoms per mole of the substance. • It is equal to 6.023x102/mole.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Numerical problems:",
+      "original_number": "1",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A steel is 40 cm long at 20°C. The co-efficient of linear expansion for steel is 12x 10-6/°C. find the increase in length and the final length of the steel at 70° C Solution: Given Formula used: Original length = 40 cm (L,) Increase in length Change in temperature (AT) = 70° - 20° C = 50° C AL = Ly aAT Co-efficient of linear Expansion a1 = 12x 10-6. C-1 AL = ?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "L2 = ?\nAL\nL\n= aL AT\nIncrease in length (AL) = L, aJAT\n= 40x 12x 10-6 x 50\n= 240x 102x 10-6 = 24x 10-3 cm\nAL = 0.024 cm\nFinal length L2 = L, + AL = 40 + 0.024 = 40.024 cm\nL2 = 40.024 cm",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Numerical problems:",
+      "original_number": "2",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "An iron rod heated from 30° C to 80° C. The final length of iron is 115 cm and the co-efficient of linear expansion is 3x 10-3 °C-1. What is the original length and the change in length of the iron?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Solution\nFormula used:\nGiven:\nChange in length\nДТ = 80° - 30° C = 50° C\nAL = L2 - L\nL2 = 115x 10-2 m\naL = 3x 10-3 °C-1\nL, = ?\nL2= AL + L\n= Lya AT+ L1\n= L, (a AT + 1)\n115 = L, (1+ 3x 10-3 x 50)\n115 = 41 (1+0.15)\n115 = L, (1.15)\nL1 =\n1.15\n- = 100 cm\nL, = 100 cm\nSo the original length was 100 cm",
+      "pdf_page": 71,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Numerical problems:",
+      "original_number": "3",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "At 30° C the volume of an Aluminium sphere is 30 cm'. The co-efficient of linear expansion is 24 x 10-6 °C-1. If the final volume is 30.5 cm%. What is the final temperature of the aluminium sphere?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Solution:\nFormula used:\nGiven:\nVolume change\na = 24x 10-6 °C-1\nAV = B (V,) (I2 - T,)\nav = 3aд = 3x 24x 10°= 72x 10-6\nT, = 30°C, V, = 30cm', V2 = 30.5 cm₴\nAV = 30.5 - 30 = 0.5 cm'\n12=?\nAV\nV\n- = ay AT\nAV = B (V,) (T2 - T,)\n0.5 = 72x 10-6 x 30x (T2 - 30)\n0.5 = 2160x 10-6 (I2 - 30)\n2160\n(12 - 30) =\n0.5\n- × 10-6\nT, = 230 + 30 = 260° C\nT, = 260°C",
+      "pdf_page": 71,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Numerical problems:",
+      "original_number": "4",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "At 30° C, the area of a sheet of aluminium is 40 cm' and the co-efficient of linear expansion is 24x 10-® /°C. Determine the final temperature if the final area is 40.2 cm'",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Formula used:\nSolution:\nGiven:\nTemperature change\nДТ = ад А, (T2 - T,)\nT, = 30°, a1 = 24x 10-6 °C-1\naA = 2a = 2x 24x 10-6 = 48x 10-6 °C-1\nA, = 40 cm-\n, A2 = 40.2 cm', ДА = 0.2 cm?\nAA = aA A1\nДТ = ад А, (12 - T,)\n0.2 = 48x 10-6 × 40x (T2 - 30)\n0.2 = 1920× 10° (T, - 30)\n1920\n12 - 30 = -\n0.2\n- = 10-6\n3, 12 = 100 + 30 = 130° C\nThe final temperature = 130° C",
+      "pdf_page": 72,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Numerical problems:",
+      "original_number": "5",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A gas occupies 1.56L at 1.00 atm. What will be the volume of this gas if the pressure becomes 3.00 atm Solution Given: Volume = 1.56 Litre (1.56L) (1 atm) = 3 atm xx x = 1.56 - = 0.52 L x = 0.52 L 6. 600 mL of air is at 20° C. What is the volume at 60° C ?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Solution\nGiven:\nV,\n20°C = 293K\nT,\n60°C = 333K|\n600mL\n293K\n- =\nX\n333K\nX = 682 mL",
+      "pdf_page": 72,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIII. Answer in detail",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is meant by heat energy? What are the characteristics features of heat energy transfer?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Heat energy:\n• When a hot object is in contact with another cold object, a form of energy flows from the hot\nobject to the cold object, which is known as thermal energy.\n• Thus, thermal energy is a form of energy which is transferred between any two bodies due to\nthe difference in their temperatures.\n• Thermal energy is also known as 'heat energy' or simply 'heat.\nCharacteristics features of heat energy transfer:\n• Heat always flows from a system at higher temperature to a system at lower temperature\n• The mass of a system is not altered when it is heated or cooled\n• For any exchange of heat, the heat gained by the cold system is equal to heat lost by the\nhot system.\n• Heat gained = Heat lost",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIII. Answer in detail",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Explain the different types of expansion in solids. The different types of expansion of solid are listed and explained below • Linear expansion • Superficial expansion • Cubical expansion Linear expansion: • When a body is heated or cooled, the length of the body changes due to change in its temperature. • Then the expansion is said to be linear or longitudinal expansion. • The ratio of increase in length of the body per degree rise in temperature to its unit length is called as the co-efficient of linear expansion. • The SI unit of Co-efficient of Linear expansion is K-1. • The value of co-efficient of linear expansion is different for different materials. -1- A/. T - T. + AT Linear expansion • The equation relating to the change in length and the change in temperature of a body is given below: AL = 0, AT AL - Change in length (Final length- Original length) Lo - Original length AT - Change in temperature (Final temperature - Initial temperature) aL - Co-efficient of linear expansion. Superficial expansion: • If there is an increase in the area of a solid object due to heating, then the expansion is called superficial or a real expansion. • Superficial expansion is determined in terms of co-efficient of superficial expansion. • The ratio of increase in area of the body per degree rise in temperature to its unit area is called as co-efficient of superficial expansion. • Co-efficient of superficial expansion is different for different materials. • The SI unit of Co-efficient of superficial expansion is K-1. ДА Superficial expansion • The equation relating to the change in area and the change in temperature is given below: ДА A. = a, AT AA - Change in area (Final area - Initial area Ao - Original area AT - Change in temperature (Final temperature - Initial temperature) aA - Co-efficient of superficial expansion. Cubical expansion: • If there is an increase in the volume of a solid body due to heating, then the expansion is called cubical or volumetric expansion. • As in the cases of linear and areal expansion, cubical expansion is also expressed in terms of co-efficient of cubical expansion. • The ratio of increase in volume of the body per degree rise in temperature to its unit | volume is called as co-efficient of cubical expansion. • This is also measured in K-1. - AV Cubical expansion • The equation relating to the change in volume and the change in temperature is given below: AV -= a, AT AV - Change in volume (Final volume - Initial volume) V. - Original volume AT - Change in temperature (Final temperature - Initial temperature) ay - Co-efficient of cubical expansion. • Different materials possess different co-efficient of cubical expansion. 3. Explain three fundamental laws of gases. The three fundamental laws which connect the relation between pressure, volume and temperature are as follows • Boyle's Law • Charles's law • Avogadro's law Boyle's law: When the temperature of a gas is kept constant, the volume of a fixed mass of gas is inversely proportional to its pressure. This is shown in Figure P x1/V Volume increases Volume decreases and pressure decreases when increases when and pressure pulling up pulling down Variation of volume with pressure • In other words, for an invariable mass of a perfect gas, at constant temperature, the product of its pressure and volume is a constant. (i.e) PV = constant Charle's law (The law of volume) Charles law was formulated by a French scientist Jacques Charles. According to this law, When the pressure of gas is kept constant, the volume of a gas is directly proportional to the temperature of the gas. VoT or T = constant Avogadro's law: Avogadro's law states that at constant pressure and temperature, the volume of a gas is directly proportional to number of atoms or molecules present in it. i.e. & n (or) V - = constant n • Avogadro's number (NA) is the total number of atoms per mole of the substance. • It is equal to 6.023 x 1023 / mol.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IX. Higher Order Thinking Skills (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "An iron ball at 40° C is transferred to a mug containing water at a temperature of 40° C, in which direction will the heat flow?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Heat will not flow. Because, the iron ball and water are at same temperature.",
+      "pdf_page": 76,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IX. Higher Order Thinking Skills (HOTS)",
+      "original_number": "2",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Wet clothes dry in summer faster. Why?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Transfer of heat energy from environment to wet clothes till thermal equillibrium\nis established.",
+      "pdf_page": 76,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 3 question — answer not printed in PDF",
+      "question_text": "The value of universal gas constant",
+      "options": [
+        {
+          "label": "a",
+          "text": "3.81 mol-1 K-1"
+        },
+        {
+          "label": "b",
+          "text": "8.03 mol- K-1"
+        },
+        {
+          "label": "c",
+          "text": "1.38 mol-1 K-1"
+        },
+        {
+          "label": "d",
+          "text": "8.31 J mol-' K-l"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 3 question — answer not printed in PDF",
+      "question_text": "Temperature is the average _ _ of the molecules of a substance",
+      "options": [
+        {
+          "label": "a",
+          "text": "difference in K.E and P.E"
+        },
+        {
+          "label": "b",
+          "text": "sum of P.E and K.E"
+        },
+        {
+          "label": "c",
+          "text": "difference in T.E and P.E"
+        },
+        {
+          "label": "d",
+          "text": "difference in K.E and T.E"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 3 question — answer not printed in PDF",
+      "question_text": "Charles's law is otherwise called as",
+      "options": [
+        {
+          "label": "a",
+          "text": "law of mass"
+        },
+        {
+          "label": "b",
+          "text": "law of temperature"
+        },
+        {
+          "label": "c",
+          "text": "law of pressure"
+        },
+        {
+          "label": "d",
+          "text": "law of volume"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 3 question — answer not printed in PDF",
+      "question_text": "The value of Boltzmann's constant is",
+      "options": [
+        {
+          "label": "a",
+          "text": "1.38x 10-23 JK-1"
+        },
+        {
+          "label": "b",
+          "text": "13.8x 10-23 JK-1"
+        },
+        {
+          "label": "c",
+          "text": "1.38x 10-21 JK-1"
+        },
+        {
+          "label": "d",
+          "text": "1.38x 10-22 JK-1"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 3 question — answer not printed in PDF",
+      "question_text": "a) Both the assertion and the reason are true and the reason is the correct explanation of the assertion. correct explanation of the assertion. Assertion: There is no effects on other end when one end of the rod is only heated. Reason: Heat always flows from a region of lower temperature to higher temperature of the rod.",
+      "options": [
+        {
+          "label": "b",
+          "text": "Both the assertion and the reason are true but the reason is not the"
+        },
+        {
+          "label": "c",
+          "text": "Assertion is true but the reason is false."
+        },
+        {
+          "label": "d",
+          "text": "Assertion is false but the reason is true."
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 3 question — answer not printed in PDF",
+      "question_text": "Define one calorie.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 3 question — answer not printed in PDF",
+      "question_text": "State Boyle's law.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 3 question — answer not printed in PDF",
+      "question_text": "What are the effects of heat energy?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 3 question — answer not printed in PDF",
+      "question_text": "State Avogadro's law.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why do the substance expand?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "III. Answer the fllowing questions in brief:\n2x4 = 8",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 3 question — answer not printed in PDF",
+      "question_text": "Distinguish between linear, areal and cubical expansion.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "i) State Avogadro's law. ii) What do you mean by real expansion of the liquid?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "IV. Answer the fllowing questions in detail:\n1 × 7 = 7",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "i) Derive the ideal gas equation?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "ii) Define kilo calorie.",
+      "pdf_page": 77,
+      "diagrams": []
+    }
+  ]
+}

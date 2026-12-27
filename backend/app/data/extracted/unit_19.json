@@ -1,0 +1,1695 @@
+{
+  "unit_number": 19,
+  "unit_title": "Origin and Evolution of Life",
+  "subject": "Biology",
+  "pdf_file": "Namma Kalvi 10th Science Full Guide – Don Science Guide (Full Guide with Unit Question Papers and Creative Questions) – Biology Guide (Unit 16 to 19) – English Medium MAT.NO. 218806.pdf",
+  "page_range": [
+    71,
+    84
+  ],
+  "notes": {
+    "points_to_remember": [],
+    "formulae": [],
+    "mind_map_page": null
+  },
+  "questions": [
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Biogenetic law states that",
+      "options": [
+        {
+          "label": "a",
+          "text": "Ontogeny and phylogeny go together"
+        },
+        {
+          "label": "b",
+          "text": "Ontogeny recapitulates phylogeny"
+        },
+        {
+          "label": "c",
+          "text": "Phylogeny recapitulates ontogeny"
+        },
+        {
+          "label": "d",
+          "text": "There is no relationship between phylogeny and ontogeny"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) Ontogeny recapitulates phylogeny",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The 'use and disuse theory' was proposed by. .*",
+      "options": [
+        {
+          "label": "a",
+          "text": "Charles Darwin"
+        },
+        {
+          "label": "b",
+          "text": "Ernst Haeckel"
+        },
+        {
+          "label": "c",
+          "text": "Jean Baptiste Lamarck"
+        },
+        {
+          "label": "d",
+          "text": "Gregor Mendel"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Jean Baptiste Lamarck",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Paleontologists deal with",
+      "options": [
+        {
+          "label": "a",
+          "text": "Embryological evidences"
+        },
+        {
+          "label": "b",
+          "text": "Fossil evidences"
+        },
+        {
+          "label": "c",
+          "text": "Vestigial organ evidences"
+        },
+        {
+          "label": "d",
+          "text": "All the above"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) All the above",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The best way of direct dating fossils of recent origin is by *",
+      "options": [
+        {
+          "label": "a",
+          "text": "Radio-carbon method"
+        },
+        {
+          "label": "b",
+          "text": "Uranium lead method"
+        },
+        {
+          "label": "c",
+          "text": "Potassium-argon method"
+        },
+        {
+          "label": "d",
+          "text": "Both a) and c)"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Both a and c)",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The term Ethnobotany was coined by",
+      "options": [
+        {
+          "label": "a",
+          "text": "Khorana"
+        },
+        {
+          "label": "b",
+          "text": "J.W. Harsbberger"
+        },
+        {
+          "label": "c",
+          "text": "Ronald Ross"
+        },
+        {
+          "label": "d",
+          "text": "Hugo de Vries"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) J.W. Harsbberger",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The characters developed by the animals during their life time, in response to the environmental changes are called",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "acquired character",
+      "pdf_page": 74,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The degenerated and non-functional organs found in an organism are called",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Vestigial organs",
+      "pdf_page": 74,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The forelimbs of bat and human are examples of organs.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Homologous",
+      "pdf_page": 74,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "4",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The theory of natural selection for evolution was proposed by -",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Darwin",
+      "pdf_page": 74,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. State true or false. Correct the false statements",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The use and disuse theory of organs' was postulated by Charles Darwin.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nThe use and disuse theory of organs' was postulated by Lamarck. * *",
+      "pdf_page": 74,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. State true or false. Correct the false statements",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The homologous organs look similar and perform similar functions but they have Дол different origin and developmental pattern.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nThe analogous organs look similar and perform similar functions but they have different\norigin and developmental pattern.",
+      "pdf_page": 74,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. State true or false. Correct the false statements",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Birds have evolved from reptiles.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 74,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Match the following",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Column A Column B 1) Atavism - a) Caudal vertebrae and (c) vermiform appendix 2) Vestigial organs - b) A forelimb of a cat and (a) a bat's wing 3) Analogous organs - c) Rudimentary tail and thick hair on the body 4) Homologous organs - d) A wing of a bat and (b) a wing of an insect 5) Wood park - e) Radio carbondating (f) 6) W.F. Libby - f) Thiruvakkarai (e)",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 74,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "V. Answer in a word or sentence",
+      "original_number": "1",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A human hand, a front leg of a cat, a front flipper of a whale and a bat's wing look dissimilar and are adapted for different functions. What is the name given to these organs?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Homologous organs",
+      "pdf_page": 75,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "V. Answer in a word or sentence",
+      "original_number": "2",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which organism is considered to be the fossil bird?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Archaeopteryx",
+      "pdf_page": 75,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "V. Answer in a word or sentence",
+      "original_number": "3",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is the study of fossils called?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Paleontology",
+      "pdf_page": 75,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answers questions",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The degenerated wing of a kiwi is an acquired character. Why is it an acquired character?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Kiwi is a flightless bird. The degenerated wing in Kiwi is an example for organ of disuse.\n• When there is a change in the environment, the animals respond to the change.\n• They develop adaptive structures (acquired characters).",
+      "pdf_page": 75,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answers questions",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why is Archaeopteryx considered to be a connecting link? *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Archaeopteryx is considered to be a connecting link because it links between reptiles and\nbirds.\n• It had wings with feathers like a bird. It has long tail, clawed digits and conical teeth like\na reptile.",
+      "pdf_page": 75,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answers questions",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define Ethnobotany and write its importance. Ethnobotany is the study of a region's plants and their practical uses through the traditional knowledge of local culture of people. Importance • It provides traditional uses of plant. • It gives information about certain unknown and known useful plants. • The ethnomedicinal data will serve as a useful source of information for the chemists, pharmacologists. • Tribal communities utilise ethnomedicinal plant and prepare medicine to cure many",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 75,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answers questions",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "How can you determine the age of the fossils?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• The age of fossils is determined by radioactive elements present in it.\n• They may be carbon, Uranium, lead or pottasium.\n• It is used in paleobotany and anthropology for determining the age of human fossils and\nmanuscripts.",
+      "pdf_page": 75,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Long answer questions",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Natural selection is a driving force for evolution-How?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Natural selection is a driving force for evolution.\nOverproduction:\n• Living beings have the ability to reproduce more individuals and form their own progeny.\n• This will increase reproductive potential leading to over production\nStruggle for existence:\n• Due to over production, a geometric ratio of increase of population occurs.\n• This creates an intense competition among the organisms for food and space leading to\nstruggle.\n• The struggle for existence are of three types:\na. Intraspecific struggle:\nCompetition among the individuals of same species.\nb. Interspecific struggle:\nCompetition between the organisms of different species living together.\nc. Environmental struggle:\nNatural conditions like extream heat or cold, drought and floods can affect the\nexistence of organisms.\nVariations\n• The occurrence of variation is a characteristic feature of all plants and animals.\n• Small variations are important for evolution.\n• According to Darwin, favourable variations are useful to the organism.\n• Unfavourable variations are harmful or useless to the organism.\nSurvival of the fittest or Natural selection\n• During the struggle for existence, the organisms which can overcome the challenging\nsituation, survive and adapt to the surrounding environment.\n• Organisms which are unable to face the challenges, are unfit to survive and disappear.\n• The process of selection of organisms with favourable variation is called as natural\nselection.\nOrigin of species:\nAccording to Darwin, new species originates by the gradual accumulation of favourable\nvariations for a number of generations.",
+      "pdf_page": 75,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Long answer questions",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "How do you differentiate homologous organs from analogous organs?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "S.No\nHomologous organs\nAnalogous organs\n1.\nThe homologous organs are those\nThe analogous organs look similar and\nwhich have been inherited from\nperform similar function but they have\ncommon ancestors with similar\ndifferent origin and developmental\ndevelopmental pattern in embryos.\npattern.\n2.\nThe fore limbs of mammals are\nThe wings of a bird, wings of an insect are\nhomologous structures.\nsimilar.\n3.\nThe mode of development and\nThe development is similar, but their bone\nbasic structure of bone is similar.\nstructures are different.",
+      "pdf_page": 76,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Long answer questions",
+      "original_number": "3",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "How does fossilization occur in plants?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• 2 million years ago tree trunks that got buried along the river, incourse of time the\norganic matter was replaced by silica and was fossilized.\n• They retained their colour, shape and texture and was converted into solid rocks.\n• The annular rings, the texture, colours of the layers, nodes and every properties of plants\nare still visible.",
+      "pdf_page": 76,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VIII. Higher Order Thinking Skills (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Arun was playing in the garden. Suddenly he saw a dragon fly sitting on a plant. He observed the wings of it. He thought it looked similar to a wing of a crow. Is he correct? Give reason for your answer. Yes, he is correct. Reason: The function of the wings of a crow (the wings of a bird) and wings of an insect are similar, but the basic structure is different. 2. Imprints of fossils tell us about evolution How?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Fossils are remains or impressions of organisms that lived in the remote past.\n• Fossil provide the evidence that the present animal have originated from previously\nexisting ones through the process of continuous evolution.",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VIII. Higher Order Thinking Skills (HOTS)",
+      "original_number": "3",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Octopus, cockroach and frog all have eyes. Can we group these animals together to establish a common evolutionary origin. Justify your answer • Octopus, cockroach and frog all have eyes. • Octopus-belongs to mollusc which have simple eye without lens. • Cockroach are invertebrate have compound eyes. • Frog which is vertebrate, have highly specialised lens. • However, all of them perform the same function that is vision. • Thus a common evolutionary origin can be established on the basis of eye.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Biogenesis was speculated by",
+      "options": [
+        {
+          "label": "a",
+          "text": "Oparin"
+        },
+        {
+          "label": "b",
+          "text": "Louis Pasteur"
+        },
+        {
+          "label": "c",
+          "text": "Haldane"
+        },
+        {
+          "label": "d",
+          "text": "All the above"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) Louis pasteur",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Example for Analogous organ",
+      "options": [
+        {
+          "label": "a",
+          "text": "Wings of a bird"
+        },
+        {
+          "label": "b",
+          "text": "Human hand"
+        },
+        {
+          "label": "c",
+          "text": "Flipper of a whale"
+        },
+        {
+          "label": "d",
+          "text": "Front leg of a cat"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) wings of a bird",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Darwin worked for a period of to develop the theory of natural selection. c) 30 years 40 years",
+      "options": [
+        {
+          "label": "a",
+          "text": "10 years"
+        },
+        {
+          "label": "b",
+          "text": "20 years"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) 20 years",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Competition among the individuals of same species called",
+      "options": [
+        {
+          "label": "a",
+          "text": "struggle for existence"
+        },
+        {
+          "label": "b",
+          "text": "environmental struggle"
+        },
+        {
+          "label": "c",
+          "text": "interspecific struggle"
+        },
+        {
+          "label": "d",
+          "text": "intraspecific struggle"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Intraspecific struggle",
+      "pdf_page": 77,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The study of a regions plants and their practical uses is called",
+      "options": [
+        {
+          "label": "a",
+          "text": "Astrobiology"
+        },
+        {
+          "label": "b",
+          "text": "Exobiology"
+        },
+        {
+          "label": "c",
+          "text": "Ethnobotany"
+        },
+        {
+          "label": "d",
+          "text": "Biobotany"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Ethnobotany",
+      "pdf_page": 78,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "6",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The first form of life could have come from pre.existing inorganic molecules. This theory is called as",
+      "options": [
+        {
+          "label": "a",
+          "text": "Spontaneous generation (Abiogenesis)"
+        },
+        {
+          "label": "b",
+          "text": "Biogenesis"
+        },
+        {
+          "label": "c",
+          "text": "Chemical Evolution of life"
+        },
+        {
+          "label": "d",
+          "text": "Special creation."
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Chemical Evolution of life",
+      "pdf_page": 78,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "7",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Presence of rudimentary tail in new born babies is an example of 8. is called the Father of palacontology. * 9. published the book Origin of species c) Darwin 10. variations are not heritable Jon c) Continuous variation.",
+      "options": [
+        {
+          "label": "a",
+          "text": "Homologous organs"
+        },
+        {
+          "label": "b",
+          "text": "Analogous organs"
+        },
+        {
+          "label": "c",
+          "text": "Vestigial Organ"
+        },
+        {
+          "label": "d",
+          "text": "Atavism or reappearance of ancestral characters."
+        },
+        {
+          "label": "a",
+          "text": "Oparin"
+        },
+        {
+          "label": "b",
+          "text": "Leonardo da Vinci"
+        },
+        {
+          "label": "c",
+          "text": "Lamarck"
+        },
+        {
+          "label": "d",
+          "text": "Haldane"
+        },
+        {
+          "label": "a",
+          "text": "Lamarck"
+        },
+        {
+          "label": "b",
+          "text": "Oparin"
+        },
+        {
+          "label": "d",
+          "text": "Haldane"
+        },
+        {
+          "label": "a",
+          "text": "Somatic variation"
+        },
+        {
+          "label": "b",
+          "text": "Germinal Variation"
+        },
+        {
+          "label": "d",
+          "text": "Discontinuous Variation"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Atavism",
+      "pdf_page": 78,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "11",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Father of paleobotany is c) Darwin",
+      "options": [
+        {
+          "label": "a",
+          "text": "Birbal Sahani"
+        },
+        {
+          "label": "b",
+          "text": "Kaspar Maria Von Sternberg"
+        },
+        {
+          "label": "d",
+          "text": "Lamarck"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) Kaspar Maria Von Sternberg",
+      "pdf_page": 78,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "12",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Most bones and wood fossils are 13. _is the only planet is the Goldilock Zone for life. Mercury",
+      "options": [
+        {
+          "label": "a",
+          "text": "petrified"
+        },
+        {
+          "label": "b",
+          "text": "Mold and cost"
+        },
+        {
+          "label": "c",
+          "text": "Carbonization"
+        },
+        {
+          "label": "d",
+          "text": "preservation"
+        },
+        {
+          "label": "a",
+          "text": "."
+        },
+        {
+          "label": "b",
+          "text": "Earth"
+        },
+        {
+          "label": "c",
+          "text": "Mars"
+        },
+        {
+          "label": "d",
+          "text": "Venus."
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) petrified",
+      "pdf_page": 78,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "14",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "In Tamil Nadu Fossil Wood Park is situated in District 15. _is the raw material which plays an important role in evolution.",
+      "options": [
+        {
+          "label": "a",
+          "text": "Madurai"
+        },
+        {
+          "label": "b",
+          "text": "Chennai"
+        },
+        {
+          "label": "c",
+          "text": "Nellai"
+        },
+        {
+          "label": "d",
+          "text": "Villupuram"
+        },
+        {
+          "label": "a",
+          "text": "variations."
+        },
+        {
+          "label": "b",
+          "text": "Sudden Changes"
+        },
+        {
+          "label": "c",
+          "text": "Homologous organs"
+        },
+        {
+          "label": "d",
+          "text": "None of the above"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Villupuram",
+      "pdf_page": 78,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The Big Bang Theory explains the",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Origin of universal differentiate",
+      "pdf_page": 79,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "The of their special characters appear in the later stage of development.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 79,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Fossil bird was an early bird like form found in the - period.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Jurassic",
+      "pdf_page": 79,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "4",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Lamarcks theory of evolution was published in in the year 1809. * 5. is the father of Indian Paleobotany.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Philosophic Zoology",
+      "pdf_page": 79,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State true or false. Correct the false statements",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The reappearance of ancestral characters in some individuals is called Atavism",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 79,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State true or false. Correct the false statements",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The acquired characters are not transmitted to the offspring by the process of inheritance",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nThe acquired characters are transmitted to the offspring by the the process of inheritance.",
+      "pdf_page": 79,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State true or false. Correct the false statements",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Kaspar Maria Von Sternbery is the Father of Indian Paleobotany.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nBirbal Sahani is the father of Indian Paleobotany (or) Kaspar Maria Von Sternbery is the\nfather of Paleobotany.",
+      "pdf_page": 79,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Match the following",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "1) Special creation - a) Lifeless matter (b) 2) Spontaneous creation - b) Study of a region's plants (d) 3) Palaeontology - c) Divine creation (a) 4) Ethnobotany - d) Study of fossils",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 79,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "d) Both assertion and reason are false.",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Assertion: During their life time, in response, the environmental changes are called acquired character. Reason: The acquired characters are transmitted to the offspring by the process of inheritance.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 80,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "Ans: a) Both assertion and reason are true a reason is correct explanation of assertion",
+      "original_number": "2",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Assertion: Living beings have the ability to reproduce more individuals and their own progeny. Reason: Due to over production, a geometric ratio of increase in population occurs",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 80,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer in a word or sentence",
+      "original_number": "1",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Give an example for living fossils. Ginko biloba.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 80,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer in a word or sentence",
+      "original_number": "2",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the eveats invored in the precess of evolution?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Mutation and variation.",
+      "pdf_page": 80,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer in a word or sentence",
+      "original_number": "3",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which is the study of science that deals with recovery and identification of plant remains of geological past?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Paleobotany",
+      "pdf_page": 80,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answers questions",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is vestigial organ?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The degenerated and non - functional organs of animals are called vestigial organ.",
+      "pdf_page": 80,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answers questions",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "State use and disuse theory. • If an organ is used constantly, the organ develops well and gets strengthened. • When an organ is not used for a long time it gradually degenerates.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 80,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answers questions",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write the types of struggle for existence. • Intraspecific struggle • Inter specific struggle • Environmental struggle.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 80,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answers questions",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is the geologic time scale?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The geological time scale is a system of chronological dating that relates geological\nrock strata of time and in used by geologists, palaeontologists and other earth scientists to\ndescribe the timing and relationships of events that have occurred during Earth's history.",
+      "pdf_page": 80,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answers questions",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is Astrobiology?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Astrobiology is the science which looks for the presence of extra-terrestrial life in the\nuniverse.",
+      "pdf_page": 81,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answers questions",
+      "original_number": "6",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are extremophiles?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The organisms which live in extreme environmental conditions on earth are called\nextremophiles.",
+      "pdf_page": 81,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIII. Long answer questions",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Write flow chart showing the postulates of Lamarckism. Environmental Change Need for new structure Development of new structure Organs of disuse Organs of use Degeneration of Inheritance of the structure characters adaptive Origin of new species 2. What is called variation and explain its types?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Sexual reproduction, which involves meiois helps in recombination of genes during\ngametic fusion.\n• This leads to differences in the phenotype of the off spring from its parents.\n• These differences are called variation.\nTypes of variation:\n• Somatic variation\n• Germinal variation\nSomatic variation:\nThese are the variation which affect the body cells of the organisms, which are\nnon -heritable.\nGerminal variation:\nThese variation are produced in germ cells of an organisms which are inherited. They\nare classified into two type\n• Continuous variation.\n• Discontinuous variation.\nContinuous variation:\nThese are small variation which occur among individuals of a population they are\ncalled fluctuating variation. (eg) skin colour, height, weight of an individual\nDiscontinuous variation:\nThese are sudden changes which occur in an organism due to mutations (eg) Short\nLegged Ancon sheep. Six or more digits in human etc.",
+      "pdf_page": 81,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIII. Long answer questions",
+      "original_number": "3",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Draw the flow chart showing the postulates of Darwinsm. Overproduction Struggle for existence Variations Organisms eliminated from the environment Natural selection Survival of the fittest Inheritance of acquired characters Gradual accumulation of favourable characters Origin of new species Flow chart showing the postulates of Darwinism 4. What is known as fossilization? Give the methods of fossilization and explain.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Fossilization:\n• The process of formation of fossil in the rocks is called fossilization.\n• Common methods of fossilization includes petrifaction, moulds and cast, carbonization,\npreservation, compression and infiltration.\nPetrifaction:\n• Minerals like silica slowly penetrate in and replace the original organic tissue and forms a\nrock like fossil.\n• This method of fossilization can preserve hard and soft parts.\n• Most bones and wood fossils are petrified.\nMould and Cast:\n• A replica of a plant or animal is preserved in sedimentary rocks.\n• When the organism gets buried in sediment it is dissolved by underground water leaving\na hollow depression called a mould.\n• It shows the original shape but does not reveal the internal structure.\n• Minerals or sediment fill the hollow depression and forms a cast.\nPreservation:\n• Original remains can be preserved in ice or amber (tree sap).\n• They protect the organisms from decay. The entire plant or animal is preserved.\nCompression:\n• When an organism dies, the hard parts of their bodies settle at the bottom of the sea bed\nand are covered by sediment.\n• The process of sedimentation goes on continuously and fossils are formed.\nInfiltration or Replacement:\n• The precipitation of minerals takes place which later on infiltrate the cell wall.\n• The process is brought about by several mineral elements such as silica, calcium carbonate\nand magnesium carbonate.\n• Hard parts are dissolved and replaced by these minerals.",
+      "pdf_page": 82,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IX. Higher Order Thinking Skills (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "How does the creation of variations in a species promote survival?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Sometimes for a species, the environmental conditions change so drastically that their\nsurvival becomes difhicult.\n• e.g: if the temperature of water increases suddenly, most of the bacteria living in that water\nwould die, only few variants resistants to heat would be able to survive.\n• However not all variation are useful. Therefore these are not necessarily beneficial for the\nindividual organisms",
+      "pdf_page": 83,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IX. Higher Order Thinking Skills (HOTS)",
+      "original_number": "2",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Only variations confer an advantage to an individual organism's population. Do you agree with this statement? Why or why not?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• No, depending on the nature of variations different individuals have different kind of\nadvantages.\n• However, when a drastic change occurs in environment only those organism in the\npopulation will survive which have an advantageous variation in that population to\nsurvive in changed environments.\n1 1 111110\n›››››››",
+      "pdf_page": 83,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "The 'use and disuse theory' was proposed by",
+      "options": [
+        {
+          "label": "a",
+          "text": "Charles Darwin"
+        },
+        {
+          "label": "b",
+          "text": "Ernst Haeckel"
+        },
+        {
+          "label": "c",
+          "text": "Jean Baptiste Lamarck"
+        },
+        {
+          "label": "d",
+          "text": "Gregor Mendel"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "Paleontologists deal with",
+      "options": [
+        {
+          "label": "a",
+          "text": "Embryological evidences"
+        },
+        {
+          "label": "b",
+          "text": "Fossil evidences"
+        },
+        {
+          "label": "c",
+          "text": "Vestigial organ evidences"
+        },
+        {
+          "label": "d",
+          "text": "All the above"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "The best way of direct dating fossils of recent origin is by",
+      "options": [
+        {
+          "label": "a",
+          "text": "Radio-carbon method"
+        },
+        {
+          "label": "b",
+          "text": "Uranium lead method"
+        },
+        {
+          "label": "c",
+          "text": "Potassium-argon method"
+        },
+        {
+          "label": "d",
+          "text": "Both a and c"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "Example for Analogous organ",
+      "options": [
+        {
+          "label": "a",
+          "text": "Wings of a bird"
+        },
+        {
+          "label": "b",
+          "text": "Human hand"
+        },
+        {
+          "label": "c",
+          "text": "Flipper of a whale"
+        },
+        {
+          "label": "d",
+          "text": "Front leg of a cat"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "Darwin worked for a period of. ...to develop the theory of natural selection.",
+      "options": [
+        {
+          "label": "a",
+          "text": "10 years"
+        },
+        {
+          "label": "b",
+          "text": "20 years"
+        },
+        {
+          "label": "c",
+          "text": "30 years"
+        },
+        {
+          "label": "d",
+          "text": "40 years"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "How can you determine the age of the fossils?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "State use and disuse theory.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "Write the types of struggle for existence.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "What is Astrobiology?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are extremophiles?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Ill. Answer the following questions in brief\n2 × 4 = 8",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "Define Abiogenesis.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "Draw the embryonic development stages of vertebrates. IV. Answer the following questions in detail. 1 × 7=7",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 19 question — answer not printed in PDF",
+      "question_text": "i) What is fossilization? and explain its methods. ii) How does fossilization occur in plants?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 84,
+      "diagrams": []
+    }
+  ]
+}

@@ -1,0 +1,937 @@
+{
+  "unit_number": 23,
+  "unit_title": "Visual Communication",
+  "subject": "Computer Science",
+  "pdf_file": "Namma Kalvi 10th Don Science Guide (Full Guide with Unit Question Papers and Creative Questions) – Biology and Computer Science Guide (Unit 20 to 23) – English Medium MAT.NO. 218807.pdf",
+  "page_range": [
+    49,
+    54
+  ],
+  "notes": {
+    "points_to_remember": [],
+    "formulae": [],
+    "mind_map_page": null
+  },
+  "questions": [
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which software is used to create animation?",
+      "options": [
+        {
+          "label": "a",
+          "text": "Paint"
+        },
+        {
+          "label": "b",
+          "text": "PDF"
+        },
+        {
+          "label": "c",
+          "text": "Ms Word"
+        },
+        {
+          "label": "d",
+          "text": "Scratch"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Scratch",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "All files are stored in the _",
+      "options": [
+        {
+          "label": "a",
+          "text": "folder"
+        },
+        {
+          "label": "b",
+          "text": "box"
+        },
+        {
+          "label": "c",
+          "text": "pai"
+        },
+        {
+          "label": "d",
+          "text": "scanner"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) Folder",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which is used to build scripts?",
+      "options": [
+        {
+          "label": "a",
+          "text": "Script area"
+        },
+        {
+          "label": "b",
+          "text": "Block palette"
+        },
+        {
+          "label": "c",
+          "text": "Stage"
+        },
+        {
+          "label": "d",
+          "text": "Sprite"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "a)",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which is used to edit programs?",
+      "options": [
+        {
+          "label": "a",
+          "text": "Inkscape"
+        },
+        {
+          "label": "b",
+          "text": "Script editor"
+        },
+        {
+          "label": "c",
+          "text": "Stage"
+        },
+        {
+          "label": "d",
+          "text": "Sprite"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) Script editor",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Where will you create category of block?",
+      "options": [
+        {
+          "label": "a",
+          "text": "Block palette"
+        },
+        {
+          "label": "b",
+          "text": "Block menu"
+        },
+        {
+          "label": "c",
+          "text": "Script area"
+        },
+        {
+          "label": "d",
+          "text": "Sprite"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Script area b) Block menu",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Match the following.",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "1) Script area a) Type notes 2) Folder - b) Animation software 3) Scratch - c) Edit programs 4) Costume editor - d) Store files 5) Notepad - e) Build scripts",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. Short Answer questions:",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is Scratch?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Scratch is a software used to create animations, cartoons and games easily. Scratch, on\nthe other hand, is a visual programming language. It is developed in the Massachusetts\nInstitute of Technology (MIT). Media Lab to make programming easier and more fun to\nlearn.",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. Short Answer questions:",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Write a short note on editor and its types?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The script editor where you edit programs or your sprites pictures. The script editor has\nthree main parts 1. Script area 2. Block menu 3. Block palette.",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. Short Answer questions:",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is Stage?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Stage is the background appearing when we open the scratch window. The background will\nmost often be white. You can change the background colour as you like.",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. Short Answer questions:",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is Sprite?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The characters on the background of a Scratch window are known as Sprite. Usually a cat\nappears as a sprite when the Scratch window is opened. The software provides facilities to\nmake alternations in sprite.",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Stage is the",
+      "options": [
+        {
+          "label": "a",
+          "text": "Block palette"
+        },
+        {
+          "label": "b",
+          "text": "Block menu"
+        },
+        {
+          "label": "c",
+          "text": "Script area"
+        },
+        {
+          "label": "d",
+          "text": "Background area"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Background area",
+      "pdf_page": 52,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Click the green flag at the top corner.",
+      "options": [
+        {
+          "label": "a",
+          "text": "right"
+        },
+        {
+          "label": "b",
+          "text": "left"
+        },
+        {
+          "label": "c",
+          "text": "down"
+        },
+        {
+          "label": "d",
+          "text": "up"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) right c) Three",
+      "pdf_page": 52,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "From menu choose the save option.",
+      "options": [
+        {
+          "label": "a",
+          "text": "File->Save"
+        },
+        {
+          "label": "b",
+          "text": "Edit -> Save"
+        },
+        {
+          "label": "c",
+          "text": "Home -> Save"
+        },
+        {
+          "label": "d",
+          "text": "Insert-> Save"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) File->save",
+      "pdf_page": 52,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The right pane also contains _ additional tabs.",
+      "options": [
+        {
+          "label": "a",
+          "text": "One"
+        },
+        {
+          "label": "b",
+          "text": "Two"
+        },
+        {
+          "label": "c",
+          "text": "Three"
+        },
+        {
+          "label": "d",
+          "text": "Four"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) Two",
+      "pdf_page": 52,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "The costume editor has panes.",
+      "options": [
+        {
+          "label": "a",
+          "text": "One"
+        },
+        {
+          "label": "b",
+          "text": "Two"
+        },
+        {
+          "label": "c",
+          "text": "Three"
+        },
+        {
+          "label": "d",
+          "text": "Four"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 52,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "6",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "MIT means Доп",
+      "options": [
+        {
+          "label": "a",
+          "text": "Massachusetts Institute Technology"
+        },
+        {
+          "label": "b",
+          "text": "Management Institute Technology"
+        },
+        {
+          "label": "c",
+          "text": "Message Institute Technology."
+        },
+        {
+          "label": "d",
+          "text": "Massachusetts Indian Technology."
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) Massachusetts Institute Technology",
+      "pdf_page": 52,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Short Answer questions:",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is file?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The output we get from any application is commonly referred as file.",
+      "pdf_page": 52,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Short Answer questions:",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is file or folder?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "A folder is a storage space that contains multiple files.",
+      "pdf_page": 52,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Short Answer questions:",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is block palette?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Where you choose the block to use. When the costumes tab is chosen, the costume editor is\nshown (outlined in red).",
+      "pdf_page": 52,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Short Answer questions:",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are Scratch Environment Editor types?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The scratch editor has three main parts. They are Stage, Sprite, Script editor.",
+      "pdf_page": 53,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Short Answer questions:",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the various parts of costume editor?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The costume editor has three main parts. They are Script area, Block menu, Block palette,",
+      "pdf_page": 53,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Long answer questions:",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Explain the scratch?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Scratch is a software used to create animations cartoons and games easily.\n• Scratch on the other hand is a visual programming language.\n• It was developed in the Massachusetts Institute Technology (MIT).\n• Media Lab to make programming easier and more fun to learn.\n• Scratch Environment Editor.\nThe Scratch editor has three main types. They are",
+      "pdf_page": 53,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Long answer questions:",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Stage 2. Sprite 3. Script editor STAGE: • Stage is the background appearing when we open the scratch window. • The background will most often be white. You can change the background colour as you like. SPRITE: • The characters on the background of a Scratch window are known as Sprite. • Usually acat appears as a Sprite when the Scratch window is opened. • The software provides facilities to make alternations in sprite. Script editor : • Where you edit your programs or your sprites pictures . • A single window with at least the following three panes: the Stage (top left), the Sprite list bottom left and the Script tab (right), the right plane also contains two additional tabs. Costumes and Sounds. The script editor has three main parts. 1. Script area. 2. Block menu. 3. Block palette. Script area: Where you build scripts. Block menu: Where you choose the category of block (programming statements) to use. Block palette: Where you choose the block to use. Where the costumes tab is chosen, the Costume editor is shown (Out lined in red) ‹^^‹^^@›››››››",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 53,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "Which software is used to create animation?",
+      "options": [
+        {
+          "label": "a",
+          "text": "Paint"
+        },
+        {
+          "label": "b",
+          "text": "PDF"
+        },
+        {
+          "label": "c",
+          "text": "Ms Word"
+        },
+        {
+          "label": "d",
+          "text": "Scratch"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "All files are stored in the.......",
+      "options": [
+        {
+          "label": "a",
+          "text": "Folder"
+        },
+        {
+          "label": "b",
+          "text": "Box"
+        },
+        {
+          "label": "c",
+          "text": "Pai"
+        },
+        {
+          "label": "d",
+          "text": "Scanner"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "Which is used to edit programs?",
+      "options": [
+        {
+          "label": "a",
+          "text": "Inscape"
+        },
+        {
+          "label": "b",
+          "text": "Script editor"
+        },
+        {
+          "label": "c",
+          "text": "Stage"
+        },
+        {
+          "label": "d",
+          "text": "Sprite"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "Where you will create category of block?",
+      "options": [
+        {
+          "label": "a",
+          "text": "Block palette"
+        },
+        {
+          "label": "b",
+          "text": "Block menu"
+        },
+        {
+          "label": "c",
+          "text": "Script area"
+        },
+        {
+          "label": "d",
+          "text": "Sprite"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "Stage is the...",
+      "options": [
+        {
+          "label": "a",
+          "text": "Block palette"
+        },
+        {
+          "label": "b",
+          "text": "Block menu"
+        },
+        {
+          "label": "c",
+          "text": "Script area"
+        },
+        {
+          "label": "d",
+          "text": "Background area"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "Il. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "What is Scratch?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "Il. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "Write a short note on editor and its types.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "Il. Answer the following questions in one or two lines.",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "What is Stage?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "Il. Answer the following questions in one or two lines.",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "What is Sprite?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "Il. Answer the following questions in one or two lines.",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is file?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "III. Answer the following questions in brief.\n2 × 4 = 8",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "Il. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "Expand the following i) PDE, ii) .DLC",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "Il. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "How can we save data and information in computer?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "IV. Answer the following questions in detail.\n1 × 7 = 7",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "Il. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 23 question — answer not printed in PDF",
+      "question_text": "i) Write a short notes on script editor. ii) Which is important Hardware or Software?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    }
+  ]
+}

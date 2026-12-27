@@ -17,6 +17,11 @@ def _build_engine():
     elif url.startswith("postgresql://") and "+psycopg2" not in url and "+asyncpg" not in url:
         url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
 
+    # Strip channel_binding=require if older libpq on serverless doesn't support it (sslmode=require remains)
+    if "channel_binding=" in url:
+        import re
+        url = re.sub(r"([?&])channel_binding=[^&]*&?", r"\1", url).rstrip("?&")
+
     is_sqlite = url.startswith("sqlite")
     connect_args = {"check_same_thread": False} if is_sqlite else {}
     engine = create_engine(

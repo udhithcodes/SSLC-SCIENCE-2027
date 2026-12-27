@@ -11,9 +11,12 @@ from .services.seed import seed_curriculum_if_needed
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    with session_scope() as db:
-        seed_curriculum_if_needed(db)
+    try:
+        Base.metadata.create_all(bind=engine)
+        with session_scope() as db:
+            seed_curriculum_if_needed(db)
+    except Exception as exc:
+        print(f"[startup] DB init/seed warning: {exc}")
     yield
 
 
@@ -44,11 +47,31 @@ if diagrams_dir.exists():
     app.mount("/diagrams", StaticFiles(directory=str(diagrams_dir)), name="diagrams")
 
 
-@app.get("/api/health")
-def health_check():
+@app.get("/")
+def root():
     return {
         "status": "ok",
         "service": settings.app_name,
+        "health": "/api/health",
+    }
+
+
+@app.get("/api/health")
+def health_check():
+    db_ok = True
+    db_error = ""
+    try:
+        from sqlalchemy import text
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+    except Exception as exc:
+        db_ok = False
+        db_error = str(exc)
+    return {
+        "status": "ok" if db_ok else "degraded",
+        "service": settings.app_name,
         "database_dialect": engine.dialect.name,
-        "supabase_configured": settings.supabase_configured,
+        "database_connected": db_ok,
+        "database_error": db_error,
+        "google_oauth_configured": settings.google_oauth_configured,
     }

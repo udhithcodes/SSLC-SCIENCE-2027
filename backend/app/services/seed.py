@@ -5,8 +5,8 @@ from typing import Dict
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from ..core.config import REPO_ROOT
-from ..models.tables import Answer, Chapter, PdfUpload, Question, Subject
+from ..core.config import BACKEND_DIR, REPO_ROOT
+from ..models.tables import Answer, Chapter, PdfUpload, Question, Subject, new_uuid
 
 
 SUBJECT_SPECS = [
@@ -83,7 +83,9 @@ def seed_curriculum_if_needed(db: Session, force_reseed: bool = False) -> Dict[s
             db.flush()
         chap_map[unit_num] = ch
 
-    extracted_dir = REPO_ROOT / "data" / "extracted"
+    extracted_dir = BACKEND_DIR / "app" / "data" / "extracted"
+    if not extracted_dir.exists():
+        extracted_dir = REPO_ROOT / "data" / "extracted"
     if not extracted_dir.exists():
         db.commit()
         return {"subjects": len(subj_map), "chapters": len(chap_map), "questions": existing_q_count}
@@ -145,6 +147,8 @@ def seed_curriculum_if_needed(db: Session, force_reseed: bool = False) -> Dict[s
         qs = data.get("questions") or []
         mark_counters: Dict[int, int] = {1: 0, 2: 0, 4: 0, 7: 0}
         pending_for_upload = 0
+        q_batch = []
+        a_batch = []
 
         for raw_q in qs:
             marks = int(raw_q.get("marks", 2))
@@ -179,7 +183,9 @@ def seed_curriculum_if_needed(db: Session, force_reseed: bool = False) -> Dict[s
                         "page": d.get("page"),
                     })
 
+            qid = new_uuid()
             q_obj = Question(
+                id=qid,
                 subject_id=ch.subject_id,
                 chapter_id=ch.id,
                 pdf_upload_id=upload_rec.id if upload_rec else None,
@@ -200,22 +206,27 @@ def seed_curriculum_if_needed(db: Session, force_reseed: bool = False) -> Dict[s
                 review_note=raw_q.get("review_note", ""),
                 pdf_page=raw_q.get("pdf_page"),
             )
-            db.add(q_obj)
-            db.flush()
+            q_batch.append(q_obj)
 
             mp = raw_q.get("match_pairs") or {}
             ans_obj = Answer(
-                question_id=q_obj.id,
+                id=new_uuid(),
+                question_id=qid,
                 answer_text=atext,
                 correct_option=copt,
                 explanation=raw_q.get("explanation", ""),
                 match_answers_json=mp.get("answers", []) if isinstance(mp, dict) else [],
                 diagrams_json=[],
             )
-            db.add(ans_obj)
+            a_batch.append(ans_obj)
             added_questions += 1
             if status_val == "pending":
                 pending_for_upload += 1
+
+        if q_batch:
+            db.add_all(q_batch)
+            db.flush()
+            db.add_all(a_batch)
 
         if upload_rec:
             upload_rec.extracted_count += len(qs)
