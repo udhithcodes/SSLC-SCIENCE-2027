@@ -169,20 +169,26 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center overflow-x-hidden bg-[#F0EADA] px-4 py-10">
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] shadow-lg md:grid-cols-2">
-        {/* Left Panel: Brand & Features */}
-        <div className="flex flex-col justify-between bg-[#302424] p-8 text-[#FCF4EE]">
+      <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] shadow-[0_24px_60px_-12px_rgba(48,36,36,0.45)] md:grid-cols-2">
+        {/* Left Panel: Brand & Features (3D elevated bevel & cast shadow) */}
+        <div
+          className="relative z-10 flex flex-col justify-between bg-[#302424] p-8 text-[#FCF4EE] shadow-[0_14px_30px_-8px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,250,245,0.14),inset_1px_0_0_rgba(255,250,245,0.08)] md:shadow-[16px_0_36px_-8px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,250,245,0.14),inset_1px_0_0_rgba(255,250,245,0.08),inset_-2px_-4px_12px_rgba(0,0,0,0.35)]"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 18% 12%, rgba(183, 158, 126, 0.14) 0%, transparent 55%)',
+          }}
+        >
           <div>
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#433333] p-1.5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#433333] p-1.5 shadow-[0_8px_16px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,250,245,0.18)]">
                 <img
                   src="/logo.png"
                   alt="Magizh Technologies Logo"
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
                 />
               </div>
               <div>
-                <h1 className="font-heading text-xl font-bold tracking-tight">
+                <h1 className="font-heading text-xl font-bold tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]">
                   Magizh Technologies
                 </h1>
                 <p className="text-xs text-[#E7DCCB]">
@@ -191,16 +197,16 @@ export function LoginPage() {
               </div>
             </div>
 
-            <p className="mb-2 font-heading text-2xl font-bold leading-snug text-[#FFFAF5]">
+            <p className="mb-2 font-heading text-2xl font-bold leading-snug text-[#FFFAF5] drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]">
               Master all 23 Science Units with structured Q&As & Mock Exams.
             </p>
-            <p className="mb-8 text-sm leading-relaxed text-[#E7DCCB]/90">
+            <p className="mb-7 text-sm leading-relaxed text-[#E7DCCB]/90">
               Built strictly from the official 10th Standard Science syllabus and Don Science Guide—organised by 1, 2, 4, and 7 marks for focused board exam preparation.
             </p>
 
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 rounded-lg bg-[#433333] p-2 text-[#B79E7E]">
+            <div className="space-y-3">
+              <div className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 shadow-[0_6px_16px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,250,245,0.08)] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(0,0,0,0.38)]">
+                <div className="mt-0.5 rounded-lg border border-white/10 bg-[#433333] p-2 text-[#B79E7E] shadow-[0_4px_10px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,250,245,0.16)]">
                   <Layers className="h-4 w-4" />
                 </div>
                 <div>
@@ -213,8 +219,8 @@ export function LoginPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 rounded-lg bg-[#433333] p-2 text-[#B79E7E]">
+              <div className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 shadow-[0_6px_16px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,250,245,0.08)] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(0,0,0,0.38)]">
+                <div className="mt-0.5 rounded-lg border border-white/10 bg-[#433333] p-2 text-[#B79E7E] shadow-[0_4px_10px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,250,245,0.16)]">
                   <ClipboardCheck className="h-4 w-4" />
                 </div>
                 <div>
@@ -227,8 +233,8 @@ export function LoginPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 rounded-lg bg-[#433333] p-2 text-[#B79E7E]">
+              <div className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 shadow-[0_6px_16px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,250,245,0.08)] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(0,0,0,0.38)]">
+                <div className="mt-0.5 rounded-lg border border-white/10 bg-[#433333] p-2 text-[#B79E7E] shadow-[0_4px_10px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,250,245,0.16)]">
                   <CheckCircle2 className="h-4 w-4" />
                 </div>
                 <div>
