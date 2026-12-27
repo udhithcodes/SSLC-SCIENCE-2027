@@ -250,23 +250,26 @@ export function Layout({ children }: LayoutProps) {
 
       {/* Bottom User Footer */}
       {profile && (
-        <div className="border-t border-[#E7DCCB] bg-[#F0EADA]/50 p-3">
-          <div className="flex items-center justify-between gap-2">
+        <div className="border-t border-[#E7DCCB] bg-[#FCF4EE] p-3 space-y-2.5">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E7DCCB] text-xs font-bold text-[#302424]">
+              {(profile.full_name || profile.email || 'U').charAt(0).toUpperCase()}
+            </div>
             <div className="min-w-0">
               <p className="truncate text-xs font-semibold text-[#302424]">
-                {profile.full_name || profile.email}
+                {profile.full_name || 'Student'}
               </p>
-              <p className="truncate text-[11px] capitalize text-[#AC9F92]">{profile.role}</p>
+              <p className="truncate text-[11px] text-[#AC9F92]">{profile.email}</p>
             </div>
-            <button
-              type="button"
-              onClick={signOut}
-              title="Sign out"
-              className="rounded-lg p-1.5 text-[#302424] hover:bg-[#E7DCCB] transition-colors"
-            >
-              <LogOut className="h-4 w-4" />
-            </button>
           </div>
+          <button
+            type="button"
+            onClick={signOut}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB] transition-colors"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Sign Out</span>
+          </button>
         </div>
       )}
     </div>
@@ -300,51 +303,62 @@ export function Layout({ children }: LayoutProps) {
       >
         {/* Sticky Top Header */}
         <header className="sticky top-0 z-20 border-b border-[#E7DCCB] bg-[#FCF4EE]/95 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <div className="flex items-center gap-2">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setSidebarOpenMobile(true)}
-                className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2 text-[#302424] hover:bg-[#E7DCCB] lg:hidden"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-2.5 py-2 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB] lg:hidden"
                 aria-label="Open navigation"
               >
                 <Menu className="h-4 w-4" />
+                <span className="hidden xs:inline">Menu</span>
               </button>
               <button
                 type="button"
                 onClick={() => setSidebarCollapsedDesktop((v) => !v)}
-                className="hidden rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2 text-[#302424] hover:bg-[#E7DCCB] lg:inline-flex"
-                title={sidebarCollapsedDesktop ? 'Expand sidebar' : 'Collapse sidebar'}
+                className="hidden items-center gap-1.5 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-1.5 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB] lg:inline-flex"
+                title={sidebarCollapsedDesktop ? 'Open Menu' : 'Close Menu'}
               >
                 {sidebarCollapsedDesktop ? (
-                  <ChevronRight className="h-4 w-4" />
+                  <>
+                    <ChevronRight className="h-3.5 w-3.5" />
+                    <span>Open Menu</span>
+                  </>
                 ) : (
-                  <ChevronLeft className="h-4 w-4" />
+                  <>
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <span>Close Menu</span>
+                  </>
                 )}
               </button>
             </div>
 
             {/* Global Search Bar */}
-            <form onSubmit={handleGlobalSearchSubmit} className="flex-1 max-w-xl">
+            <form onSubmit={handleGlobalSearchSubmit} className="flex-1 min-w-0 max-w-xl">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#AC9F92]" />
                 <input
                   type="text"
                   value={globalSearch}
                   onChange={(e) => setGlobalSearch(e.target.value)}
-                  placeholder="Search chapters, unit numbers, questions, or keywords..."
-                  className="w-full rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] py-2 pl-9 pr-20 text-sm text-[#302424] placeholder-[#AC9F92] focus:border-[#B79E7E] focus:outline-none"
+                  placeholder="Search units, questions, keywords..."
+                  className="w-full rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] py-2 pl-9 pr-14 sm:pr-20 text-xs sm:text-sm text-[#302424] placeholder-[#AC9F92] focus:border-[#B79E7E] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="absolute right-1.5 top-1.5 rounded-lg bg-[#302424] px-3 py-1 text-xs font-medium text-[#FCF4EE] hover:bg-[#433333]"
+                  className="absolute right-1.5 top-1.5 rounded-lg bg-[#302424] px-2.5 sm:px-3 py-1 text-xs font-medium text-[#FCF4EE] hover:bg-[#433333]"
                 >
-                  Search
+                  Go
                 </button>
               </div>
             </form>
 
-            <div className="hidden items-center gap-2 sm:flex">
+            <div className="hidden items-center gap-2 sm:flex shrink-0">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                Online
+              </span>
               {profile?.role === 'admin' && (
                 <Link
                   to="/admin"
@@ -353,20 +367,11 @@ export function Layout({ children }: LayoutProps) {
                   Admin
                 </Link>
               )}
-              <Link
-                to="/profile"
-                className="flex items-center gap-2 rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-1.5 text-xs font-medium text-[#302424] hover:bg-[#E7DCCB]"
-              >
-                <User className="h-3.5 w-3.5" />
-                <span className="max-w-[120px] truncate">
-                  {profile?.full_name || 'Profile'}
-                </span>
-              </Link>
             </div>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-6 sm:py-6">{children}</main>
       </div>
     </div>
   );

@@ -260,7 +260,7 @@ export function ChapterPage() {
       <section className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           {/* 1-Mark / 2-Mark / 4-Mark / 7-Mark Tabs */}
-          <div className="flex flex-wrap gap-2" role="tablist">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist">
             {MARK_TABS.map((tab) => {
               const count = chapter.counts_by_marks?.[String(tab.marks)] ?? 0;
               const isActive = activeMarks === tab.marks;
