@@ -22,6 +22,7 @@ export function LoginPage() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const googleBtnRef = useRef<HTMLDivElement | null>(null);
+  const gsiInitializedRef = useRef(false);
 
   const [devEmail, setDevEmail] = useState('student@sslc2027.local');
   const [devName, setDevName] = useState('Aarav Kumar');
@@ -36,25 +37,28 @@ export function LoginPage() {
 
     const initGsi = () => {
       if (!window.google?.accounts?.id || !googleBtnRef.current) return;
-      window.google.accounts.id.initialize({
-        client_id: googleClientId,
-        callback: async (resp: { credential: string }) => {
-          setError('');
-          setSubmitting(true);
-          try {
-            await signInWithGoogleCredential(resp.credential);
-          } catch (err: any) {
-            setError(err?.message || 'Google sign-in failed.');
-          } finally {
-            setSubmitting(false);
-          }
-        },
-      });
+      if (!gsiInitializedRef.current) {
+        window.google.accounts.id.initialize({
+          client_id: googleClientId,
+          callback: async (resp: { credential: string }) => {
+            setError('');
+            setSubmitting(true);
+            try {
+              await signInWithGoogleCredential(resp.credential);
+            } catch (err: any) {
+              setError(err?.message || 'Google sign-in failed.');
+            } finally {
+              setSubmitting(false);
+            }
+          },
+        });
+        gsiInitializedRef.current = true;
+      }
       googleBtnRef.current.innerHTML = '';
       window.google.accounts.id.renderButton(googleBtnRef.current, {
         theme: 'filled_black',
         size: 'large',
-        width: '100%',
+        width: 320,
         text: 'continue_with',
         shape: 'pill',
       });
