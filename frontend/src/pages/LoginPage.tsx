@@ -115,12 +115,20 @@ export function LoginPage() {
         <div className="flex flex-col justify-between bg-[#302424] p-8 text-[#FCF4EE]">
           <div>
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#B79E7E] text-[#302424]">
-                <BookOpen className="h-6 w-6" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#433333] p-1.5">
+                <img
+                  src="/logo.png"
+                  alt="Magizh Technologies Logo"
+                  className="h-full w-full object-contain"
+                />
               </div>
               <div>
-                <h1 className="font-heading text-xl font-bold tracking-tight">SSLC Science 2027</h1>
-                <p className="text-xs text-[#E7DCCB]">10th Standard Learning & Exam Portal</p>
+                <h1 className="font-heading text-xl font-bold tracking-tight">
+                  Magizh Technologies
+                </h1>
+                <p className="text-xs text-[#E7DCCB]">
+                  SSLC Science 2027 · 10th Std Learning & Exam Portal
+                </p>
               </div>
             </div>
 
@@ -177,7 +185,7 @@ export function LoginPage() {
           </div>
 
           <p className="mt-8 text-xs text-[#AC9F92]">
-            Tamil Nadu SSLC State Board · English Medium
+            Magizh Technologies · Tamil Nadu SSLC State Board (English Medium)
           </p>
         </div>
 

@@ -102,14 +102,18 @@ export function Layout({ children }: LayoutProps) {
       {/* Brand Header */}
       <div className="flex items-center justify-between border-b border-[#E7DCCB] px-4 py-3.5">
         <Link to="/dashboard" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#302424] text-[#FCF4EE]">
-            <BookOpen className="h-4 w-4" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#302424] p-1">
+            <img
+              src="/logo.png"
+              alt="Magizh Technologies"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <p className="font-heading text-sm font-bold leading-tight text-[#302424]">
-              SSLC Science
+              Magizh Technologies
             </p>
-            <p className="text-[11px] font-medium text-[#AC9F92]">10th Std · 2027</p>
+            <p className="text-[11px] font-medium text-[#AC9F92]">SSLC Science 2027</p>
           </div>
         </Link>
         <button
