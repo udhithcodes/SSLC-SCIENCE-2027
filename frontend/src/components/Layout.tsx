@@ -41,7 +41,14 @@ export function Layout({ children }: LayoutProps) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [subjects, setSubjects] = useState<SubjectWithChapters[]>([]);
+  const [subjects, setSubjects] = useState<SubjectWithChapters[]>(() => {
+    try {
+      const cached = sessionStorage.getItem('sslc_subjects_cache');
+      return cached ? JSON.parse(cached) : [];
+    } catch {
+      return [];
+    }
+  });
   const [expandedSubjects, setExpandedSubjects] = useState<Record<string, boolean>>({
     physics: true,
     chemistry: true,
@@ -55,9 +62,16 @@ export function Layout({ children }: LayoutProps) {
 
   useEffect(() => {
     apiRequest<SubjectWithChapters[]>('/api/subjects')
-      .then((data) => setSubjects(data))
+      .then((data) => {
+        setSubjects(data);
+        try {
+          sessionStorage.setItem('sslc_subjects_cache', JSON.stringify(data));
+        } catch {
+          // ignore storage quota errors
+        }
+      })
       .catch(() => {});
-  }, [location.pathname]);
+  }, []);
 
   useEffect(() => {
     setSidebarOpenMobile(false);

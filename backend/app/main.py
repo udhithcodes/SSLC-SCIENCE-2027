@@ -1,7 +1,9 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
 
 from .core.config import REPO_ROOT, get_settings
 from .core.database import Base, engine, session_scope
@@ -12,9 +14,19 @@ from .services.seed import seed_curriculum_if_needed
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     try:
-        Base.metadata.create_all(bind=engine)
-        with session_scope() as db:
-            seed_curriculum_if_needed(db)
+        # Fast-path check: 1 query instead of 12 DDL round-trips on every serverless cold start
+        already_seeded = False
+        try:
+            with engine.connect() as conn:
+                row = conn.execute(text("SELECT 1 FROM questions LIMIT 1")).first()
+                already_seeded = row is not None
+        except Exception:
+            already_seeded = False
+
+        if not already_seeded:
+            Base.metadata.create_all(bind=engine)
+            with session_scope() as db:
+                seed_curriculum_if_needed(db)
     except Exception as exc:
         print(f"[startup] DB init/seed warning: {exc}")
     yield
@@ -28,6 +40,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.add_middleware(GZipMiddleware, minimum_size=500)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,

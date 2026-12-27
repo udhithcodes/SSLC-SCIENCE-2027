@@ -1,18 +1,28 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { Layout } from './components/Layout';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ChapterPage } from './pages/ChapterPage';
-import { SearchPage } from './pages/SearchPage';
-import { BookmarksPage } from './pages/BookmarksPage';
-import { ProgressPage } from './pages/ProgressPage';
-import { ExamSetupPage } from './pages/ExamSetupPage';
-import { ExamRunnerPage } from './pages/ExamRunnerPage';
-import { ExamResultPage } from './pages/ExamResultPage';
-import { ProfilePage } from './pages/ProfilePage';
-import { AdminPage } from './pages/AdminPage';
+
+const SearchPage = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
+const BookmarksPage = lazy(() => import('./pages/BookmarksPage').then((m) => ({ default: m.BookmarksPage })));
+const ProgressPage = lazy(() => import('./pages/ProgressPage').then((m) => ({ default: m.ProgressPage })));
+const ExamSetupPage = lazy(() => import('./pages/ExamSetupPage').then((m) => ({ default: m.ExamSetupPage })));
+const ExamRunnerPage = lazy(() => import('./pages/ExamRunnerPage').then((m) => ({ default: m.ExamRunnerPage })));
+const ExamResultPage = lazy(() => import('./pages/ExamResultPage').then((m) => ({ default: m.ExamResultPage })));
+const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
+
+function PageLoader() {
+  return (
+    <div className="space-y-4">
+      <div className="h-28 animate-pulse rounded-2xl bg-[#FCF4EE]" />
+      <div className="h-44 animate-pulse rounded-xl bg-[#FCF4EE]" />
+    </div>
+  );
+}
 
 function ProtectedRoute({
   children,
@@ -25,7 +35,7 @@ function ProtectedRoute({
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F0EADA] text-sm font-medium text-[#302424]">
-        Loading SSLC Science 2027...
+        Loading Magizh Technologies · SSLC Science 2027...
       </div>
     );
   }
@@ -35,7 +45,11 @@ function ProtectedRoute({
   if (requireAdmin && profile.role !== 'admin') {
     return <Navigate to="/dashboard" replace />;
   }
-  return <Layout>{children}</Layout>;
+  return (
+    <Layout>
+      <Suspense fallback={<PageLoader />}>{children}</Suspense>
+    </Layout>
+  );
 }
 
 export default function App() {
