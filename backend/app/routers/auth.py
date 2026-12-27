@@ -1,15 +1,18 @@
 import uuid
 from fastapi import APIRouter, Depends, HTTPException, status
+from google.auth.transport import requests as google_requests
+from google.oauth2 import id_token as google_id_token
 from sqlalchemy.orm import Session
 
 from ..core.config import Settings, get_settings
 from ..core.database import get_db
-from ..core.security import create_dev_token, get_current_user
+from ..core.security import create_app_token, create_dev_token, get_current_user
 from ..models.tables import Profile, utcnow
 from ..schemas.schemas import (
     AuthConfigStatusOut,
     AuthTokenOut,
     DevLoginIn,
+    GoogleLoginIn,
     ProfileOut,
     ProfileUpdateIn,
 )
@@ -21,10 +24,74 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 def auth_config_status(settings: Settings = Depends(get_settings)):
     return AuthConfigStatusOut(
         supabase_configured=settings.supabase_configured,
-        google_oauth_enabled=settings.supabase_configured,
+        google_oauth_enabled=settings.google_oauth_configured,
+        google_client_id=settings.google_client_id.strip(),
         dev_auth_enabled=settings.dev_auth_enabled,
         environment=settings.environment,
     )
+
+
+@router.post("/google", response_model=AuthTokenOut)
+def google_login(
+    payload: GoogleLoginIn,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+):
+    client_id = settings.google_client_id.strip()
+    if not client_id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="GOOGLE_CLIENT_ID is not configured on the backend.",
+        )
+    try:
+        idinfo = google_id_token.verify_oauth2_token(
+            payload.credential,
+            google_requests.Request(),
+            client_id,
+        )
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid Google credential token.",
+        ) from exc
+
+    email = (idinfo.get("email") or "").strip().lower()
+    if not email or not idinfo.get("email_verified", False):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Verified Google email required.")
+
+    full_name = idinfo.get("name") or email.split("@")[0]
+    avatar_url = idinfo.get("picture") or None
+
+    profile = db.query(Profile).filter(Profile.email == email).first()
+    if profile is None:
+        role = "admin" if email in settings.admin_email_set else "student"
+        profile = Profile(
+            id=str(uuid.uuid4()),
+            email=email,
+            full_name=full_name,
+            avatar_url=avatar_url,
+            role=role,
+            is_active=True,
+            last_active_at=utcnow(),
+        )
+        db.add(profile)
+    else:
+        if email in settings.admin_email_set and profile.role != "admin":
+            profile.role = "admin"
+        if full_name:
+            profile.full_name = full_name
+        if avatar_url:
+            profile.avatar_url = avatar_url
+        profile.last_active_at = utcnow()
+
+    db.commit()
+    db.refresh(profile)
+
+    if not profile.is_active:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account is deactivated.")
+
+    token = create_app_token(profile.id, profile.email, profile.role, profile.full_name, settings)
+    return AuthTokenOut(access_token=token, profile=ProfileOut.model_validate(profile, from_attributes=True))
 
 
 @router.post("/dev-login", response_model=AuthTokenOut)

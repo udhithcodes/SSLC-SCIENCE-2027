@@ -13,6 +13,7 @@ interface AuthContextValue {
   loading: boolean;
   authConfig: AuthConfigStatus | null;
   signInWithGoogle: () => Promise<void>;
+  signInWithGoogleCredential: (credential: string) => Promise<void>;
   signInDev: (email: string, fullName: string, role: 'student' | 'admin') => Promise<void>;
   refreshProfile: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -99,6 +100,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw error;
   };
 
+  const signInWithGoogleCredential = async (credential: string) => {
+    const res = await apiRequest<{ access_token: string; profile: Profile }>('/api/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ credential }),
+    });
+    setStoredDevToken(res.access_token);
+    setProfile(res.profile);
+  };
+
   const signInDev = async (email: string, fullName: string, role: 'student' | 'admin') => {
     const res = await apiRequest<{ access_token: string; profile: Profile }>('/api/auth/dev-login', {
       method: 'POST',
@@ -127,6 +137,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         loading,
         authConfig,
         signInWithGoogle,
+        signInWithGoogleCredential,
         signInDev,
         refreshProfile,
         signOut,

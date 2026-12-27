@@ -6,8 +6,13 @@ from pydantic import BaseModel, Field
 class AuthConfigStatusOut(BaseModel):
     supabase_configured: bool
     google_oauth_enabled: bool
+    google_client_id: str = ""
     dev_auth_enabled: bool
     environment: str
+
+
+class GoogleLoginIn(BaseModel):
+    credential: str = Field(..., min_length=10)
 
 
 class DevLoginIn(BaseModel):

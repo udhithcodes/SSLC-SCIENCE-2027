@@ -1,17 +1,77 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { AlertCircle, BookOpen, CheckCircle2, ClipboardCheck, Layers, Sparkles } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { isSupabaseClientConfigured } from '../lib/supabase';
 
+declare global {
+  interface Window {
+    google?: {
+      accounts: {
+        id: {
+          initialize: (cfg: { client_id: string; callback: (resp: { credential: string }) => void }) => void;
+          renderButton: (el: HTMLElement, opts: Record<string, unknown>) => void;
+        };
+      };
+    };
+  }
+}
+
 export function LoginPage() {
-  const { profile, loading, authConfig, signInWithGoogle, signInDev } = useAuth();
+  const { profile, loading, authConfig, signInWithGoogle, signInWithGoogleCredential, signInDev } = useAuth();
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const googleBtnRef = useRef<HTMLDivElement | null>(null);
 
   const [devEmail, setDevEmail] = useState('student@sslc2027.local');
   const [devName, setDevName] = useState('Aarav Kumar');
   const [devRole, setDevRole] = useState<'student' | 'admin'>('student');
+
+  const googleClientId =
+    (import.meta.env.VITE_GOOGLE_CLIENT_ID || '').trim() ||
+    (authConfig?.google_client_id || '').trim();
+
+  useEffect(() => {
+    if (!googleClientId || !googleBtnRef.current) return;
+
+    const initGsi = () => {
+      if (!window.google?.accounts?.id || !googleBtnRef.current) return;
+      window.google.accounts.id.initialize({
+        client_id: googleClientId,
+        callback: async (resp: { credential: string }) => {
+          setError('');
+          setSubmitting(true);
+          try {
+            await signInWithGoogleCredential(resp.credential);
+          } catch (err: any) {
+            setError(err?.message || 'Google sign-in failed.');
+          } finally {
+            setSubmitting(false);
+          }
+        },
+      });
+      googleBtnRef.current.innerHTML = '';
+      window.google.accounts.id.renderButton(googleBtnRef.current, {
+        theme: 'filled_black',
+        size: 'large',
+        width: '100%',
+        text: 'continue_with',
+        shape: 'pill',
+      });
+    };
+
+    if (window.google?.accounts?.id) {
+      initGsi();
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.defer = true;
+    script.onload = initGsi;
+    document.head.appendChild(script);
+  }, [googleClientId, signInWithGoogleCredential]);
 
   if (!loading && profile) {
     return <Navigate to="/dashboard" replace />;
@@ -42,6 +102,7 @@ export function LoginPage() {
   };
 
   const supabaseReady = isSupabaseClientConfigured && (authConfig?.supabase_configured ?? true);
+  const googleReady = Boolean(googleClientId) || supabaseReady;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#F0EADA] px-4 py-10">
@@ -133,22 +194,26 @@ export function LoginPage() {
           )}
 
           {/* Google OAuth Button */}
-          <button
-            type="button"
-            onClick={handleGoogleLogin}
-            disabled={submitting || !supabaseReady}
-            className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#302424] px-4 py-3 text-sm font-semibold text-[#FCF4EE] shadow-sm transition-colors hover:bg-[#433333] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#FCF4EE"
-                d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z"
-              />
-            </svg>
-            <span>Continue with Google</span>
-          </button>
+          {googleClientId ? (
+            <div ref={googleBtnRef} className="flex w-full justify-center" />
+          ) : (
+            <button
+              type="button"
+              onClick={handleGoogleLogin}
+              disabled={submitting || !supabaseReady}
+              className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#302424] px-4 py-3 text-sm font-semibold text-[#FCF4EE] shadow-sm transition-colors hover:bg-[#433333] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#FCF4EE"
+                  d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z"
+                />
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+          )}
 
-          {!supabaseReady && (
+          {!googleReady && (
             <div className="mt-4 rounded-xl border border-[#B79E7E] bg-[#FFFAF5] p-3.5 text-xs text-[#433333]">
               <p className="font-semibold text-[#302424]">Neon & Google OAuth Setup Notice</p>
               <p className="mt-1 leading-relaxed">

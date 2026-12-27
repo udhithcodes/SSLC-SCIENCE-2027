@@ -12,6 +12,7 @@ export interface Profile {
 export interface AuthConfigStatus {
   supabase_configured: boolean;
   google_oauth_enabled: boolean;
+  google_client_id?: string;
   dev_auth_enabled: boolean;
   environment: string;
 }

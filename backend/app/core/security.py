@@ -25,7 +25,7 @@ def _get_jwks_client(supabase_url: str) -> PyJWKClient:
     return _jwks_client_cache[jwks_url]
 
 
-def create_dev_token(user_id: str, email: str, role: str, full_name: str, settings: Settings) -> str:
+def create_app_token(user_id: str, email: str, role: str, full_name: str, settings: Settings) -> str:
     now = datetime.now(timezone.utc)
     payload = {
         "sub": user_id,
@@ -33,7 +33,7 @@ def create_dev_token(user_id: str, email: str, role: str, full_name: str, settin
         "role": "authenticated",
         "app_role": role,
         "user_metadata": {"full_name": full_name},
-        "iss": "sslc-science-local-dev",
+        "iss": "sslc-science-app",
         "aud": "authenticated",
         "iat": int(now.timestamp()),
         "exp": int((now + timedelta(days=7)).timestamp()),
@@ -41,21 +41,27 @@ def create_dev_token(user_id: str, email: str, role: str, full_name: str, settin
     return jwt.encode(payload, settings.dev_jwt_secret, algorithm="HS256")
 
 
+def create_dev_token(user_id: str, email: str, role: str, full_name: str, settings: Settings) -> str:
+    return create_app_token(user_id, email, role, full_name, settings)
+
+
 def decode_supabase_or_dev_jwt(token: str, settings: Settings) -> dict:
-    # 1. Local dev JWT path (only when Supabase is not configured & dev auth allowed)
-    if settings.dev_auth_enabled:
-        try:
-            unverified = jwt.get_unverified_header(token)
-            claims_peek = jwt.decode(token, options={"verify_signature": False})
-            if claims_peek.get("iss") == "sslc-science-local-dev":
-                return jwt.decode(
-                    token,
-                    settings.dev_jwt_secret,
-                    algorithms=["HS256"],
-                    audience="authenticated",
-                )
-        except jwt.PyJWTError:
-            pass
+    # 1. App-issued JWT path (Google OAuth via Neon or local dev)
+    try:
+        claims_peek = jwt.decode(token, options={"verify_signature": False})
+        if claims_peek.get("iss") in ("sslc-science-app", "sslc-science-local-dev"):
+            if claims_peek.get("iss") == "sslc-science-local-dev" and not settings.dev_auth_enabled:
+                raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Dev auth disabled")
+            return jwt.decode(
+                token,
+                settings.dev_jwt_secret,
+                algorithms=["HS256"],
+                audience="authenticated",
+            )
+    except HTTPException:
+        raise
+    except jwt.PyJWTError:
+        pass
 
     # 2. Supabase JWT verification via HS256 secret or JWKS
     try:
