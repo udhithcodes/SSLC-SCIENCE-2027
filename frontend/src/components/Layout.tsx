@@ -227,6 +227,10 @@ export function Layout({ children }: LayoutProps) {
             <FileSpreadsheet className="h-4 w-4 shrink-0" />
             <span>Mock Examinations</span>
           </NavLink>
+          <NavLink to="/search" className={navLinkClass}>
+            <Search className="h-4 w-4 shrink-0" />
+            <span>Search Syllabus</span>
+          </NavLink>
           <NavLink to="/bookmarks" className={navLinkClass}>
             <Bookmark className="h-4 w-4 shrink-0" />
             <span>Important Questions</span>
@@ -303,21 +307,21 @@ export function Layout({ children }: LayoutProps) {
       >
         {/* Sticky Top Header */}
         <header className="sticky top-0 z-20 border-b border-[#E7DCCB] bg-[#FCF4EE]/95 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+          <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setSidebarOpenMobile(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-2.5 py-2 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB] lg:hidden"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-2.5 py-2 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB] lg:hidden"
                 aria-label="Open navigation"
               >
                 <Menu className="h-4 w-4" />
-                <span className="hidden xs:inline">Menu</span>
+                <span>Menu</span>
               </button>
               <button
                 type="button"
                 onClick={() => setSidebarCollapsedDesktop((v) => !v)}
-                className="hidden items-center gap-1.5 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-1.5 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB] lg:inline-flex"
+                className="hidden shrink-0 items-center gap-1.5 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-1.5 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB] lg:inline-flex"
                 title={sidebarCollapsedDesktop ? 'Open Menu' : 'Close Menu'}
               >
                 {sidebarCollapsedDesktop ? (
@@ -334,27 +338,11 @@ export function Layout({ children }: LayoutProps) {
               </button>
             </div>
 
-            {/* Global Search Bar */}
-            <form onSubmit={handleGlobalSearchSubmit} className="flex-1 min-w-0 max-w-xl">
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#AC9F92]" />
-                <input
-                  type="text"
-                  value={globalSearch}
-                  onChange={(e) => setGlobalSearch(e.target.value)}
-                  placeholder="Search units, questions, keywords..."
-                  className="w-full rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] py-2 pl-9 pr-14 sm:pr-20 text-xs sm:text-sm text-[#302424] placeholder-[#AC9F92] focus:border-[#B79E7E] focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="absolute right-1.5 top-1.5 rounded-lg bg-[#302424] px-2.5 sm:px-3 py-1 text-xs font-medium text-[#FCF4EE] hover:bg-[#433333]"
-                >
-                  Go
-                </button>
-              </div>
-            </form>
+            <p className="flex-1 min-w-0 truncate text-center text-xs sm:text-sm font-semibold text-[#302424]">
+              Tamil Nadu Class 10 Science
+            </p>
 
-            <div className="hidden items-center gap-2 sm:flex shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Online
@@ -362,7 +350,7 @@ export function Layout({ children }: LayoutProps) {
               {profile?.role === 'admin' && (
                 <Link
                   to="/admin"
-                  className="rounded-lg border border-[#B79E7E] bg-[#E7DCCB]/50 px-3 py-1.5 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB]"
+                  className="hidden sm:inline-flex rounded-lg border border-[#B79E7E] bg-[#E7DCCB]/50 px-3 py-1.5 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB]"
                 >
                   Admin
                 </Link>
@@ -371,7 +359,7 @@ export function Layout({ children }: LayoutProps) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-6 sm:py-6">{children}</main>
+        <main className="w-full flex-1 px-4 py-4 sm:px-6 sm:py-6">{children}</main>
       </div>
     </div>
   );
