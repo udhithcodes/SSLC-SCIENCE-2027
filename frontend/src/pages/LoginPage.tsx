@@ -35,7 +35,19 @@ export function LoginPage() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [gsiReady, setGsiReady] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false,
+  );
   const tokenClientRef = useRef<{ requestAccessToken: (opts?: { prompt?: string }) => void } | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const [devEmail, setDevEmail] = useState('student@sslc2027.local');
   const [devName, setDevName] = useState('Aarav Kumar');
@@ -140,7 +152,7 @@ export function LoginPage() {
   const googleReady = Boolean(googleClientId) || supabaseReady;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F0EADA] px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center overflow-x-hidden bg-[#F0EADA] px-4 py-10">
       <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] shadow-lg md:grid-cols-2">
         {/* Left Panel: Brand & Features */}
         <div className="flex flex-col justify-between bg-[#302424] p-8 text-[#FCF4EE]">
@@ -221,119 +233,157 @@ export function LoginPage() {
         </div>
 
         {/* Right Panel: Welcome & Sign-In */}
-        <div className="flex flex-col justify-center p-8 sm:p-10">
-          <div className="mb-6">
-            <h2 className="font-heading text-2xl font-bold text-[#302424]">Welcome back</h2>
-            <p className="mt-1 text-sm text-[#433333]">
-              Sign in to continue your 10th Standard Science preparation.
-            </p>
-          </div>
-
-          {error && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 p-3.5 text-sm text-red-900">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
-              <span>{error}</span>
-            </div>
+        <div className="relative flex flex-col justify-center overflow-hidden p-8 sm:p-10">
+          {prefersReducedMotion ? (
+            <img
+              src="/login-bg-poster.jpg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+            />
+          ) : (
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster="/login-bg-poster.jpg"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+            >
+              <source src="/login-bg-loop.mp4" type="video/mp4" />
+            </video>
           )}
 
-          {/* Native Warm Ivory Google OAuth Button */}
-          <button
-            type="button"
-            onClick={handleGoogleButtonClick}
-            disabled={submitting || !googleReady || (Boolean(googleClientId) && !gsiReady)}
-            className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#B79E7E] bg-[#FFFAF5] px-4 py-3 text-sm font-semibold text-[#302424] shadow-sm transition-colors hover:bg-[#F0EADA]/70 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#EA4335"
-                d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.49 14.97 0 12 0 7.31 0 3.25 2.69 1.28 6.62l3.68 2.86C5.83 6.89 8.66 5 12 5Z"
-              />
-              <path
-                fill="#4285F4"
-                d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.72 2.89c2.17-2 3.7-4.94 3.7-8.71Z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M4.96 14.52A7.18 7.18 0 0 1 4.58 12c0-.88.15-1.73.38-2.52L1.28 6.62A11.96 11.96 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l3.68-2.86Z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.72-2.89c-1.08.72-2.45 1.16-4.21 1.16-3.34 0-6.17-1.89-7.04-4.84L1.28 17.38C3.25 21.31 7.31 24 12 24Z"
-              />
-            </svg>
-            <span>
-              {submitting ? 'Signing in with Google...' : 'Continue with Google'}
-            </span>
-          </button>
+          {/* Dark Warm Overlay above video */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1]"
+            style={{
+              background: 'linear-gradient(180deg, rgba(20,12,10,.55), rgba(20,12,10,.75))',
+            }}
+          />
 
-          <p className="mt-4 text-center text-xs text-[#AC9F92]">
-            Your progress and examination records are securely isolated to your account.
-          </p>
-
-          {!googleReady && (
-            <div className="mt-4 rounded-xl border border-[#B79E7E] bg-[#FFFAF5] p-3.5 text-xs text-[#433333]">
-              <p className="font-semibold text-[#302424]">Neon & Google OAuth Setup Notice</p>
-              <p className="mt-1 leading-relaxed">
-                Database is powered by <strong>Neon PostgreSQL</strong>. To enable Google OAuth, configure{' '}
-                <code className="rounded bg-[#E7DCCB]/60 px-1">VITE_GOOGLE_CLIENT_ID</code> in{' '}
-                <code className="rounded bg-[#E7DCCB]/60 px-1">frontend/.env</code> and{' '}
-                <code className="rounded bg-[#E7DCCB]/60 px-1">GOOGLE_CLIENT_ID</code> on the backend.
+          <div className="relative z-10">
+            <div className="mb-6">
+              <h2
+                className="font-heading text-2xl font-bold text-[#FFFAF5]"
+                style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.45)' }}
+              >
+                Welcome back
+              </h2>
+              <p className="mt-1 text-sm text-[#FCF4EE]/90">
+                Sign in to continue your 10th Standard Science preparation.
               </p>
             </div>
-          )}
 
-          {/* Local Dev Login (only shown when backend has ALLOW_DEV_AUTH=true) */}
-          {authConfig?.dev_auth_enabled && (
-            <form onSubmit={handleDevLogin} className="mt-6 border-t border-[#E7DCCB] pt-5 space-y-3">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B79E7E]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Local Development Sign-In</span>
+            {error && (
+              <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50/95 p-3.5 text-sm text-red-900">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
+                <span>{error}</span>
               </div>
+            )}
 
-              <div>
-                <label className="block text-xs font-medium text-[#433333]">Email</label>
-                <input
-                  type="email"
-                  required
-                  value={devEmail}
-                  onChange={(e) => setDevEmail(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-sm text-[#302424] focus:border-[#B79E7E] focus:outline-none"
+            {/* Native Solid Cream Google OAuth Button */}
+            <button
+              type="button"
+              onClick={handleGoogleButtonClick}
+              disabled={submitting || !googleReady || (Boolean(googleClientId) && !gsiReady)}
+              className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#E7DCCB] bg-[#FDF6F0] px-4 py-3 text-sm font-semibold text-[#302424] shadow-md transition-colors hover:bg-[#F5E9DD] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#EA4335"
+                  d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.49 14.97 0 12 0 7.31 0 3.25 2.69 1.28 6.62l3.68 2.86C5.83 6.89 8.66 5 12 5Z"
                 />
-              </div>
+                <path
+                  fill="#4285F4"
+                  d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.72 2.89c2.17-2 3.7-4.94 3.7-8.71Z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M4.96 14.52A7.18 7.18 0 0 1 4.58 12c0-.88.15-1.73.38-2.52L1.28 6.62A11.96 11.96 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l3.68-2.86Z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.72-2.89c-1.08.72-2.45 1.16-4.21 1.16-3.34 0-6.17-1.89-7.04-4.84L1.28 17.38C3.25 21.31 7.31 24 12 24Z"
+                />
+              </svg>
+              <span>
+                {submitting ? 'Signing in with Google...' : 'Continue with Google'}
+              </span>
+            </button>
 
-              <div className="grid grid-cols-2 gap-2.5">
+            <p className="mt-4 text-center text-xs" style={{ color: 'rgba(255,255,255,.7)' }}>
+              Your progress and examination records are securely isolated to your account.
+            </p>
+
+            {!googleReady && (
+              <div className="mt-4 rounded-xl border border-[#B79E7E] bg-[#FDF6F0]/95 p-3.5 text-xs text-[#433333]">
+                <p className="font-semibold text-[#302424]">Neon & Google OAuth Setup Notice</p>
+                <p className="mt-1 leading-relaxed">
+                  Database is powered by <strong>Neon PostgreSQL</strong>. To enable Google OAuth, configure{' '}
+                  <code className="rounded bg-[#E7DCCB]/60 px-1">VITE_GOOGLE_CLIENT_ID</code> in{' '}
+                  <code className="rounded bg-[#E7DCCB]/60 px-1">frontend/.env</code> and{' '}
+                  <code className="rounded bg-[#E7DCCB]/60 px-1">GOOGLE_CLIENT_ID</code> on the backend.
+                </p>
+              </div>
+            )}
+
+            {/* Local Dev Login (only shown when backend has ALLOW_DEV_AUTH=true) */}
+            {authConfig?.dev_auth_enabled && (
+              <form onSubmit={handleDevLogin} className="mt-6 border-t border-white/20 pt-5 space-y-3">
+                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#E7DCCB]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Local Development Sign-In</span>
+                </div>
+
                 <div>
-                  <label className="block text-xs font-medium text-[#433333]">Name</label>
+                  <label className="block text-xs font-medium text-[#FCF4EE]">Email</label>
                   <input
-                    type="text"
+                    type="email"
                     required
-                    value={devName}
-                    onChange={(e) => setDevName(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-sm text-[#302424] focus:border-[#B79E7E] focus:outline-none"
+                    value={devEmail}
+                    onChange={(e) => setDevEmail(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FDF6F0] px-3 py-2 text-sm text-[#302424] focus:border-[#B79E7E] focus:outline-none"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-medium text-[#433333]">Role</label>
-                  <select
-                    value={devRole}
-                    onChange={(e) => setDevRole(e.target.value as 'student' | 'admin')}
-                    className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-sm text-[#302424] focus:border-[#B79E7E] focus:outline-none"
-                  >
-                    <option value="student">Student</option>
-                    <option value="admin">Admin</option>
-                  </select>
-                </div>
-              </div>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full rounded-xl border border-[#302424] bg-[#FFFAF5] px-4 py-2.5 text-sm font-semibold text-[#302424] hover:bg-[#E7DCCB] transition-colors"
-              >
-                {submitting ? 'Signing in...' : `Sign in as ${devRole === 'admin' ? 'Admin' : 'Student'}`}
-              </button>
-            </form>
-          )}
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-xs font-medium text-[#FCF4EE]">Name</label>
+                    <input
+                      type="text"
+                      required
+                      value={devName}
+                      onChange={(e) => setDevName(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FDF6F0] px-3 py-2 text-sm text-[#302424] focus:border-[#B79E7E] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#FCF4EE]">Role</label>
+                    <select
+                      value={devRole}
+                      onChange={(e) => setDevRole(e.target.value as 'student' | 'admin')}
+                      className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FDF6F0] px-3 py-2 text-sm text-[#302424] focus:border-[#B79E7E] focus:outline-none"
+                    >
+                      <option value="student">Student</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full rounded-xl border border-[#E7DCCB] bg-[#FDF6F0] px-4 py-2.5 text-sm font-semibold text-[#302424] hover:bg-[#F5E9DD] transition-colors"
+                >
+                  {submitting ? 'Signing in...' : `Sign in as ${devRole === 'admin' ? 'Admin' : 'Student'}`}
+                </button>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </div>
