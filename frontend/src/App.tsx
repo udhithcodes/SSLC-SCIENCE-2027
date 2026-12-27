@@ -2,6 +2,8 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { Layout } from './components/Layout';
+import { BrandLoader } from './components/BrandLoader';
+import { ListPageSkeleton, TopProgressBar } from './components/Skeletons';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ChapterPage } from './pages/ChapterPage';
@@ -17,10 +19,10 @@ const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default:
 
 function PageLoader() {
   return (
-    <div className="space-y-4">
-      <div className="h-28 animate-pulse rounded-2xl bg-[#FCF4EE]" />
-      <div className="h-44 animate-pulse rounded-xl bg-[#FCF4EE]" />
-    </div>
+    <>
+      <TopProgressBar active />
+      <ListPageSkeleton />
+    </>
   );
 }
 
@@ -33,11 +35,7 @@ function ProtectedRoute({
 }) {
   const { profile, loading } = useAuth();
   if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F0EADA] text-sm font-medium text-[#302424]">
-        Loading Magizh Technologies · SSLC Science 2027...
-      </div>
-    );
+    return <BrandLoader />;
   }
   if (!profile) {
     return <Navigate to="/login" replace />;

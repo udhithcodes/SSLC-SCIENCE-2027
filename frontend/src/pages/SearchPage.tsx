@@ -4,6 +4,7 @@ import { BookOpen, Search } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { SearchResults } from '../types';
 import { QuestionCard } from '../components/QuestionCard';
+import { ListPageSkeleton } from '../components/Skeletons';
 
 export function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -109,7 +110,7 @@ export function SearchPage() {
         </form>
       </section>
 
-      {loading && <div className="h-40 animate-pulse rounded-xl bg-[#FCF4EE]" />}
+      {loading && <ListPageSkeleton />}
 
       {!loading && results && (
         <div className="space-y-6">

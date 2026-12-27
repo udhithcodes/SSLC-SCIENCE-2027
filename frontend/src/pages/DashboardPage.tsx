@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { DashboardData } from '../types';
+import { DashboardSkeleton } from '../components/Skeletons';
 
 const SUBJECT_META: Record<string, { icon: JSX.Element; firstUnit: number; unitsLabel: string }> = {
   physics: { icon: <Atom className="h-5 w-5" />, firstUnit: 1, unitsLabel: 'Units 1 – 6' },
@@ -38,16 +39,7 @@ export function DashboardPage() {
   }, []);
 
   if (loading) {
-    return (
-      <div className="space-y-4">
-        <div className="h-32 animate-pulse rounded-2xl bg-[#FCF4EE]" />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-24 animate-pulse rounded-xl bg-[#FCF4EE]" />
-          ))}
-        </div>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   if (error || !data) {
@@ -59,7 +51,7 @@ export function DashboardPage() {
   }
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="space-y-5 sm:space-y-6 animate-fade-in">
       {/* Active Incomplete Exam Banner (above Welcome Hero, matching reference) */}
       {data.active_attempt && (
         <section className="rounded-2xl border border-[#B79E7E] bg-[#FCF4EE] p-4 sm:p-5 shadow-sm">

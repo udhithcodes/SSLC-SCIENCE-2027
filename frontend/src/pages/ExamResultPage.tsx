@@ -4,6 +4,7 @@ import { ArrowLeft, CheckCircle2, Trophy, XCircle } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { ExamResult } from '../types';
 import { RichContent } from '../components/RichContent';
+import { ListPageSkeleton } from '../components/Skeletons';
 
 export function ExamResultPage() {
   const { attemptId } = useParams<{ attemptId: string }>();
@@ -20,7 +21,7 @@ export function ExamResultPage() {
   }, [attemptId]);
 
   if (loading) {
-    return <div className="h-56 animate-pulse rounded-2xl bg-[#FCF4EE]" />;
+    return <ListPageSkeleton />;
   }
 
   if (error || !result) {

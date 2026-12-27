@@ -24,6 +24,7 @@ import {
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../contexts/AuthContext';
 import { SubjectWithChapters } from '../types';
+import { TopProgressBar } from './Skeletons';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -59,6 +60,13 @@ export function Layout({ children }: LayoutProps) {
   const [sidebarCollapsedDesktop, setSidebarCollapsedDesktop] = useState(false);
   const [chapterFilter, setChapterFilter] = useState('');
   const [globalSearch, setGlobalSearch] = useState('');
+  const [routeTransitioning, setRouteTransitioning] = useState(false);
+
+  useEffect(() => {
+    setRouteTransitioning(true);
+    const t = setTimeout(() => setRouteTransitioning(false), 380);
+    return () => clearTimeout(t);
+  }, [location.pathname]);
 
   useEffect(() => {
     apiRequest<SubjectWithChapters[]>('/api/subjects')
@@ -281,6 +289,7 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen bg-[#F0EADA] text-[#302424]">
+      <TopProgressBar active={routeTransitioning} />
       {/* Fixed Desktop Sidebar */}
       {!sidebarCollapsedDesktop && (
         <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 lg:block">

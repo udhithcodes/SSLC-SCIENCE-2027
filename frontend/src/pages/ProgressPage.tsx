@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BarChart3, CheckCircle2, Circle, Layers } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { ProgressSummary } from '../types';
+import { ListPageSkeleton } from '../components/Skeletons';
 
 export function ProgressPage() {
   const [progress, setProgress] = useState<ProgressSummary | null>(null);
@@ -16,7 +17,7 @@ export function ProgressPage() {
   }, []);
 
   if (loading) {
-    return <div className="h-48 animate-pulse rounded-2xl bg-[#FCF4EE]" />;
+    return <ListPageSkeleton />;
   }
 
   if (!progress) {

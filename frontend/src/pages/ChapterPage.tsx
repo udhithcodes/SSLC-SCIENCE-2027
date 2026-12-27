@@ -12,6 +12,7 @@ import {
 import { apiRequest, resolveAssetUrl } from '../lib/api';
 import { ChapterDetail, Question } from '../types';
 import { QuestionCard } from '../components/QuestionCard';
+import { ChapterSkeleton } from '../components/Skeletons';
 
 const MARK_TABS: Array<{ marks: 1 | 2 | 4 | 7; label: string }> = [
   { marks: 1, label: '1-Mark' },
@@ -122,13 +123,7 @@ export function ChapterPage() {
   }, [questions, activeMarks]);
 
   if (loading) {
-    return (
-      <div className="space-y-4">
-        <div className="h-32 animate-pulse rounded-2xl bg-[#FCF4EE]" />
-        <div className="h-14 animate-pulse rounded-xl bg-[#FCF4EE]" />
-        <div className="h-48 animate-pulse rounded-xl bg-[#FCF4EE]" />
-      </div>
-    );
+    return <ChapterSkeleton />;
   }
 
   if (error || !chapter) {
@@ -149,7 +144,7 @@ export function ChapterPage() {
     Boolean(chapter.notes_json?.mind_map_image);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 animate-fade-in">
       {/* Chapter Header */}
       <section className="rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-6 shadow-sm">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">

@@ -3,6 +3,7 @@ import { Bookmark } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { Question, SubjectWithChapters } from '../types';
 import { QuestionCard } from '../components/QuestionCard';
+import { ListPageSkeleton } from '../components/Skeletons';
 
 export function BookmarksPage() {
   const [subjects, setSubjects] = useState<SubjectWithChapters[]>([]);
@@ -114,7 +115,7 @@ export function BookmarksPage() {
       </section>
 
       {loading ? (
-        <div className="h-40 animate-pulse rounded-xl bg-[#FCF4EE]" />
+        <ListPageSkeleton />
       ) : questions.length === 0 ? (
         <div className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-8 text-center text-sm text-[#AC9F92]">
           No bookmarked questions match these filters.

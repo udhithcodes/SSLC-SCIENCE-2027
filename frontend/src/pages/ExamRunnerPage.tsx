@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { apiRequest, resolveAssetUrl } from '../lib/api';
 import { ExamAttemptPublic } from '../types';
+import { ExamSkeleton } from '../components/Skeletons';
 
 export function ExamRunnerPage() {
   const { attemptId } = useParams<{ attemptId: string }>();
@@ -87,7 +88,7 @@ export function ExamRunnerPage() {
   };
 
   if (loading) {
-    return <div className="h-64 animate-pulse rounded-2xl bg-[#FCF4EE]" />;
+    return <ExamSkeleton />;
   }
 
   if (error || !attempt) {
