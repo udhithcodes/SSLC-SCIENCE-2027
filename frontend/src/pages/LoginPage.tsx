@@ -249,9 +249,11 @@ export function LoginPage() {
             </div>
           </div>
 
-          <p className="mt-8 text-xs text-[#AC9F92]">
-            Magizh Technologies · Tamil Nadu SSLC State Board (English Medium)
-          </p>
+          <div className="relative z-10 mt-6 border-t border-[#E7DCCB]/20 pt-5">
+            <p className="text-xs text-[#AC9F92]">
+              Magizh Technologies · Tamil Nadu SSLC State Board
+            </p>
+          </div>
         </div>
 
         {/* Right Panel: Welcome & Sign-In */}
