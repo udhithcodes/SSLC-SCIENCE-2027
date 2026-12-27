@@ -150,16 +150,17 @@ export function LoginPage() {
 
           {!supabaseReady && (
             <div className="mt-4 rounded-xl border border-[#B79E7E] bg-[#FFFAF5] p-3.5 text-xs text-[#433333]">
-              <p className="font-semibold text-[#302424]">Supabase Google OAuth Setup Notice</p>
+              <p className="font-semibold text-[#302424]">Neon & Google OAuth Setup Notice</p>
               <p className="mt-1 leading-relaxed">
-                Google OAuth requires <code className="rounded bg-[#E7DCCB]/60 px-1">VITE_SUPABASE_URL</code> and{' '}
-                <code className="rounded bg-[#E7DCCB]/60 px-1">VITE_SUPABASE_ANON_KEY</code> in{' '}
-                <code className="rounded bg-[#E7DCCB]/60 px-1">frontend/.env</code>, plus Supabase credentials on the backend.
+                Database is powered by <strong>Neon PostgreSQL</strong>. To enable Google OAuth, configure{' '}
+                <code className="rounded bg-[#E7DCCB]/60 px-1">VITE_GOOGLE_CLIENT_ID</code> (or Neon Auth) in{' '}
+                <code className="rounded bg-[#E7DCCB]/60 px-1">frontend/.env</code> and{' '}
+                <code className="rounded bg-[#E7DCCB]/60 px-1">GOOGLE_CLIENT_ID</code> on the backend.
               </p>
             </div>
           )}
 
-          {/* Local Dev Login (only shown when backend has ALLOW_DEV_AUTH=true and Supabase is not active) */}
+          {/* Local Dev Login (only shown when backend has ALLOW_DEV_AUTH=true) */}
           {authConfig?.dev_auth_enabled && (
             <form onSubmit={handleDevLogin} className="mt-6 border-t border-[#E7DCCB] pt-5 space-y-3">
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B79E7E]">

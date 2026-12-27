@@ -87,7 +87,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInWithGoogle = async () => {
     if (!supabase || !isSupabaseClientConfigured) {
       throw new Error(
-        'Supabase Google OAuth is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in frontend/.env.',
+        'Google OAuth is not configured yet. Set your OAuth credentials in frontend/.env and backend/.env.',
       );
     }
     const { error } = await supabase.auth.signInWithOAuth({

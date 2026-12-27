@@ -36,7 +36,7 @@ def dev_login(
     if not settings.dev_auth_enabled:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Local development sign-in is disabled when Supabase Auth is active.",
+            detail="Local development sign-in is disabled in production mode.",
         )
     email = payload.email.strip().lower()
     profile = db.query(Profile).filter(Profile.email == email).first()

@@ -68,7 +68,7 @@ def decode_supabase_or_dev_jwt(token: str, settings: Settings) -> dict:
         if not settings.supabase_jwt_secret:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Supabase JWT secret is not configured on backend",
+                detail="JWT secret is not configured on backend",
             )
         try:
             return jwt.decode(
