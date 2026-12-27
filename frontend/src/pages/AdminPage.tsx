@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Building2,
   CheckCircle2,
   Download,
   Edit3,
@@ -12,12 +13,14 @@ import { apiRequest } from '../lib/api';
 import {
   AdminAnalytics,
   AdminStudentRow,
+  DepartmentRecord,
   PdfUploadRecord,
   Question,
+  SchoolRecord,
   SubjectWithChapters,
 } from '../types';
 
-type AdminTab = 'questions' | 'pdf' | 'chapters' | 'students';
+type AdminTab = 'questions' | 'pdf' | 'chapters' | 'schools' | 'students';
 
 export function AdminPage() {
   const [tab, setTab] = useState<AdminTab>('questions');
@@ -52,6 +55,24 @@ export function AdminPage() {
   const [newChapTitle, setNewChapTitle] = useState('');
   const [newChapSubjectId, setNewChapSubjectId] = useState('');
 
+  // Schools & Departments Management
+  const [schools, setSchools] = useState<SchoolRecord[]>([]);
+  const [schoolStatusFilter, setSchoolStatusFilter] = useState('');
+  const [schoolSearch, setSchoolSearch] = useState('');
+  const [schoolMsg, setSchoolMsg] = useState('');
+  const [schoolErr, setSchoolErr] = useState('');
+  const [newSchoolName, setNewSchoolName] = useState('');
+  const [newSchoolLoc, setNewSchoolLoc] = useState('Sathyamangalam, Erode, Tamil Nadu');
+  const [newSchoolDistrict, setNewSchoolDistrict] = useState('Erode');
+  const [newSchoolBoard, setNewSchoolBoard] = useState('Tamil Nadu State Board');
+  const [newSchoolClasses, setNewSchoolClasses] = useState('Classes 6 to 12 (SSLC)');
+  const [newSchoolOffers10, setNewSchoolOffers10] = useState(true);
+  const [newSchoolMgmt, setNewSchoolMgmt] = useState<'Government' | 'Private'>('Private');
+
+  const [departments, setDepartments] = useState<DepartmentRecord[]>([]);
+  const [newDeptName, setNewDeptName] = useState('');
+  const [newDeptLevel, setNewDeptLevel] = useState('SSLC / Class 10 & Higher Secondary');
+
   const loadOverview = async () => {
     const [an, subj] = await Promise.all([
       apiRequest<AdminAnalytics>('/api/admin/analytics'),
@@ -74,6 +95,18 @@ export function AdminPage() {
     setQuestions(data);
   };
 
+  const loadSchoolsAndDepartments = async () => {
+    const params = new URLSearchParams();
+    if (schoolStatusFilter) params.set('verification_status', schoolStatusFilter);
+    if (schoolSearch.trim()) params.set('q', schoolSearch.trim());
+    const [scList, dpList] = await Promise.all([
+      apiRequest<SchoolRecord[]>(`/api/admin/schools?${params.toString()}`),
+      apiRequest<DepartmentRecord[]>('/api/admin/departments'),
+    ]);
+    setSchools(scList);
+    setDepartments(dpList);
+  };
+
   useEffect(() => {
     loadOverview().catch(() => {});
   }, []);
@@ -81,6 +114,7 @@ export function AdminPage() {
   useEffect(() => {
     if (tab === 'questions') loadQuestions().catch(() => {});
     if (tab === 'pdf') apiRequest<PdfUploadRecord[]>('/api/admin/pdf-uploads').then(setUploads).catch(() => {});
+    if (tab === 'schools') loadSchoolsAndDepartments().catch(() => {});
     if (tab === 'students') {
       Promise.all([
         apiRequest<AdminStudentRow[]>('/api/admin/students'),
@@ -195,6 +229,96 @@ export function AdminPage() {
     URL.revokeObjectURL(url);
   };
 
+  const handleCreateSchool = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSchoolErr('');
+    setSchoolMsg('');
+    if (!newSchoolName.trim()) return;
+    const isStateBoard =
+      newSchoolBoard.toLowerCase().includes('tamil nadu') ||
+      newSchoolBoard.toLowerCase().includes('state board') ||
+      newSchoolBoard.toLowerCase().includes('matriculation');
+    const canRecommend = isStateBoard && newSchoolOffers10;
+    try {
+      await apiRequest('/api/admin/schools', {
+        method: 'POST',
+        body: JSON.stringify({
+          school_name: newSchoolName.trim(),
+          location: newSchoolLoc.trim(),
+          district: newSchoolDistrict.trim() || 'Erode',
+          education_board: newSchoolBoard,
+          classes_offered: newSchoolClasses,
+          offers_class_10: newSchoolOffers10,
+          management_type: newSchoolMgmt,
+          verification_status: canRecommend ? 'verified' : 'rejected',
+          recommendation_status: canRecommend ? 'recommended' : 'excluded',
+        }),
+      });
+      setNewSchoolName('');
+      setSchoolMsg(
+        canRecommend
+          ? 'School added as verified & recommended TN State Board SSLC school.'
+          : 'Non-State Board / non-Class-10 school added as Excluded from recommendations.',
+      );
+      await loadSchoolsAndDepartments();
+    } catch (err: any) {
+      setSchoolErr(err?.message || 'Could not create school.');
+    }
+  };
+
+  const handleUpdateSchoolStatus = async (
+    school: SchoolRecord,
+    verification_status: 'verified' | 'pending' | 'rejected',
+    recommendation_status: 'recommended' | 'standard' | 'excluded',
+  ) => {
+    setSchoolErr('');
+    setSchoolMsg('');
+    try {
+      await apiRequest(`/api/admin/schools/${school.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ verification_status, recommendation_status }),
+      });
+      setSchoolMsg(`Updated ${school.school_name}.`);
+      await loadSchoolsAndDepartments();
+    } catch (err: any) {
+      setSchoolErr(err?.message || 'Could not update school.');
+    }
+  };
+
+  const handleDeleteSchool = async (id: string) => {
+    await apiRequest(`/api/admin/schools/${id}`, { method: 'DELETE' });
+    await loadSchoolsAndDepartments();
+  };
+
+  const handleCreateDepartment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newDeptName.trim()) return;
+    await apiRequest('/api/admin/departments', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: newDeptName.trim(),
+        school_level: newDeptLevel.trim() || 'SSLC / Class 10',
+        display_order: departments.length + 1,
+        is_active: true,
+      }),
+    });
+    setNewDeptName('');
+    await loadSchoolsAndDepartments();
+  };
+
+  const handleToggleDepartment = async (dept: DepartmentRecord) => {
+    await apiRequest(`/api/admin/departments/${dept.id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ is_active: !dept.is_active }),
+    });
+    await loadSchoolsAndDepartments();
+  };
+
+  const handleDeleteDepartment = async (id: string) => {
+    await apiRequest(`/api/admin/departments/${id}`, { method: 'DELETE' });
+    await loadSchoolsAndDepartments();
+  };
+
   const allChapters = subjects.flatMap((s) => s.chapters);
 
   return (
@@ -240,6 +364,7 @@ export function AdminPage() {
           { id: 'questions', label: 'Review & Manage Questions' },
           { id: 'pdf', label: 'PDF Uploads & Extraction' },
           { id: 'chapters', label: 'Manage Chapters' },
+          { id: 'schools', label: 'Schools & Departments' },
           { id: 'students', label: 'Students & Exam Results' },
         ].map((t) => (
           <button
@@ -510,7 +635,276 @@ export function AdminPage() {
         </section>
       )}
 
-      {/* TAB 4: Students & Results */}
+      {/* TAB 4: Schools & Configurable Departments */}
+      {tab === 'schools' && (
+        <section className="space-y-6 rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-6">
+          {/* Add / Verify Schools */}
+          <div className="space-y-4">
+            <h2 className="flex items-center gap-2 font-heading text-base font-bold text-[#302424]">
+              <Building2 className="h-4 w-4 text-[#B79E7E]" />
+              Verify &amp; Manage Schools ({schools.length})
+            </h2>
+
+            <form
+              onSubmit={handleCreateSchool}
+              className="grid grid-cols-1 gap-3 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-4 sm:grid-cols-3"
+            >
+              <div>
+                <label className="block text-[11px] font-semibold">School Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={newSchoolName}
+                  onChange={(e) => setNewSchoolName(e.target.value)}
+                  placeholder="Enter verified school name"
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold">Location *</label>
+                <input
+                  type="text"
+                  required
+                  value={newSchoolLoc}
+                  onChange={(e) => setNewSchoolLoc(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold">District</label>
+                <input
+                  type="text"
+                  value={newSchoolDistrict}
+                  onChange={(e) => setNewSchoolDistrict(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold">Education Board</label>
+                <select
+                  value={newSchoolBoard}
+                  onChange={(e) => setNewSchoolBoard(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] px-3 py-2 text-xs"
+                >
+                  <option value="Tamil Nadu State Board">Tamil Nadu State Board</option>
+                  <option value="CBSE">CBSE (Excluded from SSLC recommendations)</option>
+                  <option value="ICSE">ICSE (Excluded from SSLC recommendations)</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold">Classes Offered &amp; Type</label>
+                <div className="mt-1 flex gap-2">
+                  <input
+                    type="text"
+                    value={newSchoolClasses}
+                    onChange={(e) => setNewSchoolClasses(e.target.value)}
+                    className="flex-1 rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] px-2.5 py-2 text-xs"
+                  />
+                  <select
+                    value={newSchoolMgmt}
+                    onChange={(e) => setNewSchoolMgmt(e.target.value as 'Government' | 'Private')}
+                    className="rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] px-2 py-2 text-xs"
+                  >
+                    <option value="Private">Private</option>
+                    <option value="Government">Government</option>
+                  </select>
+                </div>
+              </div>
+              <div className="flex items-end justify-between gap-2">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-[#302424] pb-2">
+                  <input
+                    type="checkbox"
+                    checked={newSchoolOffers10}
+                    onChange={(e) => setNewSchoolOffers10(e.target.checked)}
+                  />
+                  Offers Class 10 SSLC
+                </label>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#302424] px-4 py-2 text-xs font-semibold text-[#FCF4EE]"
+                >
+                  <Plus className="h-3.5 w-3.5" /> Add School
+                </button>
+              </div>
+            </form>
+
+            {schoolErr && <p className="text-xs font-medium text-red-700">{schoolErr}</p>}
+            {schoolMsg && <p className="text-xs font-medium text-emerald-800">{schoolMsg}</p>}
+
+            <div className="flex flex-wrap gap-2">
+              <select
+                value={schoolStatusFilter}
+                onChange={(e) => {
+                  setSchoolStatusFilter(e.target.value);
+                  setTimeout(() => loadSchoolsAndDepartments(), 0);
+                }}
+                className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+              >
+                <option value="">All Verification Statuses</option>
+                <option value="pending">Pending Student Requests</option>
+                <option value="verified">Verified</option>
+                <option value="rejected">Rejected / Excluded</option>
+              </select>
+              <input
+                type="text"
+                value={schoolSearch}
+                onChange={(e) => setSchoolSearch(e.target.value)}
+                placeholder="Search schools by name, location, board..."
+                className="flex-1 min-w-[200px] rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+              />
+              <button
+                type="button"
+                onClick={() => loadSchoolsAndDepartments()}
+                className="rounded-xl bg-[#302424] px-4 py-2 text-xs font-semibold text-[#FCF4EE]"
+              >
+                Filter
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {schools.map((sc) => (
+                <div
+                  key={sc.id}
+                  className="flex flex-col gap-3 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-4 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-sm font-bold text-[#302424]">{sc.school_name}</span>
+                      <span
+                        className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
+                          sc.verification_status === 'verified'
+                            ? 'bg-emerald-100 text-emerald-900'
+                            : sc.verification_status === 'pending'
+                            ? 'bg-amber-100 text-amber-900'
+                            : 'bg-red-100 text-red-900'
+                        }`}
+                      >
+                        {sc.verification_status}
+                      </span>
+                      {sc.is_recommended && (
+                        <span className="rounded bg-[#302424] px-2 py-0.5 text-[10px] font-bold text-[#FCF4EE]">
+                          Recommended
+                        </span>
+                      )}
+                      {sc.recommendation_status === 'excluded' && (
+                        <span className="rounded bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-800">
+                          Excluded
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-[#433333]">
+                      {sc.location} · {sc.management_type} · {sc.education_board} · {sc.classes_offered}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {!sc.is_recommended && (
+                      <button
+                        type="button"
+                        onClick={() => handleUpdateSchoolStatus(sc, 'verified', 'recommended')}
+                        className="rounded-lg bg-[#302424] px-2.5 py-1.5 text-[11px] font-semibold text-[#FCF4EE]"
+                      >
+                        Verify &amp; Recommend
+                      </button>
+                    )}
+                    {sc.verification_status !== 'rejected' && (
+                      <button
+                        type="button"
+                        onClick={() => handleUpdateSchoolStatus(sc, 'rejected', 'excluded')}
+                        className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-900"
+                      >
+                        Exclude
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteSchool(sc.id)}
+                      className="rounded-lg border border-red-200 bg-red-50 p-1.5 text-red-800 hover:bg-red-100"
+                      title="Delete school"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Configurable Departments */}
+          <div className="space-y-4 border-t border-[#E7DCCB] pt-5">
+            <h3 className="font-heading text-base font-bold text-[#302424]">
+              Configure Academic Departments ({departments.length})
+            </h3>
+            <form
+              onSubmit={handleCreateDepartment}
+              className="flex flex-wrap items-end gap-3 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-4"
+            >
+              <div className="min-w-[180px] flex-1">
+                <label className="block text-[11px] font-semibold">Department Name</label>
+                <input
+                  type="text"
+                  required
+                  value={newDeptName}
+                  onChange={(e) => setNewDeptName(e.target.value)}
+                  placeholder="e.g., Bio-Maths"
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="min-w-[200px] flex-1">
+                <label className="block text-[11px] font-semibold">School Level / Track</label>
+                <input
+                  type="text"
+                  value={newDeptLevel}
+                  onChange={(e) => setNewDeptLevel(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] px-3 py-2 text-xs"
+                />
+              </div>
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#302424] px-4 py-2 text-xs font-semibold text-[#FCF4EE]"
+              >
+                <Plus className="h-3.5 w-3.5" /> Add Department
+              </button>
+            </form>
+
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {departments.map((d) => (
+                <div
+                  key={d.id}
+                  className="flex items-center justify-between rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3.5 py-2.5 text-xs"
+                >
+                  <div>
+                    <p className="font-bold text-[#302424]">{d.name}</p>
+                    <p className="text-[11px] text-[#AC9F92]">{d.school_level}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleDepartment(d)}
+                      className={`rounded px-2 py-1 text-[10px] font-bold ${
+                        d.is_active
+                          ? 'bg-emerald-100 text-emerald-900'
+                          : 'bg-gray-200 text-gray-700'
+                      }`}
+                    >
+                      {d.is_active ? 'Active' : 'Hidden'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteDepartment(d.id)}
+                      className="text-red-700 hover:underline"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* TAB 5: Students & Results */}
       {tab === 'students' && (
         <section className="space-y-6 rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-6">
           <div className="flex items-center justify-between">
@@ -531,6 +925,9 @@ export function AdminPage() {
               <thead className="bg-[#E7DCCB]/60 uppercase text-[#302424]">
                 <tr>
                   <th className="px-4 py-3">Student</th>
+                  <th className="px-4 py-3">School &amp; Medium</th>
+                  <th className="px-4 py-3">City / Mobile</th>
+                  <th className="px-4 py-3">Onboarding</th>
                   <th className="px-4 py-3">Role</th>
                   <th className="px-4 py-3">Completed Qs</th>
                   <th className="px-4 py-3">Exams Taken</th>
@@ -544,6 +941,29 @@ export function AdminPage() {
                     <td className="px-4 py-3">
                       <p className="font-semibold text-[#302424]">{st.full_name}</p>
                       <p className="text-[#AC9F92]">{st.email}</p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="font-medium text-[#302424]">{st.school_name || '—'}</p>
+                      <p className="text-[11px] text-[#AC9F92]">
+                        {[st.department, st.medium_of_study ? `${st.medium_of_study} Medium` : '']
+                          .filter(Boolean)
+                          .join(' · ') || 'Not set'}
+                      </p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="text-[#302424]">{st.city_location || '—'}</p>
+                      <p className="text-[11px] text-[#AC9F92]">{st.mobile_number || '—'}</p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase ${
+                          st.onboarding_completed
+                            ? 'bg-emerald-100 text-emerald-900'
+                            : 'bg-amber-100 text-amber-900'
+                        }`}
+                      >
+                        {st.onboarding_completed ? 'Complete' : 'Pending'}
+                      </span>
                     </td>
                     <td className="px-4 py-3 capitalize">{st.role}</td>
                     <td className="px-4 py-3">{st.completed_questions}</td>

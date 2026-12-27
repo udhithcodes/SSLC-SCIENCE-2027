@@ -7,7 +7,7 @@ import tempfile
 from typing import Dict, List, Optional
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from fastapi.responses import StreamingResponse
-from sqlalchemy import desc, func
+from sqlalchemy import desc, func, or_
 from sqlalchemy.orm import Session, joinedload
 
 from ..core.cache import cache_invalidate
@@ -17,10 +17,12 @@ from ..models.tables import (
     Answer,
     Bookmark,
     Chapter,
+    Department,
     Exam,
     PdfUpload,
     Profile,
     Question,
+    School,
     StudentProgress,
     StudentResult,
     Subject,
@@ -30,18 +32,29 @@ from ..schemas.schemas import (
     AdminAnalyticsOut,
     AdminChapterCreateIn,
     AdminChapterUpdateIn,
+    AdminDepartmentCreateIn,
+    AdminDepartmentUpdateIn,
     AdminQuestionCreateIn,
     AdminQuestionUpdateIn,
+    AdminSchoolCreateIn,
+    AdminSchoolUpdateIn,
     AdminStudentProgressRowOut,
     AdminStudentUpdateIn,
     ChapterDetailOut,
+    DepartmentOut,
     ExamHistoryItemOut,
     PdfUploadOut,
     ProfileOut,
     QuestionOut,
+    SchoolOut,
+)
+from ..services.onboarding_seed import (
+    is_eligible_for_tn_sslc_recommendation,
+    normalize_school_name,
 )
 from ..services.pdf_extractor import extract_questions_from_pdf
 from .curriculum import _serialize_question
+from .onboarding import serialize_school
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -417,6 +430,16 @@ def admin_list_students(
             avatar_url=p.avatar_url,
             role=p.role,
             is_active=p.is_active,
+            date_of_birth=p.date_of_birth,
+            gender=p.gender,
+            mobile_number=p.mobile_number,
+            mobile_verified=bool(p.mobile_verified),
+            city_location=p.city_location,
+            school_id=p.school_id,
+            school_name=p.school_name,
+            department=p.department,
+            medium_of_study=p.medium_of_study,
+            onboarding_completed=bool(p.onboarding_completed),
             last_active_at=p.last_active_at,
             created_at=p.created_at,
             completed_questions=comp_map.get(p.id, 0),
@@ -645,3 +668,234 @@ async def admin_upload_and_extract_pdf(
         tmp_path.unlink(missing_ok=True)
 
     return PdfUploadOut.model_validate(upload, from_attributes=True)
+
+
+def _resolve_admin_school_status(
+    education_board: str,
+    offers_class_10: bool,
+    verification_status: str,
+    requested_rec_status: str,
+) -> tuple[str, str]:
+    """Enforce TN State Board + Class 10 SSLC eligibility rules on admin verification/recommendation."""
+    board_lower = (education_board or "").strip().lower()
+    is_non_state = any(b in board_lower for b in ("cbse", "icse", "ib", "igcse", "cambridge"))
+    eligible = is_eligible_for_tn_sslc_recommendation(education_board, offers_class_10, verification_status)
+
+    if is_non_state or not offers_class_10 or verification_status == "rejected":
+        if requested_rec_status == "recommended":
+            raise HTTPException(
+                status_code=400,
+                detail="Only verified Tamil Nadu State Board schools offering Class 10 (SSLC) can be marked Recommended. CBSE/ICSE and non-Class-10 schools are excluded.",
+            )
+        return verification_status, "excluded"
+
+    if verification_status == "pending":
+        return "pending", "standard"
+
+    # Verified TN State Board Class 10 school
+    if requested_rec_status == "recommended" and eligible:
+        return "verified", "recommended"
+    if requested_rec_status == "excluded":
+        return "verified", "excluded"
+    return "verified", "standard"
+
+
+@router.get("/schools", response_model=List[SchoolOut])
+def admin_list_schools(
+    verification_status: Optional[str] = Query(default=None),
+    q: Optional[str] = Query(default=None),
+    _admin: Profile = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    query = db.query(School)
+    if verification_status:
+        query = query.filter(School.verification_status == verification_status)
+    if q and q.strip():
+        pat = f"%{q.strip()}%"
+        query = query.filter(
+            or_(
+                School.school_name.ilike(pat),
+                School.location.ilike(pat),
+                School.district.ilike(pat),
+                School.education_board.ilike(pat),
+            )
+        )
+    rows = query.order_by(School.verification_status.asc(), School.school_name.asc()).all()
+    return [serialize_school(s) for s in rows]
+
+
+@router.post("/schools", response_model=SchoolOut, status_code=status.HTTP_201_CREATED)
+def admin_create_school(
+    payload: AdminSchoolCreateIn,
+    _admin: Profile = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    clean_name = re.sub(r"\s+", " ", payload.school_name.strip())
+    norm = normalize_school_name(clean_name)
+    if not norm:
+        raise HTTPException(status_code=422, detail="Invalid school name.")
+    if db.query(School).filter(School.normalized_name == norm).first():
+        raise HTTPException(status_code=409, detail=f"School '{clean_name}' already exists.")
+
+    ver_status, rec_status = _resolve_admin_school_status(
+        payload.education_board,
+        payload.offers_class_10,
+        payload.verification_status,
+        payload.recommendation_status,
+    )
+    school = School(
+        school_name=clean_name,
+        normalized_name=norm,
+        location=payload.location.strip(),
+        district=payload.district.strip(),
+        education_board=payload.education_board.strip(),
+        classes_offered=payload.classes_offered.strip(),
+        offers_class_10=payload.offers_class_10,
+        management_type=payload.management_type,
+        verification_status=ver_status,
+        recommendation_status=rec_status,
+        review_note=payload.review_note.strip(),
+    )
+    db.add(school)
+    db.commit()
+    db.refresh(school)
+    return serialize_school(school)
+
+
+@router.patch("/schools/{school_id}", response_model=SchoolOut)
+def admin_update_school(
+    school_id: str,
+    payload: AdminSchoolUpdateIn,
+    _admin: Profile = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    school = db.get(School, school_id)
+    if not school:
+        raise HTTPException(status_code=404, detail="School not found")
+
+    if payload.school_name is not None:
+        clean_name = re.sub(r"\s+", " ", payload.school_name.strip())
+        norm = normalize_school_name(clean_name)
+        dup = db.query(School).filter(School.normalized_name == norm, School.id != school.id).first()
+        if dup:
+            raise HTTPException(status_code=409, detail=f"Another school named '{dup.school_name}' already exists.")
+        school.school_name = clean_name
+        school.normalized_name = norm
+    if payload.location is not None:
+        school.location = payload.location.strip()
+    if payload.district is not None:
+        school.district = payload.district.strip()
+    if payload.education_board is not None:
+        school.education_board = payload.education_board.strip()
+    if payload.classes_offered is not None:
+        school.classes_offered = payload.classes_offered.strip()
+    if payload.offers_class_10 is not None:
+        school.offers_class_10 = payload.offers_class_10
+    if payload.management_type is not None:
+        school.management_type = payload.management_type
+    if payload.review_note is not None:
+        school.review_note = payload.review_note.strip()
+
+    target_ver = payload.verification_status or school.verification_status
+    target_rec = payload.recommendation_status or school.recommendation_status
+    ver_status, rec_status = _resolve_admin_school_status(
+        school.education_board,
+        school.offers_class_10,
+        target_ver,
+        target_rec,
+    )
+    school.verification_status = ver_status
+    school.recommendation_status = rec_status
+    school.updated_at = utcnow()
+    db.commit()
+    db.refresh(school)
+    return serialize_school(school)
+
+
+@router.delete("/schools/{school_id}")
+def admin_delete_school(
+    school_id: str,
+    _admin: Profile = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    school = db.get(School, school_id)
+    if not school:
+        raise HTTPException(status_code=404, detail="School not found")
+    db.delete(school)
+    db.commit()
+    return {"deleted": True, "id": school_id}
+
+
+@router.get("/departments", response_model=List[DepartmentOut])
+def admin_list_departments(
+    _admin: Profile = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    rows = db.query(Department).order_by(Department.display_order.asc(), Department.name.asc()).all()
+    return [DepartmentOut.model_validate(d, from_attributes=True) for d in rows]
+
+
+@router.post("/departments", response_model=DepartmentOut, status_code=status.HTTP_201_CREATED)
+def admin_create_department(
+    payload: AdminDepartmentCreateIn,
+    _admin: Profile = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    clean_name = payload.name.strip()
+    if db.query(Department).filter(func.lower(Department.name) == clean_name.lower()).first():
+        raise HTTPException(status_code=409, detail=f"Department '{clean_name}' already exists.")
+    dept = Department(
+        name=clean_name,
+        school_level=payload.school_level.strip(),
+        description=payload.description.strip(),
+        display_order=payload.display_order,
+        is_active=payload.is_active,
+    )
+    db.add(dept)
+    db.commit()
+    db.refresh(dept)
+    return DepartmentOut.model_validate(dept, from_attributes=True)
+
+
+@router.patch("/departments/{dept_id}", response_model=DepartmentOut)
+def admin_update_department(
+    dept_id: str,
+    payload: AdminDepartmentUpdateIn,
+    _admin: Profile = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    dept = db.get(Department, dept_id)
+    if not dept:
+        raise HTTPException(status_code=404, detail="Department not found")
+    if payload.name is not None:
+        clean_name = payload.name.strip()
+        dup = db.query(Department).filter(func.lower(Department.name) == clean_name.lower(), Department.id != dept_id).first()
+        if dup:
+            raise HTTPException(status_code=409, detail=f"Department '{clean_name}' already exists.")
+        dept.name = clean_name
+    if payload.school_level is not None:
+        dept.school_level = payload.school_level.strip()
+    if payload.description is not None:
+        dept.description = payload.description.strip()
+    if payload.display_order is not None:
+        dept.display_order = payload.display_order
+    if payload.is_active is not None:
+        dept.is_active = payload.is_active
+    dept.updated_at = utcnow()
+    db.commit()
+    db.refresh(dept)
+    return DepartmentOut.model_validate(dept, from_attributes=True)
+
+
+@router.delete("/departments/{dept_id}")
+def admin_delete_department(
+    dept_id: str,
+    _admin: Profile = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    dept = db.get(Department, dept_id)
+    if not dept:
+        raise HTTPException(status_code=404, detail="Department not found")
+    db.delete(dept)
+    db.commit()
+    return {"deleted": True, "id": dept_id}

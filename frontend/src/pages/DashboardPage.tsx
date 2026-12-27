@@ -117,6 +117,13 @@ export function DashboardPage() {
             <h1 className="mt-1.5 font-heading text-2xl font-bold text-[#FFFAF5] sm:text-3xl">
               Welcome, {data.profile.full_name || 'Student'}!
             </h1>
+            {data.profile.school_name && (
+              <p className="mt-1 text-xs font-medium text-[#B79E7E]">
+                {data.profile.school_name}
+                {data.profile.department ? ` · ${data.profile.department}` : ''}
+                {data.profile.medium_of_study ? ` · ${data.profile.medium_of_study} Medium` : ''}
+              </p>
+            )}
             <p className="mt-1.5 text-sm leading-relaxed text-[#E7DCCB]">
               Study all {data.total_available_questions} official PDF questions across {data.total_chapters} units organised by 1, 2, 4, and 7 marks, or take timed mock examinations.
             </p>

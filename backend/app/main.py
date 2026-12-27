@@ -7,14 +7,15 @@ from sqlalchemy import text
 
 from .core.config import REPO_ROOT, get_settings
 from .core.database import Base, engine, session_scope
-from .routers import admin, auth, curriculum, exams, learning
+from .routers import admin, auth, curriculum, exams, learning, onboarding
+from .services.onboarding_seed import ensure_onboarding_schema, seed_onboarding_data
 from .services.seed import seed_curriculum_if_needed
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     try:
-        # Fast-path check: 1 query instead of 12 DDL round-trips on every serverless cold start
+        # Fast-path check: avoid redundant DDL when core schema is already present
         already_seeded = False
         try:
             with engine.connect() as conn:
@@ -27,6 +28,22 @@ async def lifespan(_app: FastAPI):
             Base.metadata.create_all(bind=engine)
             with session_scope() as db:
                 seed_curriculum_if_needed(db)
+
+        # Ensure onboarding tables/columns & Sathyamangalam school seeds exist cleanly
+        onboarding_ready = False
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("SELECT onboarding_completed FROM profiles LIMIT 1")).first()
+                s_row = conn.execute(text("SELECT 1 FROM schools LIMIT 1")).first()
+                d_row = conn.execute(text("SELECT 1 FROM departments LIMIT 1")).first()
+                onboarding_ready = s_row is not None and d_row is not None
+        except Exception:
+            onboarding_ready = False
+
+        if not onboarding_ready:
+            ensure_onboarding_schema(engine)
+            with session_scope() as db:
+                seed_onboarding_data(db)
     except Exception as exc:
         print(f"[startup] DB init/seed warning: {exc}")
     yield
@@ -50,6 +67,7 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(onboarding.router)
 app.include_router(curriculum.router)
 app.include_router(learning.router)
 app.include_router(exams.router)

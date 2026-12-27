@@ -9,6 +9,14 @@ from ..core.config import Settings, get_settings
 from ..core.database import get_db
 from ..core.security import create_app_token, create_dev_token, get_current_user
 from ..models.tables import Profile, utcnow
+from .onboarding import (
+    normalize_mobile_number,
+    resolve_valid_school_for_student,
+    validate_date_of_birth,
+    validate_gender,
+    validate_medium,
+    verify_mobile_challenge_token,
+)
 from ..schemas.schemas import (
     AuthConfigStatusOut,
     AuthTokenOut,
@@ -125,7 +133,7 @@ def google_login(
     else:
         if email in settings.admin_email_set and profile.role != "admin":
             profile.role = "admin"
-        if full_name:
+        if full_name and (not profile.full_name or not profile.onboarding_completed):
             profile.full_name = full_name
         if avatar_url:
             profile.avatar_url = avatar_url
@@ -191,10 +199,46 @@ def update_profile(
     payload: ProfileUpdateIn,
     user: Profile = Depends(get_current_user),
     db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
 ):
     if payload.full_name is not None:
-        user.full_name = payload.full_name.strip()
-        user.updated_at = utcnow()
-        db.commit()
-        db.refresh(user)
+        clean_name = payload.full_name.strip()
+        if len(clean_name) < 2:
+            raise HTTPException(status_code=422, detail="Full Name must be at least 2 characters.")
+        user.full_name = clean_name
+    if payload.date_of_birth is not None:
+        user.date_of_birth = validate_date_of_birth(payload.date_of_birth)
+    if payload.gender is not None:
+        user.gender = validate_gender(payload.gender)
+    if payload.mobile_number is not None:
+        mobile = normalize_mobile_number(payload.mobile_number)
+        if payload.mobile_verification_token and payload.mobile_verification_code:
+            if not verify_mobile_challenge_token(
+                user.id, mobile, payload.mobile_verification_token, payload.mobile_verification_code, settings
+            ):
+                raise HTTPException(status_code=400, detail="Invalid or expired mobile verification code.")
+            user.mobile_number = mobile
+            user.mobile_verified = True
+        elif mobile != user.mobile_number:
+            user.mobile_number = mobile
+            user.mobile_verified = False
+    if payload.city_location is not None:
+        city = payload.city_location.strip()
+        if len(city) < 2:
+            raise HTTPException(status_code=422, detail="City / Location is required.")
+        user.city_location = city
+    if payload.school_id is not None:
+        school = resolve_valid_school_for_student(db, payload.school_id)
+        user.school_id = school.id
+    if payload.department is not None:
+        dept = payload.department.strip()
+        if not dept:
+            raise HTTPException(status_code=422, detail="Department cannot be empty.")
+        user.department = dept
+    if payload.medium_of_study is not None:
+        user.medium_of_study = validate_medium(payload.medium_of_study)
+
+    user.updated_at = utcnow()
+    db.commit()
+    db.refresh(user)
     return ProfileOut.model_validate(user, from_attributes=True)

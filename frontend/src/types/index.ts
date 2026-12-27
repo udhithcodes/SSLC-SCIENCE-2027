@@ -5,8 +5,49 @@ export interface Profile {
   avatar_url?: string | null;
   role: 'student' | 'admin';
   is_active: boolean;
+  date_of_birth?: string | null;
+  gender?: string | null;
+  mobile_number?: string | null;
+  mobile_verified: boolean;
+  city_location?: string | null;
+  school_id?: string | null;
+  school_name?: string | null;
+  school_location?: string | null;
+  school_board?: string | null;
+  school_verification_status?: string | null;
+  department?: string | null;
+  medium_of_study?: string | null;
+  onboarding_completed: boolean;
+  needs_onboarding: boolean;
   last_active_at: string;
   created_at: string;
+  updated_at?: string | null;
+}
+
+export interface SchoolRecord {
+  id: string;
+  school_name: string;
+  location: string;
+  district: string;
+  education_board: string;
+  classes_offered: string;
+  offers_class_10: boolean;
+  management_type: 'Government' | 'Private';
+  verification_status: 'verified' | 'pending' | 'rejected';
+  recommendation_status: 'recommended' | 'standard' | 'excluded';
+  is_recommended: boolean;
+  review_note: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DepartmentRecord {
+  id: string;
+  name: string;
+  school_level: string;
+  description: string;
+  display_order: number;
+  is_active: boolean;
 }
 
 export interface AuthConfigStatus {
@@ -286,6 +327,16 @@ export interface AdminStudentRow {
   avatar_url?: string | null;
   role: 'student' | 'admin';
   is_active: boolean;
+  date_of_birth?: string | null;
+  gender?: string | null;
+  mobile_number?: string | null;
+  mobile_verified: boolean;
+  city_location?: string | null;
+  school_id?: string | null;
+  school_name?: string | null;
+  department?: string | null;
+  medium_of_study?: string | null;
+  onboarding_completed: boolean;
   last_active_at: string;
   created_at: string;
   completed_questions: number;

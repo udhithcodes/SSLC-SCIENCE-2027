@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 
@@ -29,12 +29,156 @@ class ProfileOut(BaseModel):
     avatar_url: Optional[str] = None
     role: str
     is_active: bool
+    date_of_birth: Optional[date] = None
+    gender: Optional[str] = None
+    mobile_number: Optional[str] = None
+    mobile_verified: bool = False
+    city_location: Optional[str] = None
+    school_id: Optional[str] = None
+    school_name: Optional[str] = None
+    school_location: Optional[str] = None
+    school_board: Optional[str] = None
+    school_verification_status: Optional[str] = None
+    department: Optional[str] = None
+    medium_of_study: Optional[str] = None
+    onboarding_completed: bool = False
+    needs_onboarding: bool = False
     last_active_at: datetime
     created_at: datetime
+    updated_at: Optional[datetime] = None
 
 
 class ProfileUpdateIn(BaseModel):
-    full_name: Optional[str] = Field(default=None, min_length=1, max_length=255)
+    full_name: Optional[str] = Field(default=None, min_length=2, max_length=255)
+    date_of_birth: Optional[date] = None
+    gender: Optional[str] = Field(default=None, max_length=32)
+    mobile_number: Optional[str] = Field(default=None, max_length=20)
+    city_location: Optional[str] = Field(default=None, max_length=255)
+    school_id: Optional[str] = None
+    department: Optional[str] = Field(default=None, max_length=120)
+    medium_of_study: Optional[str] = Field(default=None, max_length=32)
+    mobile_verification_token: Optional[str] = None
+    mobile_verification_code: Optional[str] = None
+
+
+class SchoolOut(BaseModel):
+    id: str
+    school_name: str
+    location: str
+    district: str
+    education_board: str
+    classes_offered: str
+    offers_class_10: bool
+    management_type: str
+    verification_status: str
+    recommendation_status: str
+    is_recommended: bool = False
+    review_note: str = ""
+    created_at: datetime
+    updated_at: datetime
+
+
+class SchoolRequestIn(BaseModel):
+    school_name: str = Field(..., min_length=3, max_length=255)
+    location: str = Field(..., min_length=2, max_length=255)
+    district: str = Field(default="Erode", min_length=2, max_length=120)
+    education_board: str = Field(default="Tamil Nadu State Board", max_length=100)
+    classes_offered: str = Field(default="Classes 6 to 10 (SSLC)", max_length=120)
+    management_type: str = Field(default="Private", pattern="^(Government|Private)$")
+
+
+class SchoolRequestOut(BaseModel):
+    school: SchoolOut
+    created: bool
+    message: str
+
+
+class AdminSchoolCreateIn(BaseModel):
+    school_name: str = Field(..., min_length=3, max_length=255)
+    location: str = Field(..., min_length=2, max_length=255)
+    district: str = Field(default="Erode", min_length=2, max_length=120)
+    education_board: str = Field(default="Tamil Nadu State Board", max_length=100)
+    classes_offered: str = Field(default="Classes 6 to 12 (SSLC)", max_length=120)
+    offers_class_10: bool = True
+    management_type: str = Field(default="Private", pattern="^(Government|Private)$")
+    verification_status: str = Field(default="verified", pattern="^(verified|pending|rejected)$")
+    recommendation_status: str = Field(default="recommended", pattern="^(recommended|standard|excluded)$")
+    review_note: str = ""
+
+
+class AdminSchoolUpdateIn(BaseModel):
+    school_name: Optional[str] = Field(default=None, min_length=3, max_length=255)
+    location: Optional[str] = Field(default=None, min_length=2, max_length=255)
+    district: Optional[str] = Field(default=None, min_length=2, max_length=120)
+    education_board: Optional[str] = Field(default=None, max_length=100)
+    classes_offered: Optional[str] = Field(default=None, max_length=120)
+    offers_class_10: Optional[bool] = None
+    management_type: Optional[str] = Field(default=None, pattern="^(Government|Private)$")
+    verification_status: Optional[str] = Field(default=None, pattern="^(verified|pending|rejected)$")
+    recommendation_status: Optional[str] = Field(default=None, pattern="^(recommended|standard|excluded)$")
+    review_note: Optional[str] = None
+
+
+class DepartmentOut(BaseModel):
+    id: str
+    name: str
+    school_level: str
+    description: str
+    display_order: int
+    is_active: bool
+
+
+class AdminDepartmentCreateIn(BaseModel):
+    name: str = Field(..., min_length=2, max_length=120)
+    school_level: str = Field(default="SSLC / Class 10 & Higher Secondary", max_length=80)
+    description: str = ""
+    display_order: int = Field(default=10, ge=1, le=999)
+    is_active: bool = True
+
+
+class AdminDepartmentUpdateIn(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=2, max_length=120)
+    school_level: Optional[str] = Field(default=None, max_length=80)
+    description: Optional[str] = None
+    display_order: Optional[int] = Field(default=None, ge=1, le=999)
+    is_active: Optional[bool] = None
+
+
+class OnboardingCompleteIn(BaseModel):
+    full_name: str = Field(..., min_length=2, max_length=255)
+    date_of_birth: date
+    gender: Optional[str] = Field(default=None, max_length=32)
+    mobile_number: str = Field(..., min_length=10, max_length=20)
+    city_location: str = Field(..., min_length=2, max_length=255)
+    school_id: str = Field(..., min_length=1)
+    department: str = Field(..., min_length=1, max_length=120)
+    medium_of_study: str = Field(..., max_length=32)
+    mobile_verification_token: Optional[str] = None
+    mobile_verification_code: Optional[str] = None
+
+
+class MobileOtpSendIn(BaseModel):
+    mobile_number: str = Field(..., min_length=10, max_length=20)
+
+
+class MobileOtpSendOut(BaseModel):
+    sent: bool
+    mobile_number: str
+    challenge_token: str
+    preview_code: str
+    message: str
+
+
+class MobileOtpVerifyIn(BaseModel):
+    mobile_number: str = Field(..., min_length=10, max_length=20)
+    challenge_token: str = Field(..., min_length=10)
+    code: str = Field(..., min_length=4, max_length=8)
+
+
+class MobileOtpVerifyOut(BaseModel):
+    verified: bool
+    mobile_number: str
+    message: str
 
 
 class AuthTokenOut(BaseModel):
@@ -360,6 +504,16 @@ class AdminStudentProgressRowOut(BaseModel):
     avatar_url: Optional[str] = None
     role: str
     is_active: bool
+    date_of_birth: Optional[date] = None
+    gender: Optional[str] = None
+    mobile_number: Optional[str] = None
+    mobile_verified: bool = False
+    city_location: Optional[str] = None
+    school_id: Optional[str] = None
+    school_name: Optional[str] = None
+    department: Optional[str] = None
+    medium_of_study: Optional[str] = None
+    onboarding_completed: bool = False
     last_active_at: datetime
     created_at: datetime
     completed_questions: int

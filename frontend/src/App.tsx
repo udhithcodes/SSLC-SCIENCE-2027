@@ -11,6 +11,7 @@ import { SearchPage } from './pages/SearchPage';
 import { BookmarksPage } from './pages/BookmarksPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { ExamSetupPage } from './pages/ExamSetupPage';
+import { OnboardingPage } from './pages/OnboardingPage';
 import { ProfilePage } from './pages/ProfilePage';
 
 // Heavy/secondary routes stay lazy-loaded
@@ -41,6 +42,9 @@ function ProtectedRoute({
   if (!profile) {
     return <Navigate to="/login" replace />;
   }
+  if (profile.needs_onboarding && !requireAdmin) {
+    return <Navigate to="/onboarding" replace />;
+  }
   if (requireAdmin && profile.role !== 'admin') {
     return <Navigate to="/dashboard" replace />;
   }
@@ -57,6 +61,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/onboarding" element={<OnboardingPage />} />
           <Route
             path="/dashboard"
             element={

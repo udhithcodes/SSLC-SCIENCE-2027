@@ -42,6 +42,7 @@ interface AuthContextValue {
   signInWithGoogleAccessToken: (accessToken: string) => Promise<void>;
   signInDev: (email: string, fullName: string, role: 'student' | 'admin') => Promise<void>;
   refreshProfile: () => Promise<void>;
+  applyProfileUpdate: (updated: Profile) => void;
   signOut: () => Promise<void>;
 }
 
@@ -170,6 +171,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await fetchMe();
   }, [fetchMe]);
 
+  const applyProfileUpdate = useCallback((updated: Profile) => {
+    setProfile(updated);
+    writeCachedProfile(updated);
+  }, []);
+
   const signOut = useCallback(async () => {
     setStoredDevToken(null);
     clearAppCache();
@@ -190,6 +196,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         signInWithGoogleAccessToken,
         signInDev,
         refreshProfile,
+        applyProfileUpdate,
         signOut,
       }}
     >

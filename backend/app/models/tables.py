@@ -1,9 +1,10 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -30,6 +31,46 @@ def new_uuid() -> str:
 JsonType = JSON().with_variant(JSONB(), "postgresql")
 
 
+class School(Base):
+    __tablename__ = "schools"
+    __table_args__ = (
+        CheckConstraint("management_type IN ('Government', 'Private')", name="ck_schools_management"),
+        CheckConstraint("verification_status IN ('verified', 'pending', 'rejected')", name="ck_schools_verification"),
+        CheckConstraint("recommendation_status IN ('recommended', 'standard', 'excluded')", name="ck_schools_recommendation"),
+    )
+
+    id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True, default=new_uuid)
+    school_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    normalized_name: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
+    location: Mapped[str] = mapped_column(String(255), nullable=False)
+    district: Mapped[str] = mapped_column(String(120), default="Erode", nullable=False)
+    education_board: Mapped[str] = mapped_column(String(100), default="Tamil Nadu State Board", nullable=False)
+    classes_offered: Mapped[str] = mapped_column(String(120), default="Classes 6 to 12 (SSLC)", nullable=False)
+    offers_class_10: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    management_type: Mapped[str] = mapped_column(String(32), default="Private", nullable=False)
+    verification_status: Mapped[str] = mapped_column(String(24), default="pending", nullable=False, index=True)
+    recommendation_status: Mapped[str] = mapped_column(String(24), default="standard", nullable=False, index=True)
+    requested_by_user_id: Mapped[Optional[str]] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("profiles.id", ondelete="SET NULL", use_alter=True, name="fk_schools_requested_by"), nullable=True
+    )
+    review_note: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class Department(Base):
+    __tablename__ = "departments"
+
+    id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True, default=new_uuid)
+    name: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
+    school_level: Mapped[str] = mapped_column(String(80), default="SSLC / Class 10 & Higher Secondary", nullable=False)
+    description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    display_order: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+
+
 class Profile(Base):
     __tablename__ = "profiles"
 
@@ -39,9 +80,42 @@ class Profile(Base):
     avatar_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     role: Mapped[str] = mapped_column(String(20), default="student", nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    date_of_birth: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
+    gender: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    mobile_number: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    mobile_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    city_location: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    school_id: Mapped[Optional[str]] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("schools.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    department: Mapped[Optional[str]] = mapped_column(String(120), nullable=True)
+    medium_of_study: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    onboarding_completed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     last_active_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+
+    school: Mapped[Optional["School"]] = relationship("School", foreign_keys=[school_id], lazy="joined")
+
+    @property
+    def school_name(self) -> Optional[str]:
+        return self.school.school_name if self.school else None
+
+    @property
+    def school_location(self) -> Optional[str]:
+        return self.school.location if self.school else None
+
+    @property
+    def school_board(self) -> Optional[str]:
+        return self.school.education_board if self.school else None
+
+    @property
+    def school_verification_status(self) -> Optional[str]:
+        return self.school.verification_status if self.school else None
+
+    @property
+    def needs_onboarding(self) -> bool:
+        return self.role == "student" and not bool(self.onboarding_completed)
 
 
 class Subject(Base):

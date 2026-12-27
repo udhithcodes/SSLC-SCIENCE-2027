@@ -1,6 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import sys
+import uuid
 
 BACKEND_ROOT = Path(__file__).resolve().parent.parent
 if str(BACKEND_ROOT) not in sys.path:
@@ -142,3 +143,207 @@ def test_full_platform_flow():
         with ThreadPoolExecutor(max_workers=20) as pool:
             statuses = list(pool.map(hit_endpoint, range(30)))
         assert all(s1 == 200 and s2 == 200 for s1, s2 in statuses)
+
+
+def test_student_onboarding_and_schools_flow():
+    uid = uuid.uuid4().hex[:8]
+    with TestClient(app) as client:
+        # 1. Fresh student login -> needs_onboarding is True
+        stu_res = client.post(
+            "/api/auth/dev-login",
+            json={"email": f"onboard_student_{uid}@sslc.local", "full_name": "Kavya S", "role": "student"},
+        )
+        assert stu_res.status_code == 200
+        stu_profile = stu_res.json()["profile"]
+        assert stu_profile["needs_onboarding"] is True
+        assert stu_profile["onboarding_completed"] is False
+        stu_headers = {"Authorization": f"Bearer {stu_res.json()['access_token']}"}
+
+        adm_res = client.post(
+            "/api/auth/dev-login",
+            json={"email": "onboard_admin@sslc.local", "full_name": "Admin User", "role": "admin"},
+        )
+        assert adm_res.status_code == 200
+        assert adm_res.json()["profile"]["needs_onboarding"] is False
+        adm_headers = {"Authorization": f"Bearer {adm_res.json()['access_token']}"}
+
+        # 2. Recommended Sathyamangalam schools are seeded, TN State Board & Class 10
+        schools_res = client.get("/api/schools", headers=stu_headers)
+        assert schools_res.status_code == 200
+        schools = schools_res.json()
+        assert len(schools) >= 12
+        names = {s["school_name"] for s in schools}
+        for expected in (
+            "Government Boys Higher Secondary School",
+            "Little Flower Matriculation Higher Secondary School",
+            "St. John De Britto Girls High School",
+            "Sri Ragavendra Higher Secondary School",
+            "St. Joseph's Matriculation Higher Secondary School",
+            "Saru Matriculation Higher Secondary School",
+            "St. James Matric Hr Sec School",
+            "The NEST School",
+            "SR Nachimuthu Gounder Matriculation School",
+            "Government Girls Model Higher Secondary School",
+            "Government Model Higher Secondary School",
+            "Bannari Amman Vidya Niketan",
+        ):
+            assert expected in names
+        assert all(s["is_recommended"] and s["offers_class_10"] and "State Board" in s["education_board"] for s in schools)
+
+        # Partial case-insensitive search
+        search_res = client.get("/api/schools?q=ragavendra", headers=stu_headers)
+        assert search_res.status_code == 200
+        assert any("Ragavendra" in s["school_name"] for s in search_res.json())
+
+        # 3. CBSE / ICSE school cannot be marked Recommended by admin
+        cbse_create = client.post(
+            "/api/admin/schools",
+            json={
+                "school_name": "Test CBSE Public School",
+                "location": "Sathyamangalam, Erode",
+                "district": "Erode",
+                "education_board": "CBSE",
+                "classes_offered": "Classes 1 to 12",
+                "offers_class_10": True,
+                "management_type": "Private",
+                "verification_status": "verified",
+                "recommendation_status": "recommended",
+            },
+            headers=adm_headers,
+        )
+        assert cbse_create.status_code == 400
+
+        cbse_excluded = client.post(
+            "/api/admin/schools",
+            json={
+                "school_name": "Test CBSE Excluded School",
+                "location": "Sathyamangalam, Erode",
+                "district": "Erode",
+                "education_board": "CBSE",
+                "classes_offered": "Classes 1 to 12",
+                "offers_class_10": True,
+                "management_type": "Private",
+                "verification_status": "rejected",
+                "recommendation_status": "excluded",
+            },
+            headers=adm_headers,
+        )
+        assert cbse_excluded.status_code == 201
+        assert cbse_excluded.json()["is_recommended"] is False
+        # Excluded CBSE school does not appear in student school directory
+        assert all("CBSE Excluded" not in s["school_name"] for s in client.get("/api/schools", headers=stu_headers).json())
+
+        # 4. Student "Can't find your school?" request stays pending until admin approves
+        req_res = client.post(
+            "/api/schools/request",
+            json={
+                "school_name": "Government High School Bhavanisagar",
+                "location": "Bhavanisagar, Erode, Tamil Nadu",
+                "district": "Erode",
+                "management_type": "Government",
+            },
+            headers=stu_headers,
+        )
+        assert req_res.status_code == 201
+        req_school = req_res.json()["school"]
+        assert req_school["verification_status"] == "pending"
+        assert req_school["is_recommended"] is False
+
+        # Duplicate request is prevented
+        dup_res = client.post(
+            "/api/schools/request",
+            json={
+                "school_name": "Government High School Bhavanisagar",
+                "location": "Bhavanisagar, Erode, Tamil Nadu",
+                "district": "Erode",
+                "management_type": "Government",
+            },
+            headers=stu_headers,
+        )
+        assert dup_res.status_code == 201
+        assert dup_res.json()["created"] is False
+
+        # Admin verifies and approves the requested school
+        verify_res = client.patch(
+            f"/api/admin/schools/{req_school['id']}",
+            json={"verification_status": "verified", "recommendation_status": "recommended"},
+            headers=adm_headers,
+        )
+        assert verify_res.status_code == 200
+        assert verify_res.json()["is_recommended"] is True
+
+        # 5. Admin-configurable Departments
+        depts = client.get("/api/departments", headers=stu_headers).json()
+        assert {d["name"] for d in depts} >= {"Science", "Computer Science", "Commerce", "Arts", "Other"}
+        adm_dept = client.post(
+            "/api/admin/departments",
+            json={"name": f"Bio-Maths-{uid}", "school_level": "Higher Secondary"},
+            headers=adm_headers,
+        )
+        assert adm_dept.status_code == 201
+        bio_dept_id = adm_dept.json()["id"]
+
+        # 6. Mobile OTP verification & Onboarding completion
+        otp_send = client.post(
+            "/api/onboarding/mobile/send-code",
+            json={"mobile_number": "9876543210"},
+            headers=stu_headers,
+        )
+        assert otp_send.status_code == 200
+        otp_data = otp_send.json()
+        otp_ver = client.post(
+            "/api/onboarding/mobile/verify-code",
+            json={
+                "mobile_number": "9876543210",
+                "challenge_token": otp_data["challenge_token"],
+                "code": otp_data["preview_code"],
+            },
+            headers=stu_headers,
+        )
+        assert otp_ver.status_code == 200
+        assert otp_ver.json()["verified"] is True
+
+        target_school_id = schools[0]["id"]
+        done_res = client.post(
+            "/api/onboarding/complete",
+            json={
+                "full_name": "Kavya Sundaram",
+                "date_of_birth": "2011-05-14",
+                "gender": "Female",
+                "mobile_number": "9876543210",
+                "city_location": "Sathyamangalam, Erode",
+                "school_id": target_school_id,
+                "department": "Science",
+                "medium_of_study": "English",
+            },
+            headers=stu_headers,
+        )
+        assert done_res.status_code == 200
+        done_profile = done_res.json()
+        assert done_profile["onboarding_completed"] is True
+        assert done_profile["needs_onboarding"] is False
+        assert done_profile["mobile_verified"] is True
+        assert done_profile["school_id"] == target_school_id
+        assert done_profile["school_name"] == schools[0]["school_name"]
+        assert done_profile["medium_of_study"] == "English"
+
+        # 7. Profile Settings edit persists updated personal & academic info
+        upd_res = client.patch(
+            "/api/auth/profile",
+            json={
+                "city_location": "Gobichettipalayam, Erode",
+                "medium_of_study": "Tamil",
+                "department": "Computer Science",
+            },
+            headers=stu_headers,
+        )
+        assert upd_res.status_code == 200
+        assert upd_res.json()["city_location"] == "Gobichettipalayam, Erode"
+        assert upd_res.json()["medium_of_study"] == "Tamil"
+        assert upd_res.json()["department"] == "Computer Science"
+
+        # Cleanup test records created by this test so DB stays tidy
+        client.delete(f"/api/admin/schools/{cbse_excluded.json()['id']}", headers=adm_headers)
+        client.delete(f"/api/admin/schools/{req_school['id']}", headers=adm_headers)
+        client.delete(f"/api/admin/departments/{bio_dept_id}", headers=adm_headers)
+

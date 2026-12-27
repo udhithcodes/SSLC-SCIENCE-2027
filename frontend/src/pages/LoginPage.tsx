@@ -127,7 +127,7 @@ export function LoginPage() {
   }, [googleClientId, signInWithGoogleAccessToken]);
 
   if (!loading && profile) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={profile.needs_onboarding ? '/onboarding' : '/dashboard'} replace />;
   }
 
   const handleGoogleButtonClick = async () => {
