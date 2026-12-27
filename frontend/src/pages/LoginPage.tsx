@@ -41,6 +41,7 @@ export function LoginPage() {
       : false,
   );
   const tokenClientRef = useRef<{ requestAccessToken: (opts?: { prompt?: string }) => void } | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,6 +49,21 @@ export function LoginPage() {
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (prefersReducedMotion) {
+      video.pause();
+      try {
+        video.currentTime = 0;
+      } catch {
+        // ignore if metadata not loaded yet
+      }
+    } else {
+      video.play().catch(() => {});
+    }
+  }, [prefersReducedMotion]);
 
   const [devEmail, setDevEmail] = useState('student@sslc2027.local');
   const [devName, setDevName] = useState('Aarav Kumar');
@@ -234,46 +250,42 @@ export function LoginPage() {
 
         {/* Right Panel: Welcome & Sign-In */}
         <div className="relative flex flex-col justify-center overflow-hidden p-8 sm:p-10">
-          {prefersReducedMotion ? (
-            <img
-              src="/login-bg-poster.jpg"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-            />
-          ) : (
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster="/login-bg-poster.jpg"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-            >
-              <source src="/login-bg-loop.mp4" type="video/mp4" />
-            </video>
-          )}
+          <video
+            ref={videoRef}
+            autoPlay={!prefersReducedMotion}
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            onLoadedData={(e) => {
+              if (prefersReducedMotion) {
+                e.currentTarget.pause();
+                e.currentTarget.currentTime = 0;
+              }
+            }}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: 'center 35%' }}
+          >
+            <source src="/videos/login-bg-loop-web.mp4" type="video/mp4" />
+          </video>
 
-          {/* Dark Warm Overlay above video */}
+          {/* Dark overlay above the video */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-[1]"
-            style={{
-              background: 'linear-gradient(180deg, rgba(20,12,10,.55), rgba(20,12,10,.75))',
-            }}
+            style={{ backgroundColor: 'rgba(5, 10, 25, 0.45)' }}
           />
 
           <div className="relative z-10">
             <div className="mb-6">
               <h2
-                className="font-heading text-2xl font-bold text-[#FFFAF5]"
+                className="font-heading text-2xl font-bold text-white"
                 style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.45)' }}
               >
                 Welcome back
               </h2>
-              <p className="mt-1 text-sm text-[#FCF4EE]/90">
+              <p className="mt-1 text-sm text-white/90">
                 Sign in to continue your 10th Standard Science preparation.
               </p>
             </div>
@@ -285,12 +297,12 @@ export function LoginPage() {
               </div>
             )}
 
-            {/* Native Solid Cream Google OAuth Button */}
+            {/* Native Solid White Google OAuth Button */}
             <button
               type="button"
               onClick={handleGoogleButtonClick}
               disabled={submitting || !googleReady || (Boolean(googleClientId) && !gsiReady)}
-              className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#E7DCCB] bg-[#FDF6F0] px-4 py-3 text-sm font-semibold text-[#302424] shadow-md transition-colors hover:bg-[#F5E9DD] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-3 rounded-xl border border-white/80 bg-white px-4 py-3 text-sm font-semibold text-[#111827] shadow-md transition-colors hover:bg-gray-100 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path
