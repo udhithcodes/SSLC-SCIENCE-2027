@@ -1,0 +1,355 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Atom,
+  BarChart3,
+  Bookmark,
+  BookOpen,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardCheck,
+  FileSpreadsheet,
+  FlaskConical,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Microscope,
+  Monitor,
+  Search,
+  ShieldCheck,
+  User,
+  X,
+} from 'lucide-react';
+import { apiRequest } from '../lib/api';
+import { useAuth } from '../contexts/AuthContext';
+import { SubjectWithChapters } from '../types';
+
+interface LayoutProps {
+  children: React.ReactNode;
+}
+
+const SUBJECT_ICONS: Record<string, React.ReactNode> = {
+  physics: <Atom className="h-4 w-4 shrink-0" />,
+  chemistry: <FlaskConical className="h-4 w-4 shrink-0" />,
+  biology: <Microscope className="h-4 w-4 shrink-0" />,
+  'computer-science': <Monitor className="h-4 w-4 shrink-0" />,
+};
+
+export function Layout({ children }: LayoutProps) {
+  const { profile, signOut } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const [subjects, setSubjects] = useState<SubjectWithChapters[]>([]);
+  const [expandedSubjects, setExpandedSubjects] = useState<Record<string, boolean>>({
+    physics: true,
+    chemistry: true,
+    biology: true,
+    'computer-science': true,
+  });
+  const [sidebarOpenMobile, setSidebarOpenMobile] = useState(false);
+  const [sidebarCollapsedDesktop, setSidebarCollapsedDesktop] = useState(false);
+  const [chapterFilter, setChapterFilter] = useState('');
+  const [globalSearch, setGlobalSearch] = useState('');
+
+  useEffect(() => {
+    apiRequest<SubjectWithChapters[]>('/api/subjects')
+      .then((data) => setSubjects(data))
+      .catch(() => {});
+  }, [location.pathname]);
+
+  useEffect(() => {
+    setSidebarOpenMobile(false);
+  }, [location.pathname]);
+
+  const filteredSubjects = useMemo(() => {
+    const q = chapterFilter.trim().toLowerCase();
+    if (!q) return subjects;
+    return subjects
+      .map((subj) => ({
+        ...subj,
+        chapters: subj.chapters.filter(
+          (ch) =>
+            ch.title.toLowerCase().includes(q) ||
+            `unit ${ch.unit_number}`.includes(q) ||
+            String(ch.unit_number) === q,
+        ),
+      }))
+      .filter((subj) => subj.chapters.length > 0 || subj.name.toLowerCase().includes(q));
+  }, [subjects, chapterFilter]);
+
+  const toggleSubject = (slug: string) => {
+    setExpandedSubjects((prev) => ({ ...prev, [slug]: !prev[slug] }));
+  };
+
+  const handleGlobalSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = globalSearch.trim();
+    if (!trimmed) return;
+    navigate(`/search?q=${encodeURIComponent(trimmed)}`);
+  };
+
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+      isActive
+        ? 'bg-[#302424] text-[#FCF4EE]'
+        : 'text-[#302424] hover:bg-[#E7DCCB]/70'
+    }`;
+
+  const sidebarContent = (
+    <div className="flex h-full flex-col bg-[#FCF4EE] border-r border-[#E7DCCB]">
+      {/* Brand Header */}
+      <div className="flex items-center justify-between border-b border-[#E7DCCB] px-4 py-3.5">
+        <Link to="/dashboard" className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#302424] text-[#FCF4EE]">
+            <BookOpen className="h-4 w-4" />
+          </div>
+          <div>
+            <p className="font-heading text-sm font-bold leading-tight text-[#302424]">
+              SSLC Science
+            </p>
+            <p className="text-[11px] font-medium text-[#AC9F92]">10th Std · 2027</p>
+          </div>
+        </Link>
+        <button
+          type="button"
+          onClick={() => setSidebarOpenMobile(false)}
+          className="rounded-lg p-1 text-[#302424] hover:bg-[#E7DCCB] lg:hidden"
+          aria-label="Close sidebar"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+
+      {/* Quick Chapter Filter inside Sidebar */}
+      <div className="border-b border-[#E7DCCB] px-3 py-2.5">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#AC9F92]" />
+          <input
+            type="text"
+            value={chapterFilter}
+            onChange={(e) => setChapterFilter(e.target.value)}
+            placeholder="Find unit or chapter..."
+            className="w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] py-1.5 pl-8 pr-3 text-xs text-[#302424] placeholder-[#AC9F92] focus:border-[#B79E7E] focus:outline-none"
+          />
+        </div>
+      </div>
+
+      {/* Scrollable Navigation */}
+      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-4">
+        <div className="space-y-1">
+          <NavLink to="/dashboard" className={navLinkClass}>
+            <LayoutDashboard className="h-4 w-4 shrink-0" />
+            <span>Dashboard</span>
+          </NavLink>
+        </div>
+
+        {/* Subjects & 23 Units */}
+        <div className="space-y-2">
+          <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-[#AC9F92]">
+            Syllabus (Units 1–23)
+          </p>
+          {filteredSubjects.map((subj) => {
+            const isOpen = Boolean(expandedSubjects[subj.slug]) || Boolean(chapterFilter.trim());
+            return (
+              <div key={subj.id} className="space-y-1">
+                <button
+                  type="button"
+                  onClick={() => toggleSubject(subj.slug)}
+                  className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-[#302424] hover:bg-[#E7DCCB]/60 transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    {SUBJECT_ICONS[subj.slug] || <BookOpen className="h-4 w-4" />}
+                    <span>{subj.name}</span>
+                  </span>
+                  {isOpen ? (
+                    <ChevronDown className="h-4 w-4 text-[#AC9F92]" />
+                  ) : (
+                    <ChevronRight className="h-4 w-4 text-[#AC9F92]" />
+                  )}
+                </button>
+
+                {isOpen && (
+                  <div className="ml-2 space-y-0.5 border-l-2 border-[#E7DCCB] pl-2">
+                    {subj.chapters.map((ch) => (
+                      <NavLink
+                        key={ch.id}
+                        to={`/unit/${ch.unit_number}`}
+                        className={({ isActive }) =>
+                          `flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors ${
+                            isActive
+                              ? 'bg-[#302424] font-semibold text-[#FCF4EE]'
+                              : 'text-[#433333] hover:bg-[#E7DCCB]/70'
+                          }`
+                        }
+                      >
+                        <span className="truncate">
+                          Unit {ch.unit_number} – {ch.title}
+                        </span>
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Practice, Exams & Study Tools */}
+        <div className="space-y-1 border-t border-[#E7DCCB] pt-3">
+          <p className="px-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#AC9F92]">
+            Examinations & Tools
+          </p>
+          <NavLink to="/practice" className={navLinkClass}>
+            <ClipboardCheck className="h-4 w-4 shrink-0" />
+            <span>Practice Tests</span>
+          </NavLink>
+          <NavLink to="/exams" className={navLinkClass}>
+            <FileSpreadsheet className="h-4 w-4 shrink-0" />
+            <span>Mock Examinations</span>
+          </NavLink>
+          <NavLink to="/bookmarks" className={navLinkClass}>
+            <Bookmark className="h-4 w-4 shrink-0" />
+            <span>Important Questions</span>
+          </NavLink>
+          <NavLink to="/progress" className={navLinkClass}>
+            <BarChart3 className="h-4 w-4 shrink-0" />
+            <span>My Progress</span>
+          </NavLink>
+          <NavLink to="/profile" className={navLinkClass}>
+            <User className="h-4 w-4 shrink-0" />
+            <span>Profile</span>
+          </NavLink>
+          {profile?.role === 'admin' && (
+            <NavLink to="/admin" className={navLinkClass}>
+              <ShieldCheck className="h-4 w-4 shrink-0" />
+              <span>Admin Dashboard</span>
+            </NavLink>
+          )}
+        </div>
+      </nav>
+
+      {/* Bottom User Footer */}
+      {profile && (
+        <div className="border-t border-[#E7DCCB] bg-[#F0EADA]/50 p-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="truncate text-xs font-semibold text-[#302424]">
+                {profile.full_name || profile.email}
+              </p>
+              <p className="truncate text-[11px] capitalize text-[#AC9F92]">{profile.role}</p>
+            </div>
+            <button
+              type="button"
+              onClick={signOut}
+              title="Sign out"
+              className="rounded-lg p-1.5 text-[#302424] hover:bg-[#E7DCCB] transition-colors"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#F0EADA] text-[#302424]">
+      {/* Fixed Desktop Sidebar */}
+      {!sidebarCollapsedDesktop && (
+        <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 lg:block">
+          {sidebarContent}
+        </aside>
+      )}
+
+      {/* Mobile Drawer Sidebar */}
+      {sidebarOpenMobile && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-[#302424]/40"
+            onClick={() => setSidebarOpenMobile(false)}
+          />
+          <aside className="relative z-10 w-72 max-w-[85vw]">{sidebarContent}</aside>
+        </div>
+      )}
+
+      {/* Main Content Area */}
+      <div
+        className={`flex min-h-screen flex-col transition-all duration-200 ${
+          sidebarCollapsedDesktop ? 'lg:pl-0' : 'lg:pl-72'
+        }`}
+      >
+        {/* Sticky Top Header */}
+        <header className="sticky top-0 z-20 border-b border-[#E7DCCB] bg-[#FCF4EE]/95 backdrop-blur">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSidebarOpenMobile(true)}
+                className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2 text-[#302424] hover:bg-[#E7DCCB] lg:hidden"
+                aria-label="Open navigation"
+              >
+                <Menu className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setSidebarCollapsedDesktop((v) => !v)}
+                className="hidden rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2 text-[#302424] hover:bg-[#E7DCCB] lg:inline-flex"
+                title={sidebarCollapsedDesktop ? 'Expand sidebar' : 'Collapse sidebar'}
+              >
+                {sidebarCollapsedDesktop ? (
+                  <ChevronRight className="h-4 w-4" />
+                ) : (
+                  <ChevronLeft className="h-4 w-4" />
+                )}
+              </button>
+            </div>
+
+            {/* Global Search Bar */}
+            <form onSubmit={handleGlobalSearchSubmit} className="flex-1 max-w-xl">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#AC9F92]" />
+                <input
+                  type="text"
+                  value={globalSearch}
+                  onChange={(e) => setGlobalSearch(e.target.value)}
+                  placeholder="Search chapters, unit numbers, questions, or keywords..."
+                  className="w-full rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] py-2 pl-9 pr-20 text-sm text-[#302424] placeholder-[#AC9F92] focus:border-[#B79E7E] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="absolute right-1.5 top-1.5 rounded-lg bg-[#302424] px-3 py-1 text-xs font-medium text-[#FCF4EE] hover:bg-[#433333]"
+                >
+                  Search
+                </button>
+              </div>
+            </form>
+
+            <div className="hidden items-center gap-2 sm:flex">
+              {profile?.role === 'admin' && (
+                <Link
+                  to="/admin"
+                  className="rounded-lg border border-[#B79E7E] bg-[#E7DCCB]/50 px-3 py-1.5 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB]"
+                >
+                  Admin
+                </Link>
+              )}
+              <Link
+                to="/profile"
+                className="flex items-center gap-2 rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-1.5 text-xs font-medium text-[#302424] hover:bg-[#E7DCCB]"
+              >
+                <User className="h-3.5 w-3.5" />
+                <span className="max-w-[120px] truncate">
+                  {profile?.full_name || 'Profile'}
+                </span>
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">{children}</main>
+      </div>
+    </div>
+  );
+}

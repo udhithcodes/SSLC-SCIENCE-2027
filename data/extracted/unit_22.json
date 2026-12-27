@@ -1,0 +1,2136 @@
+{
+  "unit_number": 22,
+  "unit_title": "Environmental Management",
+  "subject": "Biology",
+  "pdf_file": "Namma Kalvi 10th Don Science Guide (Full Guide with Unit Question Papers and Creative Questions) – Biology and Computer Science Guide (Unit 20 to 23) – English Medium MAT.NO. 218807.pdf",
+  "page_range": [
+    34,
+    48
+  ],
+  "notes": {
+    "points_to_remember": [],
+    "formulae": [],
+    "mind_map_page": null
+  },
+  "questions": [
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Fill in the blanks",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Deforestation leads to in rainfall.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Decrease",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Fill in the blanks",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Removal of soil particles from the land is called",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Soil erosion",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Fill in the blanks",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Chipko movement is initiated against 4. is a biosphere reserve in Tamilnadu.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Deforestation",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Fill in the blanks",
+      "original_number": "5",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Tidal energy is _ _type of energy.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Electrical",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Fill in the blanks",
+      "original_number": "6",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Coal, petroleum and natural gas are called fuels. 7. is the most commonly used fuel for the production of electricity. *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Fossil",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. State whether True or False. Correct the statements which are false",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Biogas is a fossil fuel. *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nBio-gas is produced by the decomposition of animal wastes and plant wastes in the absence\nof oxygen.",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. State whether True or False. Correct the statements which are false",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Planting trees increases the groundwater level.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. State whether True or False. Correct the statements which are false",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Habitat destruction cause loss of wild life.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. State whether True or False. Correct the statements which are false",
+      "original_number": "4",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Nuclear energy is a renewable energy. *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. State whether True or False. Correct the statements which are false",
+      "original_number": "5",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Overgrazing prevents soil erosion.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nOvergrazing causes soil erosion.",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. State whether True or False. Correct the statements which are false",
+      "original_number": "6",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Poaching of wild animals is a legal act.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nPoaching of wild animals is an illegal act",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. State whether True or False. Correct the statements which are false",
+      "original_number": "7",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "National park is a protected park.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. State whether True or False. Correct the statements which are false",
+      "original_number": "8",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Wild life protection act was established in 1972.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the following is / are a fossil fuel? i. Tar ii. Coal iii. Petroleum",
+      "options": [
+        {
+          "label": "a",
+          "text": "i only"
+        },
+        {
+          "label": "b",
+          "text": "iandii"
+        },
+        {
+          "label": "c",
+          "text": "ii and iii"
+        },
+        {
+          "label": "d",
+          "text": "i, ii and ini"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) ii and iii",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the steps will you adopt for better waste management?",
+      "options": [
+        {
+          "label": "a",
+          "text": "reduce the amount of waste formed"
+        },
+        {
+          "label": "b",
+          "text": "reuse the waste"
+        },
+        {
+          "label": "c",
+          "text": "recycle the waste"
+        },
+        {
+          "label": "d",
+          "text": "all of the above"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) All of the above",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The gas released from vehicles exhaust are i. carbon monoxide ii. Sulphur dioxide iii. Oxides of nitrogen b) i and iii",
+      "options": [
+        {
+          "label": "a",
+          "text": "i and ii"
+        },
+        {
+          "label": "c",
+          "text": "ii and iii"
+        },
+        {
+          "label": "d",
+          "text": "i, ii and iii"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) i, ii, and iii",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Soil erosion can be prevented by",
+      "options": [
+        {
+          "label": "a",
+          "text": "deforestation"
+        },
+        {
+          "label": "b",
+          "text": "afforestation"
+        },
+        {
+          "label": "c",
+          "text": "over growing"
+        },
+        {
+          "label": "d",
+          "text": "removal of vegetation"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) afforestation",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A renewable source of energy is a) petroleum",
+      "options": [
+        {
+          "label": "b",
+          "text": "coal"
+        },
+        {
+          "label": "c",
+          "text": "nuclear fuel"
+        },
+        {
+          "label": "d",
+          "text": "trees"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Trees",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "6",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Soil erosion is more where there is ic) rain fall is high",
+      "options": [
+        {
+          "label": "a",
+          "text": "no rain fall"
+        },
+        {
+          "label": "b",
+          "text": "low rainfall"
+        },
+        {
+          "label": "d",
+          "text": "none of these"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) High rainfall",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "7",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "An inexhaustible resources is",
+      "options": [
+        {
+          "label": "a",
+          "text": "wind power"
+        },
+        {
+          "label": "b",
+          "text": "soil fertility"
+        },
+        {
+          "label": "c",
+          "text": "wild life"
+        },
+        {
+          "label": "d",
+          "text": "all of the above"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) All of the above",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "8",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Common energy source in village is",
+      "options": [
+        {
+          "label": "a",
+          "text": "electricity"
+        },
+        {
+          "label": "b",
+          "text": "coal"
+        },
+        {
+          "label": "c",
+          "text": "biogas"
+        },
+        {
+          "label": "d",
+          "text": "wood and animal dung"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) bio-gas",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "9",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Green house effect refers to",
+      "options": [
+        {
+          "label": "a",
+          "text": "cooling of earth"
+        },
+        {
+          "label": "b",
+          "text": "trapping of UV rays"
+        },
+        {
+          "label": "c",
+          "text": "cultivation of plants"
+        },
+        {
+          "label": "d",
+          "text": "warming of earth"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Warming of earth",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "10",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A cheap, conventional, commercial and inexhaustible source of energy is",
+      "options": [
+        {
+          "label": "a",
+          "text": "hydropower"
+        },
+        {
+          "label": "b",
+          "text": "solar energy"
+        },
+        {
+          "label": "c",
+          "text": "wind energy."
+        },
+        {
+          "label": "d",
+          "text": "thermal energy"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) Wind energy",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "11",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Global warming will cause raise in level of oceans sinking of islands",
+      "options": [
+        {
+          "label": "b",
+          "text": "melting of glaciers"
+        },
+        {
+          "label": "d",
+          "text": "all of these"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) All of these.",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "12",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the following statement is wrong with respect to wind energy? c) Production of wind energy is pollution free d) Usage of wind energy can reduce the consumption of fossil fuels",
+      "options": [
+        {
+          "label": "a",
+          "text": "Wind energy is a renewable energy"
+        },
+        {
+          "label": "b",
+          "text": "The blades of wind mill are operated with the help of electric motor"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) The blades of windmill are operated with the help of electric motor",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "V. Assertion and Reasoning",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "In each of the following question a statement of assertion(A) is given and a corresponding statement of reason (R). Of the four statements given below mark the correct answer.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "d) Both assertion and reason are false.",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Assertion: Rainwater harvesting is to collect and store rain water. Reason: Rainwater can be directed to recharge the underground water source.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "1",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What will happen if trees are cut down?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Floods, drought, soil erosion loss of wild life and desertification will be caused by cutting",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "2",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What would happen if the habitat of wild animals is disturbed?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "If the habitat of wild animals is disturbed it affects the biological diversity and revenue\nthrough tourism.",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "3",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the agents of soil erosion? * *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Agents of soil erosion are high velocity of wind, air currents, flowing water, landslide, human\nactivities, overgrazing by cattle.",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "4",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Why fossil fuels are to be conserved?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "1",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Non - renewable energy.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "2",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Formation of these fuels is a very slow process and takes very long period of time for renewal.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "5",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Solar energy is a renewable energy. How?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The sun gets its energy through nuclear fusion. In this reaction Hydrogen atoms fused to\nform Helium atom. As a result huge energy is radiated on the surface of the sun. This\nreaction is repeated again and again resulting in the energy output continuously.\n4H' → He* + 2+, e° + energy.",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "6",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "How are e-wastes generated?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Electronic wastes are generated from the spoiled, outdated, non - repairable electrical and\nelectronic devices such as computers, calculator, toys etc.",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Short answer questions",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is the importance of rainwater harvesting?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Overcome the rapid depletion of ground water levels.\n• To meet the increase demand of water.\n• Reduce flood and soil erosion.\n• Used for drinking purpose.",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Short answer questions",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the advantages of using biogas?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• It burns without smoke and therefore causes less pollution.\n• An excellent way to get rid of organic wastes like bio-waste and sewage material.\n• Left over slurry is a good manure rich in nitrogen and phosphorus.\n• It is safe and convenient to use.\n• It can reduce the amount of green house gases emitted.",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Short answer questions",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the environmental effect caused by sewage?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Untreated sewage or wastewater generated from domestic ad industrial process is the lead-\ning polluter of water sources in India.\n• Sewage pollute water source in India. Sewage water results in agricultural contamination\nand environmental degradation",
+      "pdf_page": 40,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Short answer questions",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the consequences of deforestation? *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Deforestation gives rise to ecological problems like floods, drought, soil erosion, loss of wild\nlife, extinction of species, imbalance of biogeochemicals, alternation of climatic conditions\nand desertification.",
+      "pdf_page": 40,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "X. Long answer questions",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "How does rainwater harvesting structures recharge ground water? *: Methods of Rain water harvesting: i) Roof top rainwater harvesting: • Roof tops are excellent rain catches. • The rain water that falls on the roof of the houses, apartments commercial buildings, etc is collected and stored domestic purpose. ii) Recharge pit: • In this method, the rainwater is first collected from the roof tops or open spaces and is directed into the percolation pits through pipes for filtration. • After filtration the rainwater enters the recharge pits or ground wells. 2. How will you prevent soil erosion?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Prevent soil erosion:\n• Retain vegetation cover, so that soil is not exposed.\n• Cattle grazing should be controlled.\n• Crop rotation and soil management.\n• Reforestation, terracing and contour ploughing\n• Wind speed can be controlled by planting trees of a shelter belt",
+      "pdf_page": 40,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "X. Long answer questions",
+      "original_number": "3",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the sources of solid wastes? How are solid wastes managed?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Sources of solid wastes:",
+      "pdf_page": 40,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "X. Long answer questions",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Municipal wastes 2. Hospital wastes 3. Industrial wastes 4. e - wastes Solid waste management: Solid-waste management involves the collection, treatment and proper disposing of solid material that is discarded from the household and industrial activities. Methods of solid wastes disposal: i) Segregation: It is the separation of different type of waste materials like biodegradable and non biodegradable wastes. ii) Sanitary landfill: • Solid wastes are dumped into low lying areas. • The layers are compacted by trucks to allow settlement. • The waste materials get stabilized in about 2 - 12 months. • The organic matter undergoes decomposition. ili) Incineration: It is the burning of nonbiodegradable solid wastes (medical wastes) in properly constructed furnace at high temperature. iv) Composting: Biodegradable matter of solid wastes is digested by microbial action or earthworms and converted into humus. 4. Enumerate the importance of forest. * *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Forests are an important component of our environment.\n• Forest is dominated by\ni) microorganisms\nii) flowering plants\niii) shurubs\niv) climbers\nv) dense trees\nvi) provide a vast habitat for wild animals.\n• Forests also contribute to the economic development of our country.\n• Forests are vital for human life.\n• It is a source for a wide range of renewable natural resource.\n• They provide wood, food, fodder, fibre and medicine.\n• Forest are major factor of environment concern like,\ni carbon sink\nii) regulae climatic conditions\niii) increase rainfall\niv) reduce global warming\nv) prevent natural hazards like food and landslides\nvi) protect wildlife\nvii) act as catchments for water conservation.\n• They also play a vital role in maintaining the ecological balance.",
+      "pdf_page": 40,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "X. Long answer questions",
+      "original_number": "5",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the consequences of soil erosion? *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• The top layers of soil contain humus and mineral salts, which are vital for the growth of\nplants.\n• Removal of upper layer of soil by wind and water is called soil erosion.\n• Soil erosion causes a significant loss of humus, nutrients and decrease the fertility of soil.\n• The direct and primary effect of soil erosion is soil loss and nutrient leaching resulting in\nreduction of land productivity.\n• Annual floods causes damages to crops, property and lives.\n• Deforested rain forest soil becomes dry and nutrient- deficient as there is no longer\nvegetation to hold water and nutrients in place.\n• Heavy rains further erode soil and saturate waterways with excess nutrients, distrupting\nthe food chains of tropical ecosystems.\n• Eroded sediments can even change the course of rivers, which suffer from huge deposits\nof silt from deforestation.\n• Desertification is another possible consequence of erosion.",
+      "pdf_page": 41,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "X. Long answer questions",
+      "original_number": "6",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why is the management of forest and wildlife resource considered as a challenging task?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Management of forest and wild life resource is considered as a challenging task.\n• Now-a-days people are continuously cutting down trees and it causes deforestation and it\nresults in lack of oxygen.\n• People kill animals for making cloth designs and thus harm wildlife.",
+      "pdf_page": 42,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "XI. Higher Order Thinking Skills (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Although coal and petroleum are produced by degradation of biomass, yet we need to conserve them. Why?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Coal and petroleum are natural resource, formed from the degradation of biomass\nburied deep under the earth millions of years ago.\n• The formation of these fossil fuels is a very slow process and takes very long period\nand for renewal. So we need to conserve them.",
+      "pdf_page": 42,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "XI. Higher Order Thinking Skills (HOTS)",
+      "original_number": "2",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the objectives for replacing non-conventional energy resources from conventional energy resources?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• The objective of this kind of energy is to replace the use of fossil fuels which are\nmainly made of hydrocarbons and hence result in pollution.\n• Renewable source of energy do not result in pollution and we can reuse them.\n• We all need to shift to these resource of energy and try to avoid usage of fossil fuels.",
+      "pdf_page": 42,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "XI. Higher Order Thinking Skills (HOTS)",
+      "original_number": "3",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why is the Government imposing ban on the use of polythene bags and plastics?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Suggest alternatives. How is this ban likely to improve the environment?\nProblems associated with plastic bags, use of non-renewable resources, causes difficulties\nduring disposal and affects environmental impacts:\nAlternatives:\n• Wooden Cutlery\n• Muslin pouches\n• Glass Bottles\n• Canvas Bag\n• Metal straws\nBan plastic in order to save and preserve the environment and reduce the production of\nGreen house gases.",
+      "pdf_page": 42,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "XII. Value based questions",
+      "original_number": "1",
+      "question_type": "value_based",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why is it not possible to use solar cells to meet our energy needs? State three reason to support your answer. • In the solar cells, the solar panels convert solar energy into electricity which is stored in storage battery. • These can be installed in remote and inacessible areas (forest and hilly region) where set- ting up of power plant is expensive. 2. How would you dispose the following wastes?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "a. Domestic wastes like vegetable peels,\nb.Industrial wastes like metallic cans, Can the disposal protect the environment?\nHow?\na) For domestic wastes- we can have a compost pit. As vegetable waste is dumped in the pit,\nthey rot and become manure.\nb) Metallic can - method - Recycle\nc) Yes, this disposal method protects the environment because recycling saves energy. It also\nreduce green house gas emissions which helps to tackle climate change.",
+      "pdf_page": 42,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "XII. Value based questions",
+      "original_number": "3",
+      "question_type": "value_based",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "List any three activities based on 3R approach to conserve natural resources. The 3R approach such as Reduce, Reuse and Recycle are followed for effective waste management.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Fill in the blanks",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "There are _ biosphere reserves in India.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Fill in the blanks",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Removal of by wind and water is called soil erosion.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Upper layer of soil 6.",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Fill in the blanks",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "When the tides hit the turbine, the turbine rotates and converts the energy into electrical energy. 4. is a source for a wide range of renewable natural resource. 5. was a non - violent agitation that was aimed at protection and conservation of trees and forest. 6. includes planting and protecting trees which help in restoration of green forest.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Fill in the blanks",
+      "original_number": "7",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "The first established National Park in India is 8. is the first Indian woman wild life photographer. 9. is used in artificial satellites and space props. 10. can reduce the amount of green house gases emitted.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Fill in the blanks",
+      "original_number": "11",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "The world's largest and tallest wind turbine is in 12. is the e - waste that affect brain development in children.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Match the following",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "1) Forest conservation Act - a) 1972 (c) 2) The wildlife protection Act - b) 215.1 lakhs hectare 3) Reserved forests - c) 1980 4) Protected forests - d) 752.3 lakhs hectare (b)",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Match the following",
+      "original_number": "2",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "1) Lead - a) Chronic damage to brain 2) Chromium - b) Accumulates in kidney and liver (C) 3) Cadmium - c) Asthmatic bronchitis (b) 4) Mercury - d) Damages central and (a peripheral nervous system",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "India is losing about hectare of forest cover every year.",
+      "options": [
+        {
+          "label": "a",
+          "text": "1 Million"
+        },
+        {
+          "label": "b",
+          "text": "1.5 Million"
+        },
+        {
+          "label": "c",
+          "text": "2 Million"
+        },
+        {
+          "label": "d",
+          "text": "2.5 Million"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) 1.5 Million",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Wild life refers to the undomesticated animals living in their natural habitats 3. is a biosphere reserves in Tamilnadu.",
+      "options": [
+        {
+          "label": "a",
+          "text": "forests"
+        },
+        {
+          "label": "b",
+          "text": "grasslands"
+        },
+        {
+          "label": "c",
+          "text": "deserts"
+        },
+        {
+          "label": "d",
+          "text": "all the above"
+        },
+        {
+          "label": "a",
+          "text": "Nilgiris"
+        },
+        {
+          "label": "b",
+          "text": "Covai"
+        },
+        {
+          "label": "c",
+          "text": "Ooty"
+        },
+        {
+          "label": "d",
+          "text": "Chennai"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "E-waste include computer components which may be_ a) 12%",
+      "options": [
+        {
+          "label": "b",
+          "text": "7%"
+        },
+        {
+          "label": "c",
+          "text": "66%"
+        },
+        {
+          "label": "d",
+          "text": "5%"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) 66%",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Medical wastes are disposed by method.",
+      "options": [
+        {
+          "label": "a",
+          "text": "Segregation"
+        },
+        {
+          "label": "b",
+          "text": "Sanitary landfill"
+        },
+        {
+          "label": "c",
+          "text": "Incineration"
+        },
+        {
+          "label": "d",
+          "text": "Composting"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Incineration",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "6",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The fourth oldest dam in the world is",
+      "options": [
+        {
+          "label": "a",
+          "text": "Methur Dam"
+        },
+        {
+          "label": "b",
+          "text": "Kallanai Dam"
+        },
+        {
+          "label": "c",
+          "text": "Manimutharu Dam"
+        },
+        {
+          "label": "d",
+          "text": "Papanasam Dam"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) Kallanai Dam c) Mercury",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Choose the most suitable answer from the given four alternatives",
+      "original_number": "7",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Solar cells are made up of that converts sunlight directly into electricity 8. causes chronic damage to brain and respiratory system.",
+      "options": [
+        {
+          "label": "a",
+          "text": "Silicon"
+        },
+        {
+          "label": "b",
+          "text": "copper"
+        },
+        {
+          "label": "c",
+          "text": "Lead"
+        },
+        {
+          "label": "d",
+          "text": "Iron * *"
+        },
+        {
+          "label": "a",
+          "text": "Lead"
+        },
+        {
+          "label": "b",
+          "text": "Chromium"
+        },
+        {
+          "label": "c",
+          "text": "Mercury"
+        },
+        {
+          "label": "d",
+          "text": "Polyvinyl chloride"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) Silicon% d) all the above",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and Reasoning",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "In each of the following question a statement of assertion(A) is given and a corresponding statement of reason (R). Of the four statements given below mark the correct answer.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "d) Both assertion and reason are false.",
+      "original_number": "3",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Assertion: Energy obtained from sources that cannot renew themselves over a short period of time. Reason: These are available in limited amount in nature",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "1",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Name the gases which pollute the air that affect the Taj Mahal Sulphur and nitrogen Oxides.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "2",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "How can we reduce the use of Kerosene and LPG?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• by using pressure cooker.\n• using solar cooker and heater wherever possible.",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "3",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "In India what are the main agents of water pollution?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Household activities and industrial wastage of water.",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "4",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "How are the suspended particles removed from the waste water?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "By sedimentation process",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "5",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is called 3 R method?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "For effective waste management the 3 Rs are\n• Reduce\n• Reuse\n• Recycle",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer in a sentence",
+      "original_number": "6",
+      "question_type": "one_sentence",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "How is biogas produced?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Bio gas is produced by the anaerobic decomposition of cow dung.",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answer questions",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define Deforestation. Deforestation is the destruction of large area of forests.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answer questions",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is afforestation?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "It includes planting and protecting trees with multiple uses.",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answer questions",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write the aims of wildlife management. • To control and limit exploitation of species. • Preserve the endangered species.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answer questions",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the agents of soil erosion?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "High velocity of wind, air currents, flowing water, landslides, human activities.",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answer questions",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is solar energy?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Solar energy is the energy obtained from the sun.",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answer questions",
+      "original_number": "6",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write the advantages of wind energy. • It does not cause pollution. • Expenses on periodic maintenance is low when compared to the other power sources.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answer questions",
+      "original_number": "7",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write about E-wastes. E-wastes are electronic wastes which includes the spoiled, outdated, non-repairable electrical and electronic devices.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answer questions",
+      "original_number": "8",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why are fossil fuels to be conserved?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The formation of these fossil fuels is a very slow process and takes very long period of time\nfor renewal.",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answer questions",
+      "original_number": "9",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is meant by hydroelectricity?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Hydropower plants converts the kinetic energy of flowing water into electricity. This is\ncalled hydroelectricity.",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Short answer questions",
+      "original_number": "10",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the sources of sewage/ waste water?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Domestic purpose or household activities, dye and textile industries, leather industries,\nsugar and breweries industries, paper and pulp industries.",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIT. Long answer questions",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write about some solar energy devices. Solar Cells • Solar cells (Photovoltaic devices) is made up of silicon that converts sunlight directly into electricity. • Solar cell produces electricity without polluting the environment. Solar Panel • Arrangement of many solar cells side by side connected to each other is called solar panel. • The capacity to provide electric cuurent is much increased which is very expensive. Solar Cooker • It consist of an insulated metal box or wooden box which is painted from inside so as to absorb maximum solar radiations. • A thick glass sheet forms the cover over the box. The reflector is the plane mirror which is attached to the box. • The food is cooked by energy radiated by the sun. Solar thermal power plant • In solar thermal power plants, many solar panels are used to concentrate sun rays, to heat up water into steam. • The steam is used to run the turbines to produce electricity. 2. You are a student how will you save electricity at home and school. I can take the following measures to save electricity at home and school. • Use energy efficient appliances to save electricity like compact fluorescent lamps (CFL), LED bulbs and other electrical equipments • Switch off the lights and fans, television and other electrical appliances when not in use. • Minimize the use of air conditioners. • Switch of the mobile phone chargers when not in use. • Maximize the use of solar radiations 3. Write the steps involved in waste water treatment methods. 1. Pre-screening: Wastewater generated from domestic and industrial activities is screened to remove soil and solid particulates. 2. Aeration: Screened wastewater is then pumped to an aeration tank. 3. Sedimentation process: In this process, the solid particles in suspension form are allowed to settle. The particles that settle out from the suspension is known as sludge. 4. Sludge removal: The sludge generated by the degradation process is transferred periodically from the tank for safe disposal. 5. Disinfection: Chlorination and ultraviolet (UV) radiation of treated water is required to remove any micro - organism contamination. 6. Water recycling: The water will then be supplied for domestic or industrial purposes.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IX. Higher Order Thinking Skills (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "If recycling is not done in the environment what will be the condition?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Harmful chemicals and greenhouse gases are released from rubbish in land fill sites.\n• Recycling helps to reduce the pollution caused by waste.\n• Recycling reduces the necessity for raw materials so that the rain forest can be preserved.",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IX. Higher Order Thinking Skills (HOTS)",
+      "original_number": "2",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why is e-waste bad?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Informal processing of e-waste in developing countries can lead to adverse human health\neffects and environmental pollution.\n• Electronic scrap components such as CPUs contain lead, cadmium, etc.",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IX. Higher Order Thinking Skills (HOTS)",
+      "original_number": "3",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Are wind turbines more efficient than solar panels?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• On smaller scale system, turbines can be a good alternative to solar power but more often\nthan not is achievements their best when implemented together with a solar system.\n• A small wind turbines can generate electricity in a breeze even when the sun is not shining,\nwhile the solar modules can generate electricity.\n‹‹^^‹‹@›››››››",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 22 question — answer not printed in PDF",
+      "question_text": "The gas released from vehicles exhaust are i. Carbon monoxide ii. Sulphur dioxide iii. Oxides of nitrogen",
+      "options": [
+        {
+          "label": "a",
+          "text": "i and ii"
+        },
+        {
+          "label": "b",
+          "text": "i and ini"
+        },
+        {
+          "label": "c",
+          "text": "ii and iri"
+        },
+        {
+          "label": "d",
+          "text": "i, ii and iii"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 22 question — answer not printed in PDF",
+      "question_text": "Soil erosion can be prevented by",
+      "options": [
+        {
+          "label": "a",
+          "text": "deforestation"
+        },
+        {
+          "label": "b",
+          "text": "afforestation"
+        },
+        {
+          "label": "c",
+          "text": "over growing"
+        },
+        {
+          "label": "d",
+          "text": "removal of vegetation"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 22 question — answer not printed in PDF",
+      "question_text": "A renewable source of energy is",
+      "options": [
+        {
+          "label": "a",
+          "text": "petroleum"
+        },
+        {
+          "label": "b",
+          "text": "coal"
+        },
+        {
+          "label": "c",
+          "text": "nuclear fuel"
+        },
+        {
+          "label": "d",
+          "text": "trees"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 22 question — answer not printed in PDF",
+      "question_text": "Green house effect refers to",
+      "options": [
+        {
+          "label": "a",
+          "text": "cooling of earth"
+        },
+        {
+          "label": "b",
+          "text": "trapping of UV rays"
+        },
+        {
+          "label": "c",
+          "text": "cultivation of plants"
+        },
+        {
+          "label": "d",
+          "text": "warming of earth"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 22 question — answer not printed in PDF",
+      "question_text": "A cheap, conventional, commercial and inexhaustible source of energy is",
+      "options": [
+        {
+          "label": "a",
+          "text": "hydropower"
+        },
+        {
+          "label": "b",
+          "text": "solar energy"
+        },
+        {
+          "label": "c",
+          "text": "wind energy."
+        },
+        {
+          "label": "d",
+          "text": "thermal energy"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 22 question — answer not printed in PDF",
+      "question_text": "What are the advantages of using biogas?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 22 question — answer not printed in PDF",
+      "question_text": "What are the environmental effect caused by sewage?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 22 question — answer not printed in PDF",
+      "question_text": "What are the consequences of deforestation?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 22 question — answer not printed in PDF",
+      "question_text": "Write the aims of wildlife management?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the agents of soil erosion?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "III. Answer the following questions in brief.\n2x4 = 8",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 22 question — answer not printed in PDF",
+      "question_text": "Enumerate the importance of forest.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why is the management of forest and wildlife resource considered as a challenging task?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "IV. Answer the following questions in detail.\n1 × 7 = 7\n1.i) What are the consequences of soil erosion?\nii) Although coal and petroleum are produced by degradation of biomass, yet we\nneed to conserve them. Why?",
+      "pdf_page": 48,
+      "diagrams": []
+    }
+  ]
+}

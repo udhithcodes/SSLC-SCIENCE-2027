@@ -1,0 +1,369 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import {
+  BookOpen,
+  ChevronDown,
+  ChevronUp,
+  Eye,
+  EyeOff,
+  Play,
+  Search,
+} from 'lucide-react';
+import { apiRequest, resolveAssetUrl } from '../lib/api';
+import { ChapterDetail, Question } from '../types';
+import { QuestionCard } from '../components/QuestionCard';
+
+const MARK_TABS: Array<{ marks: 1 | 2 | 4 | 7; label: string }> = [
+  { marks: 1, label: '1-Mark' },
+  { marks: 2, label: '2-Mark' },
+  { marks: 4, label: '4-Mark' },
+  { marks: 7, label: '7-Mark' },
+];
+
+export function ChapterPage() {
+  const { unitNumber } = useParams<{ unitNumber: string }>();
+  const unitNum = Number(unitNumber || 1);
+
+  const [chapter, setChapter] = useState<ChapterDetail | null>(null);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [activeMarks, setActiveMarks] = useState<1 | 2 | 4 | 7>(1);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sourceFilter, setSourceFilter] = useState<string>('ALL');
+  const [globalShowAnswers, setGlobalShowAnswers] = useState<boolean | undefined>(undefined);
+  const [showNotes, setShowNotes] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError('');
+    setSearchTerm('');
+    setSourceFilter('ALL');
+    setGlobalShowAnswers(undefined);
+
+    Promise.all([
+      apiRequest<ChapterDetail>(`/api/chapters/${unitNum}`),
+      apiRequest<Question[]>(`/api/chapters/${unitNum}/questions`),
+    ])
+      .then(([chapData, qData]) => {
+        if (!active) return;
+        setChapter(chapData);
+        setQuestions(qData);
+        // If current mark tab has 0 questions, pick first non-empty tab
+        const counts = chapData.counts_by_marks || {};
+        if ((counts['1'] || 0) === 0) {
+          const firstNonEmpty = ([1, 2, 4, 7] as const).find((m) => (counts[String(m)] || 0) > 0);
+          if (firstNonEmpty) setActiveMarks(firstNonEmpty);
+        } else {
+          setActiveMarks(1);
+        }
+      })
+      .catch((e) => {
+        if (active) setError(e.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [unitNum]);
+
+  const handleToggleBookmark = async (questionId: string, currentlyBookmarked: boolean) => {
+    if (currentlyBookmarked) {
+      await apiRequest(`/api/bookmarks/${questionId}`, { method: 'DELETE' });
+    } else {
+      await apiRequest(`/api/bookmarks/${questionId}`, { method: 'POST', body: JSON.stringify({ notes: '' }) });
+    }
+    setQuestions((prev) =>
+      prev.map((q) => (q.id === questionId ? { ...q, is_bookmarked: !currentlyBookmarked } : q)),
+    );
+  };
+
+  const handleToggleCompleted = async (questionId: string, currentlyCompleted: boolean) => {
+    await apiRequest(`/api/progress/${questionId}`, {
+      method: 'POST',
+      body: JSON.stringify({ is_completed: !currentlyCompleted }),
+    });
+    setQuestions((prev) =>
+      prev.map((q) => (q.id === questionId ? { ...q, is_completed: !currentlyCompleted } : q)),
+    );
+    setChapter((prev) =>
+      prev
+        ? {
+            ...prev,
+            completed_count: prev.completed_count + (currentlyCompleted ? -1 : 1),
+          }
+        : prev,
+    );
+  };
+
+  const filteredQuestions = useMemo(() => {
+    const qLower = searchTerm.trim().toLowerCase();
+    return questions.filter((q) => {
+      if (q.marks !== activeMarks) return false;
+      if (sourceFilter !== 'ALL' && q.source_group !== sourceFilter) return false;
+      if (qLower) {
+        const inQ = q.question_text.toLowerCase().includes(qLower);
+        const inA = (q.answer?.answer_text || '').toLowerCase().includes(qLower);
+        const inSec = q.source_section.toLowerCase().includes(qLower);
+        if (!inQ && !inA && !inSec) return false;
+      }
+      return true;
+    });
+  }, [questions, activeMarks, sourceFilter, searchTerm]);
+
+  const sourceGroups = useMemo(() => {
+    const groups = new Set<string>();
+    questions.filter((q) => q.marks === activeMarks).forEach((q) => groups.add(q.source_group));
+    return Array.from(groups);
+  }, [questions, activeMarks]);
+
+  if (loading) {
+    return (
+      <div className="space-y-4">
+        <div className="h-32 animate-pulse rounded-2xl bg-[#FCF4EE]" />
+        <div className="h-14 animate-pulse rounded-xl bg-[#FCF4EE]" />
+        <div className="h-48 animate-pulse rounded-xl bg-[#FCF4EE]" />
+      </div>
+    );
+  }
+
+  if (error || !chapter) {
+    return (
+      <div className="rounded-xl border border-red-300 bg-red-50 p-5 text-sm text-red-900">
+        {error || `Unit ${unitNum} could not be loaded.`}
+      </div>
+    );
+  }
+
+  const pct =
+    chapter.total_questions > 0
+      ? Math.round((chapter.completed_count / chapter.total_questions) * 100)
+      : 0;
+  const hasNotes =
+    (chapter.notes_json?.points_to_remember?.length || 0) > 0 ||
+    (chapter.notes_json?.formulae?.length || 0) > 0 ||
+    Boolean(chapter.notes_json?.mind_map_image);
+
+  return (
+    <div className="space-y-5">
+      {/* Chapter Header */}
+      <section className="rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-6 shadow-sm">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-[#302424] px-2.5 py-0.5 text-xs font-semibold text-[#FCF4EE]">
+                {chapter.subject_name}
+              </span>
+              <span className="rounded-md bg-[#E7DCCB] px-2.5 py-0.5 text-xs font-semibold text-[#302424]">
+                Unit {chapter.unit_number}
+              </span>
+            </div>
+            <h1 className="mt-2 font-heading text-2xl font-bold text-[#302424] sm:text-3xl">
+              {chapter.title}
+            </h1>
+            <p className="mt-1 text-sm text-[#433333]">
+              {chapter.completed_count} of {chapter.total_questions} questions completed ({pct}%)
+            </p>
+            <div className="mt-2 h-2 w-64 max-w-full overflow-hidden rounded-full bg-[#E7DCCB]">
+              <div className="h-full rounded-full bg-[#302424]" style={{ width: `${pct}%` }} />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {hasNotes && (
+              <button
+                type="button"
+                onClick={() => setShowNotes((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#B79E7E] bg-[#FFFAF5] px-3.5 py-2 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB]"
+              >
+                <BookOpen className="h-4 w-4" />
+                <span>Points & Formulae</span>
+                {showNotes ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+              </button>
+            )}
+            <Link
+              to={`/practice?chapterId=${chapter.id}`}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#302424] px-3.5 py-2 text-xs font-semibold text-[#FCF4EE] hover:bg-[#433333]"
+            >
+              <Play className="h-3.5 w-3.5" />
+              Test This Unit
+            </Link>
+          </div>
+        </div>
+
+        {/* Collapsible Chapter Notes / Formulae / Mind Map */}
+        {showNotes && hasNotes && (
+          <div className="mt-5 space-y-4 border-t border-[#E7DCCB] pt-4">
+            {chapter.notes_json.points_to_remember &&
+              chapter.notes_json.points_to_remember.length > 0 && (
+                <div>
+                  <h3 className="mb-2 font-heading text-sm font-bold text-[#302424]">
+                    Points to Remember
+                  </h3>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {chapter.notes_json.points_to_remember.map((pt, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-3 text-xs leading-relaxed"
+                      >
+                        <span className="font-bold text-[#302424]">{pt.term}: </span>
+                        <span className="text-[#433333]">{pt.definition}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+            {chapter.notes_json.formulae && chapter.notes_json.formulae.length > 0 && (
+              <div>
+                <h3 className="mb-2 font-heading text-sm font-bold text-[#302424]">Formulae</h3>
+                <div className="overflow-x-auto rounded-lg border border-[#E7DCCB] bg-[#FFFAF5]">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-[#E7DCCB]/60">
+                      <tr>
+                        <th className="px-3 py-2 font-semibold">Quantity / Law</th>
+                        <th className="px-3 py-2 font-semibold">Formula</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {chapter.notes_json.formulae.map((fm, idx) => (
+                        <tr key={idx} className="border-t border-[#E7DCCB]/60">
+                          <td className="px-3 py-2 font-medium text-[#302424]">{fm.name}</td>
+                          <td className="px-3 py-2 font-mono text-[#302424]">{fm.formula}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {chapter.notes_json.mind_map_image && (
+              <div>
+                <h3 className="mb-2 font-heading text-sm font-bold text-[#302424]">Mind Map</h3>
+                <img
+                  src={resolveAssetUrl(chapter.notes_json.mind_map_image)}
+                  alt={`Unit ${chapter.unit_number} Mind Map`}
+                  className="max-h-[420px] rounded-lg border border-[#E7DCCB] bg-white p-2 object-contain"
+                />
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* Four Mark Category Tabs + Controls */}
+      <section className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          {/* 1-Mark / 2-Mark / 4-Mark / 7-Mark Tabs */}
+          <div className="flex flex-wrap gap-2" role="tablist">
+            {MARK_TABS.map((tab) => {
+              const count = chapter.counts_by_marks?.[String(tab.marks)] ?? 0;
+              const isActive = activeMarks === tab.marks;
+              return (
+                <button
+                  key={tab.marks}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => {
+                    setActiveMarks(tab.marks);
+                    setSourceFilter('ALL');
+                  }}
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#302424] text-[#FCF4EE]'
+                      : 'border border-[#E7DCCB] bg-[#FFFAF5] text-[#302424] hover:bg-[#E7DCCB]'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`rounded-md px-1.5 py-0.5 text-xs ${
+                      isActive ? 'bg-[#B79E7E] text-[#302424]' : 'bg-[#E7DCCB] text-[#302424]'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Search within chapter & Show/Hide All */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative flex-1 sm:w-56 sm:flex-none">
+              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#AC9F92]" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search in this unit..."
+                className="w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] py-1.5 pl-8 pr-3 text-xs text-[#302424] placeholder-[#AC9F92] focus:border-[#B79E7E] focus:outline-none"
+              />
+            </div>
+
+            {sourceGroups.length > 1 && (
+              <select
+                value={sourceFilter}
+                onChange={(e) => setSourceFilter(e.target.value)}
+                className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-2.5 py-1.5 text-xs font-medium text-[#302424] focus:outline-none"
+              >
+                <option value="ALL">All Sources</option>
+                {sourceGroups.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setGlobalShowAnswers((prev) => (prev === false ? true : false))}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-1.5 text-xs font-medium text-[#302424] hover:bg-[#E7DCCB]"
+            >
+              {globalShowAnswers === false ? (
+                <>
+                  <Eye className="h-3.5 w-3.5" /> Show All Answers
+                </>
+              ) : (
+                <>
+                  <EyeOff className="h-3.5 w-3.5" /> Hide All Answers
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Questions List */}
+      {filteredQuestions.length === 0 ? (
+        <div className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-8 text-center">
+          <p className="text-sm font-medium text-[#302424]">
+            No {activeMarks}-mark questions match your current filter in Unit {chapter.unit_number}.
+          </p>
+          <p className="mt-1 text-xs text-[#AC9F92]">
+            Switch to another mark tab or clear the search filter.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {filteredQuestions.map((q, idx) => (
+            <QuestionCard
+              key={q.id}
+              question={q}
+              displayIndex={idx + 1}
+              forceShowAnswer={globalShowAnswers}
+              onToggleBookmark={handleToggleBookmark}
+              onToggleCompleted={handleToggleCompleted}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

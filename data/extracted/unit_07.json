@@ -1,0 +1,2280 @@
+{
+  "unit_number": 7,
+  "unit_title": "Atoms and Molecules",
+  "subject": "Chemistry",
+  "pdf_file": "Namma Kalvi 10th Science Full Guide – Don Science Guide (Full Guide with Unit Question Papers and Creative Questions) – Chemistry Guide (Unit 7 to 11) – English Medium MAT.NO. 218804.pdf",
+  "page_range": [
+    1,
+    22
+  ],
+  "notes": {
+    "points_to_remember": [],
+    "formulae": [],
+    "mind_map_page": null
+  },
+  "questions": [
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the following has the smallest mass?",
+      "options": [
+        {
+          "label": "a",
+          "text": "6.023 × 1023 atoms of He"
+        },
+        {
+          "label": "b",
+          "text": "1 atom of He"
+        },
+        {
+          "label": "c",
+          "text": "2 g of He"
+        },
+        {
+          "label": "d",
+          "text": "1 mole atoms of He"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) 1 atom of He",
+      "pdf_page": 4,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the following is a triatomic molecule?",
+      "options": [
+        {
+          "label": "a",
+          "text": "Glucose"
+        },
+        {
+          "label": "b",
+          "text": "Helium"
+        },
+        {
+          "label": "c",
+          "text": "Carbon dioxide"
+        },
+        {
+          "label": "d",
+          "text": "Hydrogen"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Carbon dioxide",
+      "pdf_page": 4,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The volume occupied by 4.4 g of CO, at S.T.P *",
+      "options": [
+        {
+          "label": "a",
+          "text": "22.4 litre"
+        },
+        {
+          "label": "b",
+          "text": "2.24 litre"
+        },
+        {
+          "label": "c",
+          "text": "0.24 litre"
+        },
+        {
+          "label": "d",
+          "text": "0.1 litre"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) 2.24 litre",
+      "pdf_page": 4,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Mass of 1 mole of Nitrogen atom is",
+      "options": [
+        {
+          "label": "a",
+          "text": "28 amu"
+        },
+        {
+          "label": "b",
+          "text": "14 amu"
+        },
+        {
+          "label": "c",
+          "text": "28 g"
+        },
+        {
+          "label": "d",
+          "text": "14g"
+        },
+        {
+          "label": "a",
+          "text": "Mass of a C - 12 atom"
+        },
+        {
+          "label": "b",
+          "text": "Mass of a hydrogen atom"
+        },
+        {
+          "label": "c",
+          "text": "1/12th of the mass of a C - 12 atom"
+        },
+        {
+          "label": "d",
+          "text": "Mass of O - 16 atom"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) 14 g",
+      "pdf_page": 4,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "6",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the following statement is incorrect?",
+      "options": [
+        {
+          "label": "a",
+          "text": "One gram of C - 12 contains Avogadro's number of atoms."
+        },
+        {
+          "label": "b",
+          "text": "One mole of oxygen gas contains Avogadros number of molecules."
+        },
+        {
+          "label": "c",
+          "text": "One mole of hydrogen gas contains Avogadro's number of atoms."
+        },
+        {
+          "label": "d",
+          "text": "One mole of electrons stands for 6.023 x 1023 electrons."
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) One mole of hydrogen gas contains Avogadro's number of atoms..",
+      "pdf_page": 4,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "7",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The volume occupied by 1 mole of a diatomic gas at S.T.P is",
+      "options": [
+        {
+          "label": "a",
+          "text": "11.2 litre"
+        },
+        {
+          "label": "b",
+          "text": "5.6 litre"
+        },
+        {
+          "label": "c",
+          "text": "22.4 litre"
+        },
+        {
+          "label": "d",
+          "text": "44.8 litre"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) 22.4 litre",
+      "pdf_page": 4,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "8",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "In the nucleus of 2o Cat® , there are",
+      "options": [
+        {
+          "label": "a",
+          "text": "20 protons and 40 neutrons"
+        },
+        {
+          "label": "b",
+          "text": "20 protons and 20 neutrons"
+        },
+        {
+          "label": "c",
+          "text": "20 protons and 40 electrons"
+        },
+        {
+          "label": "d",
+          "text": "40 protons and 20 electrons"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) 20 protons and 20 neutrons",
+      "pdf_page": 4,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "9",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The gram molecular mass of oxygen molecule is",
+      "options": [
+        {
+          "label": "a",
+          "text": "16 g"
+        },
+        {
+          "label": "b",
+          "text": "18 g"
+        },
+        {
+          "label": "c",
+          "text": "32 g"
+        },
+        {
+          "label": "d",
+          "text": "17 g"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) 32 g",
+      "pdf_page": 4,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "10",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "1 mole of any substance contains _ molecules.",
+      "options": [
+        {
+          "label": "a",
+          "text": "6.023 × 1023"
+        },
+        {
+          "label": "b",
+          "text": "6.023 × 10-23"
+        },
+        {
+          "label": "c",
+          "text": "3.0115 × 1023"
+        },
+        {
+          "label": "d",
+          "text": "12.046 × 1023"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) 6.023 × 1023",
+      "pdf_page": 4,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Atoms of different elements having mass number, but atomic numbers are called isobars. * *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Same, different",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Atoms of different elements having same number of are called isotones.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Neutrons",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Atoms of one element can be transmuted into atoms of other element by",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Artificial trSol:mutation",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "4",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The sum of the numbers of protons and neutrons of an atom is called its",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Mass number",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "5",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Relative atomic mass is otherwise known as",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Standard atomic weight",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "6",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The average atomic mass of hydrogen is amu.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "| 1.008",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "7",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "If a molecule is made of similar kind of atoms, then it is called atomic molecule.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Homo",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "8",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The number of atoms present in a molecule is called its",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Atomicity",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "9",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "One mole of any gas occupies _ ml at S.T.P",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "22400",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "10",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Atomicity of phosphorous is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Four",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. Match the following",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Column I Column II 1) 8 g of 02 - a) 4 moles 2) 4 g of H2 - b) 0.25 moles 3) 52 g of He - c) 2 moles 4) 112 g of N2 - d) 0.5 moles 5) 35.5 g of Cl, - e) 13 moles",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 5,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Two elements sometimes can form more than one compound.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 6,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Noble gases are Diatomic",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nNoble gases are monoatomic",
+      "pdf_page": 6,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The gram atomic mass of an element has no unit.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nThe relative atomic mass of an element has no unit.",
+      "pdf_page": 6,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "4",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "1 mole of Gold and Silver contain same number of atoms.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 6,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "5",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Molar mass of CO, is 42g.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nMolar mass of CO, is 44g.",
+      "pdf_page": 6,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "V. Assertion and Reason",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: Atomic mass of aluminium is 27. Reason: An atom of aluminium is 27 times heavier than 1/12th of the mass of the C-12 atom.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "ii) A is correct, R is wrong.",
+      "pdf_page": 6,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "V. Assertion and Reason",
+      "original_number": "2",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: The Relative Molecular Mass of Chlorine is 35.5 a.m ma U Reason: The natural abundance of Chlorine isotopes are not equal.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "iii) A is wrong, R is correct.",
+      "pdf_page": 6,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define: Relative atomic mass. • Relative atomic mass of an element is the ratio between the average mass of its isotopes to [2* part of the mass of a carbon -12 atom. • It is denoted as Ar. • It is otherwise called \"Standard atomic weight\".",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 6,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write the different types of isotopes of oxygen and its percentage abundance. Isotopes of oxygen and its percentage abundance 8016 - 99.757 % 8017 0.038 % 0.205 %",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 6,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Define: Atomicity.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The number of atoms present in the homo atomic molecule is called its atomicity.\nMolecular mass\nAtomicity =\nAtomic mass",
+      "pdf_page": 6,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Give any two examples for heterodiatomic molecules. Heteroatomic molecules are classified as • Diatomic molecule - HCI, CaO • Triatomic molecule - H,O, CO2 • Polyatomic molecule - H,SO¢, CHCOOH",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 7,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is the molar volume of gas?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• One mole (6.023x 1023 of entities) of any gas occupies 22.4 litre or 22400 ml at STP.\n• This volume is called as molar volume of gas.",
+      "pdf_page": 7,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "6",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Find the percentage of nitrogen in ammonia. * * Formula used?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Mass percentage of an elements\nMolar mass of ammonia (NH3) = 14 + 3\n= Mass of that element in the compound\nMolar mass of the compound\n- X100\n= 17\nMass percentage of Nitrogen =\nmass of nitrogen in ammonia\nmolar mass of the ammonia\n- N 100\nx100 = 1400\n= 82.35%\nThe mass percentage of nitrogen in ammonia is 82.35%",
+      "pdf_page": 7,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Long answer questions:",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Calculate the number of water molecules present in one drop of water which weight 0.18 g *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Molecular mass of water (H,O) = H,0 = Hx2 + 0x1\n=1 × 2 + 16 × 1\n= 2 + 16\nFormula used:\n= 18\nNo. of moles =\nMass\nNumber of moles =\nGiven mass\nAtomic mass\nMolecular mass\nNumber of moles =\n0.18\n0.18 X100\n18 x100\n- = 0.01\nNumber of moles =\nNumber of molecules\nFormula used:\nAvogadro's number\nNo. of moles =\nNumber of molecules\nAvogadro's number\nNumber of molecules\n= Number of moles x Avogadro's number\n= 0.01 × 6.023 × 1021\nNumber of molecules in 0.18 g of water = 6.023 × 1021\nAlternative method\nFormula used:\nGram molecular mass of water = H20\nNo. of molecules\n= 1 × 2 + 16 x 1 = 2 + 16\n=•\nAvogadro's number X given mass\n= 18 g\nGram molecular mass\nNumber of molecules =\nAvogadro's number X given mass\nGram molecular mass\nNumber of molecules =\n6.023 × 1023 × 0.18\n= 6.023 × 1023 × 0.01\nNumber of molecules of 0.18 g of water = 6.023 × 1021",
+      "pdf_page": 7,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Long answer questions:",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "N2 + 3H2 → 2NH3 (The atomic mass of nitrogen is 14, and that of hydrogen is 1) 1 mole of nitrogen (_g) + 3 moles of hydrogen (g) → 2 moles of ammonia (_ g) Mass of 1 mole of nitrogen (N2) = 2 x N= 2 × 14 = 28 g Mass of 3 moles of hydrogen (H2) = 3[2 x H] = 3[2 × 1] = 3[2] = 6 g Mass of 2 moles of ammonia (NH,) = 2[NH3] = xN ×N+ 3 x HJ = 2[1 × 14 + 3 × 1] = 2[14 + 3] = 2(17 = 34 g on 1 mole of nitrogen (28g) = 2 moles of ammonia (34g) 3 mole of hydrogen (6g) 3. Calculate the number of moles in i) 27 g of Al ii) 1.51 × 1023 molecules of NH, Cl i) 27 g of Al Formula used: Number of moles = given mass Mass Atomic mass 27 = 1 No. of moles = - Atomicmass Number of moles of 27 g of Al is 1 ii) 1.51 × 1023 molecules of NH,CI Number of moles = Number of molecules 6.023 x 1023 = 1.51 x1023 6.023 X1023 = 1.51 6.023 Number of moles of 1.51 × 1023 molecules of NH,Cl = 0.25 4. Give the salient features of \"Modern atomic theory.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• An atom is no longer indivisible.\n• Atoms of the same element may have different atomic mass [isotopes ,7CI35, ,7CI37)\n• Atoms of the different elements may have same atomic masses (isobars 18Ar*, 20 Cato)\n• Atoms of one element can be transmitted into atoms of other elements. So atom is no\nlonger indestructible. It is called artificial transmutation.\n• Atoms may not always combine in a simple whole number ratio leg. Glucose C6H,2°%\nsucrose C 2H22°m)\n• Atom is the smallest particle that takes part in a chemical reaction.\n• The mass of an atom can be converted into energy (E = mc*).",
+      "pdf_page": 8,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Long answer questions:",
+      "original_number": "5",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Derive the relationship between relative molecular mass and vapour density. Relative molecular mass: Relative molecular mass of a gas or vapour is the ratio between the mass of one molecule of gas or vapour to mass of one atom of hydrogen. Relative molecular mass = Mass of 1 molecule of a gas (or) vapour at STP --- (1) Mass of latom of hydrogen Vapour density: It is the ratio of the mass of a certain volume of a gas or vapour to the mass of an equal volume of hydrogen measured under the same conditions of temperature and pressure. Vapour density = Mass of a given volume of gas (or) vapour at STP Mass of the same volume of the hydrogen According to Avogadro's law [Let the number of molecules 'n'] Vapour density = Mass of 'n'molecules of a gas (or) vapour at STP Mass of 'n'molecules of a hydrogen cancelling n vapour density = Mass of 1 molecule of a gas or vapour at STP Mass of 1 molecule of a hydrogen Hydrogen is diatomic molecule, so Vapour density = Mass of 1 molecule of a gas or vapour at STP Mass of 2 atoms of hydrogen Vapour density = - mass of 1 molecule of a gas or vapour at STP 2 X mass of latom of hydrogen 2 x Vapour density = mass of 1 molecule of a gas (or) vapour at STP mass of latom of hydrogen From eqn (1) 2 x Vapour density = Relative molecular mass VIII. Solve the following problems 1. How many grams are there in the following? *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "i) 2 moles of hydrogen molecule, H2\nii) 3 moles of chlorine molecule, Cl,\niii) 5 moles of sulphur molecule, Sg\niv) 4 moles of phosphorous molecule, P4\ni) 2 moles of hydrogen molecule, H,\nMolecular mass of H2\nmass = number of moles x molecular mass\n= 2 × 2\nH2 = H x 2\n= 1 × 2 = 2\nMass of 2 moles of H2 = 4g\n3 moles of chlorine molecule, Ch\nmass = number of moles x molecular mass\n= 3 × 71\nMolecular mass of Cl\nCl, = Cl x 2\nMass of 3 moles of Cl, = 213 g\n= 35.5 × 2 = 71\niti)\n5 moles of sulphur molecules, Sg\nMolecular mass of Ss\nmass = number of moles x molecular mass\nSg = S x 2\n= 5 × 256\n= 32 x 8 = 256\nMass of 5 moles of Sg = 1280 g\niv)\n4 moles of phosphorous molecule, P4\nMolecular mass of P4\nmass = number of moles x molecular mass\nP4 = P× 4\n= 4 × 120\n= 30 × 4\nMass of 4 moles of P 4 = 480 g\n= 120",
+      "pdf_page": 9,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Long answer questions:",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Calculate the percentage of each element in calcium carbonate [atomic mass: C-12, 0-16, Ca-40] Formula used: Mass % of an element = mass of that element in the compound - × 100 molar mass of the compound Molar mass of calcium carbonate CaCO, = Ca × 1 + Cx1 + 0 × 3 =40 x 1 + 12 x 1 + 16 × 3 = 40 + 12 + 18 = 100 g Mass % of an element = mass of that element in the compound - × 100 molar mass of the compound Mass % of calcium = - - × 100 = 40 % Mass % of carbon = × 100 = 12 % Mass % of oxygen = - × 100 = 48 % 3. Calculate the % of oxygen in Al, (SO,)3 [Atomic mass: Al- 2, 0-16, S-32] Molar mass of Al, (SO4)3 = Al x 2 + 3[5x1 + 0 x 4] 27x2 + 3[32 × 1 + 16 × 4] Mass of oxygen: 12 oxygen = 54 + 3[32 + 64] 12 x O = 54 + 3[96] 12 × 16 = 192 = 54 + 288 = 342 Mass % of an element = mass of that element in the compound - × 100 molar mass of the compound Mass % oxygen in Al, (SO,)s = 192 - × 100 = 0.5614 × 100 = 56.14 % Mass % of oxygen in AL(SO4)3 is 56.14% 4. Calculate the % relative abundance of B-10 and B-11, if the average atomic mass is 10.804 amu. We consider B-11 isotope presents x % in nature. So B-10, isotope presents (1 -x) %. Average atomic mass = mass of B-11 + mass of B-10 10.804 = xx 11 + (1 - x) x 10 10.804 = 11 x + 10 - 10 x 10.804 = x + 10 x = (10.804 - 10) x = 0.804 So, % relative abundance of B-11 is 0.804 × 10 = 80.4 % % relative abundance of B-10 is (1 - x) × 100 = (1 - 0.804) × 100 = 0.196 × 100 = 19.6 % % relative abundance of B-10 and B-11 are 19.6% and 80.4% respectively.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 10,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IX. Higher Order Thinking Skill (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Calcium carbonate is decomposed on heating in the following reaction. CaCO, → CaO + CO, i) How many moles of calcium carbonate are involved in this reaction?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "ii) Calculate the gram molecular mass of calcium carbonate involved in this reacion.\niii) How many moles of CO, are there in this equation?\ni) 1 mole of calcium carbonate are involved\nii) Gram molecular mass of CaCO, Ca x 1 + C× 1 + 0 × 3\n40 x 1 + 12 × 1 + 16 × 3\n40 + 12 + 48 = 100 g\nGram molecular mass of CaCO, is 100 g / mol.\niii) 1 mole of CO, are there in above equation.\nX. Answer for activities:",
+      "pdf_page": 11,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IX. Higher Order Thinking Skill (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Activity Complete the following table by filling the appropriate values /terms Element No. of No. of Mass Stable Isotopes Atomic Mass Protons Neutrons Number (abundance) (amu) N-14 (99.6 %) N-15 (0.4 %) S-28 (92.2 %) Sulphur S-29 (4.7 %) S-30 (3.1 %) C1-35 (75 %) CI-37 (25 %)",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 12,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The first scientific theory of the atom was proposed by",
+      "options": [
+        {
+          "label": "a",
+          "text": "Avogadro"
+        },
+        {
+          "label": "b",
+          "text": "J-J Thomson"
+        },
+        {
+          "label": "c",
+          "text": "John Dalton"
+        },
+        {
+          "label": "d",
+          "text": "Niels Bohr"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) John Dalton",
+      "pdf_page": 13,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Atoms of different elements have same number of neutrons are called as",
+      "options": [
+        {
+          "label": "a",
+          "text": "Isotones"
+        },
+        {
+          "label": "b",
+          "text": "Isotopes"
+        },
+        {
+          "label": "c",
+          "text": "Isobars"
+        },
+        {
+          "label": "d",
+          "text": "Isothermal"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 13,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "In Einstein mass energy equivalence E = mc', 2' is",
+      "options": [
+        {
+          "label": "a",
+          "text": "Charge of the atom"
+        },
+        {
+          "label": "b",
+          "text": "Mass of carbon atom"
+        },
+        {
+          "label": "c",
+          "text": "Number of moles"
+        },
+        {
+          "label": "d",
+          "text": "Velocity of light in vaccum"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Velocity of light in vaccum",
+      "pdf_page": 13,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The sum of the number of protons and neutrons of an atom is called its",
+      "options": [
+        {
+          "label": "a",
+          "text": "atomic number"
+        },
+        {
+          "label": "b",
+          "text": "mass number"
+        },
+        {
+          "label": "c",
+          "text": "relative atomic mass"
+        },
+        {
+          "label": "d",
+          "text": "relative molecular mass"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) mass number",
+      "pdf_page": 13,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Relative atomic mass of magnesium is",
+      "options": [
+        {
+          "label": "a",
+          "text": "6"
+        },
+        {
+          "label": "b",
+          "text": "12"
+        },
+        {
+          "label": "c",
+          "text": "48"
+        },
+        {
+          "label": "d",
+          "text": "24"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) 24",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "6",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the following is not an isotope of oxygen? 80!7",
+      "options": [
+        {
+          "label": "a",
+          "text": "8016"
+        },
+        {
+          "label": "c",
+          "text": "8018"
+        },
+        {
+          "label": "d",
+          "text": "8019"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) g019",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "7",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Noble gases are",
+      "options": [
+        {
+          "label": "a",
+          "text": "Monoatomic molecule"
+        },
+        {
+          "label": "b",
+          "text": "Diatomic molecules"
+        },
+        {
+          "label": "c",
+          "text": "Triatomic molecules"
+        },
+        {
+          "label": "d",
+          "text": "Polyatomic molecules"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) Monoatomic molecules",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "8",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Atomicity of Ozone is b)",
+      "options": [
+        {
+          "label": "a",
+          "text": "3"
+        },
+        {
+          "label": "c",
+          "text": "6"
+        },
+        {
+          "label": "d",
+          "text": "7"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) 7 a) Isotones",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "9",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Mass of carbon -12 atom is",
+      "options": [
+        {
+          "label": "a",
+          "text": "l amu"
+        },
+        {
+          "label": "b",
+          "text": "12 amu"
+        },
+        {
+          "label": "c",
+          "text": "1/12 amu"
+        },
+        {
+          "label": "d",
+          "text": "none of these"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) 12 amu",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "10",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "1 mole contains",
+      "options": [
+        {
+          "label": "a",
+          "text": "6.023 × 1023 atoms"
+        },
+        {
+          "label": "b",
+          "text": "6.023 × 1023 molecules"
+        },
+        {
+          "label": "c",
+          "text": "6.023 × 1023 jons"
+        },
+        {
+          "label": "d",
+          "text": "Any of these"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Any of these",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "11",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Mass percentage of carbon and oxygen in CO is",
+      "options": [
+        {
+          "label": "a",
+          "text": "43 % and 57 %"
+        },
+        {
+          "label": "b",
+          "text": "57 % and 43 %"
+        },
+        {
+          "label": "c",
+          "text": "50 % and 50 %"
+        },
+        {
+          "label": "d",
+          "text": "25 % and 75 %"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) 43 % and 57 %",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "12",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Volume of 2 mole of hydrogen gas is",
+      "options": [
+        {
+          "label": "a",
+          "text": "22.4 litre"
+        },
+        {
+          "label": "b",
+          "text": "44.8 litre"
+        },
+        {
+          "label": "c",
+          "text": "2 litre"
+        },
+        {
+          "label": "d",
+          "text": "11.2 litre"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) 44.8 litre",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "13",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Number of neutrons in „Na? is",
+      "options": [
+        {
+          "label": "b",
+          "text": "23"
+        },
+        {
+          "label": "c",
+          "text": "12"
+        },
+        {
+          "label": "d",
+          "text": "34"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) 12",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The smallest particle that takes part in chemical reaction is called",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "0 Atom",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Anything that has mass and occupies space is called 3. represents the total charged particles present in the nucleus of an atom. 4. elements generally have atomicity one.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Matter",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "5",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "In homoatomic molecule, _ is an example for tetra atomic molecule.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Phosphorous",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "6",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Gram molecular mass of methane [CH 4] is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "16g 44.8 litre",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "7",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "12.046 × 1023 atoms of Carbon occupies _ volume at STP",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "8",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Avogadro's hypothesis law is in agreement with theory.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Dalton's atomic",
+      "pdf_page": 14,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "9",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Number of moles of 64 g oxygen molecule is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "2",
+      "pdf_page": 15,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "10",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Standard temperature is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "273.15 K",
+      "pdf_page": 15,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Match the following",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Column I Column II * 1) Avogadro number - a) Gay-lussac 2) Molar volume - b) Albert Einstein 3) 2 x vapour density - c) 22.4 litres 4) E = mc - d) 6.023x 1023 300 ₴ 5) Law of combining volume of gases - e) Relative molecular mass (a)",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 15,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Match the following",
+      "original_number": "2",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Column I Column II a) Isotones 2) 6C13,, N14 b) Hetero atomic molecules 3) 6C14,, N14 c) Isotopes 4) Water - d) Homoatomic molecules (b) 5) Ozone - e) Isobars (d) 3. Column I Column II Element Relative atomic masses 1) Carbon - a) 9 2) Magnesium - b) 12 3) Beryllium - c) 32 4) Oxygen - d) 24 (e) 5) Sulphur - e) 16",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 15,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Atoms of one element cannot be converted into atoms of another element. False Atoms of one element can be converted into atoms of another element.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 15,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Unit of mass in atomic level is amu.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 15,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Atomicity of Sulphur is 8.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 15,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "4",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Ratio of molecular mass to a given mass of a substance gives number of moles present in that given mass.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nRatio of a given mass to molecular mass of a substance gives number of moles presents in\nthat given mass.",
+      "pdf_page": 15,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "5",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Sodium chloride is an example for polyatomic molecule.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nSodium chloride is an example for Diatomic molecules.",
+      "pdf_page": 16,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and Reason",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: 35.5 g of chlorine molecule contains 6.023 x 1023 atoms. Reason: 25 % Cl - 35 and 75 % Cl - 37% isotopes combination occurs naturally.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "ii) A is correct, R is wrong.",
+      "pdf_page": 16,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and Reason",
+      "original_number": "2",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: The molecule that consist of atoms of different elements is called heteroatomic molecule. Reason: HO is a triatomic molecule.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "iv) A and R are correct, R doesn't explains A.",
+      "pdf_page": 16,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and Reason",
+      "original_number": "3",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: Neon is a diatomic molecule. * Reason: Neon is an inert gas (or) noble gas",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "iii) A is wrong, R is correct.",
+      "pdf_page": 16,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define: Average atomic mass. The average atomic mass of an element is the average weight of the masses of its naturally occuring isotopes.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 16,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "State Avogadro's law. Equal volumes of all gases under similar conditions of temperature and pressure contain equal number of molecules.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 16,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Electron has mass. But mass number of an atom does not conclude the electron. Why?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Mass of electron (9.11 × 10-31 kg) is very very less than the mass of proton\n(1.672 × 10-27 kg) and mass of neutron (1.674 × 10-27 kg).\n• So mass number of an atom does not conclude the mass of electron.",
+      "pdf_page": 16,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define: Mole. Mole is the amount of a substance that contains as many elementary entities (atoms molecules or other particle) as there are atoms in exactly 12 g of the carbon-12 isotope.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 16,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "State: Gay-lussac's law. For a given mass and constant volume of an ideal gas, the pressure exerted on the sides of its container is directly proportional to its absolute temperature.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 16,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "6",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write the applications of Avogadro's law. • It explains Gay-Lussac's law. • It helps in the determination of atomicity of gases. • Molecular formula of gases can be derived using Avogadro's law • It determine the relation between molecular mass and vapour density.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 17,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "7",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Calculate the gram molar mass of CH,COOH.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Atomic mass of C-12, H-1, 0-16\nGram molar mass of CH,COOH = Cx 1+ Hx3+Cx1+0x2+Hx1\n= 12x1 + 1x3 + 12x 1 + 16 x 2 + 1 x 1\n= 12 + 3 + 12 + 32 + 1\nGram molar mass = 60 g\nGram molar mass of CH,COOH is 60 g.",
+      "pdf_page": 17,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "8",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is the vapour density?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "It is the ratio of the mass of a certain volume of a gas or vapour, to the mass of an equal\nvolume of hydrogen, measured under the same conditions of temperature and pressure.",
+      "pdf_page": 17,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "9",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Prove 1 litre = 1 dm'. 1000 L = 1m3 1L = 1m' 1000 = 1 × 10-3 m3 [10-1 = deci] 1 L = 1 (dm)3 VII. To interpret what happens in the given situation",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 17,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "There are 12.046 × 1023 atoms of calcium at STP condition in a container. a) What is the volume of the container?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "b) How many molecules of CO, needed to fill that same container at STP.\na) Volume of 6.023x 1023 atoms of calcium is = 22.4 litre\nVolume of 12.046 × 1023 atoms of calcium is = 44.8 litre\nb)\nAt STP condition, all atoms (or) molecules (or) ions filled are of the same volume\n(i.e) 22.4 litre. So to fill that same container at STP condition 12.046 × 1023 molecules\nof CO, is needed.",
+      "pdf_page": 17,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Atoms of different elements may be similar in some respects. Atoms of different elements may having same atomic masses are called isobars.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 17,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions.",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Water a) What type of molecule is this?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "b) What is the molecular mass of water?\na) Water (H,O) hetero atomic molecule → triatomic molecule\nb) Molecular mass of water is H,0 = H x2 + 0 x 1\n= 1 × 2 + 16 × 1\n= 2 + 16 = 18.",
+      "pdf_page": 17,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIII. Long answer question:",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Differentiate atoms and molecules.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "S.No.\nAtoms\nMolecules\nAn atom is the smallest particle of an\nA molecule is the smallest particle of\nelement.\nan element or compound.\nAtom doesn't exist in free state except in\nMolecules exist in free state.\na noble gas.\nExcept atoms of some of the noble gases,\nMolecules are less reactive.\nother atoms are highly reactive.\nAtom does not have a chemical bond.\nAtoms in a molecule are held by\nchemical bonds.\nEg: He, Al\nEg. HNO, CaCO3",
+      "pdf_page": 18,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIII. Long answer question:",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "State Avogadro's hypothesis and prove that Avogadro's hypothesis agreed with Dalton's atomic theory. Avogadro hypothesis: Equal volumes of all gases under similar conditions of temperature and pressure contain equal number of molecules. Let us consider the reaction between hydrogen and chlorine to form hydrogen chloride gas. H2(g) + Clag) → 2HClg) 1 vol + 1 vol → 2 volumes Don. According to Avogadro's law 1 volume of any gas is occupied by 'n' number of molecules. 'n' molecules + 'n' molecules = 2 'n' molecules if n = 1 then, 1 molecule + 1 molecule = 2 molecules 1/2 molecule + 1/2 molecule = 1 molecule 1 molecule of hydrogen chloride gas is made up of 1/2 molecule hydrogen and 1/2 molecule of chloride. Hence the molecules can be subdivided. So hypothesis agrees with Dalton's atomic theory. IX. Solve the following problems 1. Calculate the number of moles for the following i) 3.0115 x 1024 molecules of H, SO4 ii) 12.046 × 1023 atoms of Fe i) Number of moles = Number of molecules Avagadro's number Formula used: = 3.0115 × 10*",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Number of moles\n6.023 × 1023\n= Number of molecules\nAvagadro's number\n× 1024-23 = 0.5 × 104 = 5\n3.0115 x 1024 molecules of H,SO, makes 5 moles\nii Number of moles =\nNumber of atoms\nAvogadro's number\n=\n12.046 × 1023\n6.023 × 1038 = 2\n12.046 x 1023 atom of Fe forms 2 moles",
+      "pdf_page": 18,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIII. Long answer question:",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Calculate the vapour density of methane [CH,] Molecular mass of methane CH, = C× 1 + H× 4 =12 x 1 + 1x4 = 12 + 4 = 16 Vapour density of methane = Relativemolecular mass 16 = 8 Vapour density of methane is 8 3. Calculate the number of atoms / molecules present in 50 g CaCO, and 50 g of Fe. Number of molecules = Avogadro number X Given mass Gram molecular mass Gram molecular mass = 6.023 × 1023 × 50 CaCO = Ca x1 + Cx1+0×3 = 3.0112 × 1023 =40 x 1 + 12 × 1 + 16x 3 = 40 + 12 + 48 = 100 50 g CaCO, contains 3.0112 × 1023 molecules. Number of atoms = Avogadro number × given mass Gram Atomic mass = 6.023 × 1023 × 50 55.9 = 5.387 × 1023 50 g Fe contains 5.387 × 1023 atoms. 4. Calculate the gram molecular mass of the following a) CH,,% b) H,SO4 a) C6H,2º6 Atomic mass of (C-12; H-1; O-16) Gram molecular mass of C6H1206 = Cx 6+ Hx 12 + 0 x 6 = 12 x 6 + 1 x 12 + 16 × 6 = 72 + 12 + 96 Gram molecular mass of C H12°% = 180 b) H,S04 Atomic mass of H-1; S-32; O-16 Gram molecular mass of H,SO4 = H x 2 + Sx 1 + 0x4 =1x2 + 32 x 1 + 16 × 4 = 2 + 32 + 64 = 98 Gram molecular mass of H, SO4 = 98 g 5. Calculate the mass of the following:",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "a) 9.0345 × 1023 atom of sulphur\nb) 6.023 × 102° molecules of H,°\na) 9.0345 atom of sulphur\nmass of an atom =\nnumber ofatoms\nAvogadro number\n- X mass of sulphur\nmass of sulphur =\n9.0345 × 1023\n- × 32\n6.023 × 1023\n=;\n- x 32 = 48 g\nMass of 9.0346 × 1023 atoms of sulphur 48g\nb) 6.023 × 1020 molecule of H,°\nMolecular mass of H,0 = H x 2 + 0x1\n= 1 x 2 + 16 x 1 = 2 + 16 = 18\nMass of an atom =\nNumber of atoms\nAvogadro's number\n- X mass of H,0\n=\n6.023 × 1020\n6.023 × 1023 X18\n= 10-3 × 18 = 0.018 g",
+      "pdf_page": 19,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIII. Long answer question:",
+      "original_number": "6",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Calculate % of 'S' in CaSO, and 'P' in CaPO i) % of S in CaSO4 Atomic mass of Ca-40, S-32, 0-16 Molecular mass of CaSO → Ca x1 + S×1 + 0x4 =40 x 1 + 32 x 1 + 16 x 4 = 40 + 32 + 64 = 136 g % of an element in a compound = mass of that element in the compound molar mass of the compound - × 100 % of S in CaSO4 = 32 × 100 = 4 . × 100 = 23.53% % of S in CaSO, is 23.53% ti) % of P in Ca(PO,) molar mass of Cag(PO4)2= Ca x 3 + Px 2 + 0 x 8 = (40.8 x 3) + (30.97 x 2) + (16 x 8) = 120.24 + 61.94 + 128 = 310.18 % of an element in a compound = - mass of that element in the compound molar mass of the compound × 100 30.97 % of P' in Ca,PO4 = - x 100 = 9.98% 310.18 % of 'P' in Caz (POd) is 9.98 % 7. Calculate the density of 1 mole of CO, at STP Molar mass of CO, = C x 1 + 0x2 = 12 × 1 + 16 × 2 = 12 + 32 = 44 g Density of CO, = molar massof CO, molar volume of CO, = 22.4 Density of CO, is 1.96 kg / m'",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 20,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "X. Higher Order Thinking Skill (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "i) Why do we use unit amu to measure mass of atoms (or) molecules?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "ii) What is the need of the average atomic mass of an element?\niii) Why do atoms form molecules?\ni) Mass of atoms (or) molecules are very very small. So measuring mass of an individual\natom is too difficult. Generally mass is measured in gram (or) kilograms. It is only for\nmacroscopical level. It is difficult to understand the difference in mass of different atoms,\nif we measure in grams (or) kilograms. So we need microscopic units to measure mass\nof an atom (or) molecules. So we use unit amu to measure mass of atoms (or) molecules.\nii) Naturally occuring elements exist as a mixture of isotopes, each of which has its own\nmass. So we have to consider this isotopic mixture while calculating the atomic mass of\niii) Atoms combine to form molecules because the gain, loss or share of electrons is such that\nthe outer shells become chemically complete.\n‹‹‹^‹^@››››››»",
+      "pdf_page": 21,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "Which of the following is a triatomic molecule?",
+      "options": [
+        {
+          "label": "a",
+          "text": "Glucose"
+        },
+        {
+          "label": "b",
+          "text": "Helium"
+        },
+        {
+          "label": "c",
+          "text": "Carbon dioxide"
+        },
+        {
+          "label": "d",
+          "text": "Hydrogen"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "Which of the following represents 1 amu?",
+      "options": [
+        {
+          "label": "a",
+          "text": "Mass of a C - 12 atom"
+        },
+        {
+          "label": "c",
+          "text": "1/12th of the mass of a C - 12 atom"
+        },
+        {
+          "label": "b",
+          "text": "Mass of a hydrogen atom"
+        },
+        {
+          "label": "d",
+          "text": "Mass of O - 16 atom"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "The volume occupied by 1 mole of a diatomic gas at S.T.P is",
+      "options": [
+        {
+          "label": "a",
+          "text": "11.2 litre"
+        },
+        {
+          "label": "b",
+          "text": "5.6 litre"
+        },
+        {
+          "label": "c",
+          "text": "22.4 litre"
+        },
+        {
+          "label": "d",
+          "text": "44.8 litre"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "The gram molecular mass of oxygen molecule is",
+      "options": [
+        {
+          "label": "a",
+          "text": "16 g"
+        },
+        {
+          "label": "b",
+          "text": "18 g"
+        },
+        {
+          "label": "c",
+          "text": "32 g"
+        },
+        {
+          "label": "d",
+          "text": "17 g"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "In Einstein mass energy equivalence E = mc?, c is",
+      "options": [
+        {
+          "label": "a",
+          "text": "Charge of the atom"
+        },
+        {
+          "label": "b",
+          "text": "Mass of carbon atom"
+        },
+        {
+          "label": "c",
+          "text": "Number of moles"
+        },
+        {
+          "label": "d",
+          "text": "Velocity of light in vaccum"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "What is the molar volume of gas?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "Find the percentage of nitrogen in ammonia.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "State Avogadro's law",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "State: Gay-lussac's law.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "Write the applications of Avogadro's law. III. Answer the following questions in brief. 2 × 4=8",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "Calculate the number of water molecules present in one drop of water which weight 0.18 g.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "i) State Avogadro's law ii) Calculate the gram molar mass of CH,COOH. IV. Answer the following questions in detail. 1 × 7 = 7",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 7 question — answer not printed in PDF",
+      "question_text": "Calculate the mass of the following: i) 9.0345 x 1023 atom of sulphur ii) 6.023 × 1020 molecules of H,0",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 22,
+      "diagrams": []
+    }
+  ]
+}

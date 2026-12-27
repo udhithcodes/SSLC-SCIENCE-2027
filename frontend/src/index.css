@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --warm-beige: #F0EADA;
+  --cream-white: #FCF4EE;
+  --soft-ivory: #FFFAF5;
+  --espresso: #302424;
+  --espresso-hover: #433333;
+  --muted-taupe: #AC9F92;
+  --champagne: #B79E7E;
+  --soft-champagne: #E7DCCB;
+}
+
+body {
+  background-color: var(--warm-beige);
+  color: var(--espresso);
+  font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'DM Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom subtle scrollbars matching Warm Beige & Espresso */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--warm-beige);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--champagne);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--espresso);
+}

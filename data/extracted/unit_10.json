@@ -1,0 +1,2164 @@
+{
+  "unit_number": 10,
+  "unit_title": "Types of Chemical Reactions",
+  "subject": "Chemistry",
+  "pdf_file": "Namma Kalvi 10th Science Full Guide – Don Science Guide (Full Guide with Unit Question Papers and Creative Questions) – Chemistry Guide (Unit 7 to 11) – English Medium MAT.NO. 218804.pdf",
+  "page_range": [
+    56,
+    73
+  ],
+  "notes": {
+    "points_to_remember": [],
+    "formulae": [],
+    "mind_map_page": null
+  },
+  "questions": [
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "H2(g) + Cl2(g) → 2HC/(g) is a",
+      "options": [
+        {
+          "label": "a",
+          "text": "Decomposition Reaction"
+        },
+        {
+          "label": "b",
+          "text": "Combination Reaction"
+        },
+        {
+          "label": "c",
+          "text": "Single Displacement Reaction"
+        },
+        {
+          "label": "d",
+          "text": "Double Displacement Reaction"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 58,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Photolysis is a decomposition reaction caused by",
+      "options": [
+        {
+          "label": "a",
+          "text": "heat"
+        },
+        {
+          "label": "b",
+          "text": "electricity"
+        },
+        {
+          "label": "c",
+          "text": "light"
+        },
+        {
+          "label": "d",
+          "text": "mechanical energy"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) light",
+      "pdf_page": 58,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A reaction between carbon and oxygen is represented by C(s) + O2(g) → CO2(g) + Heat. In which of the type(s), the above reaction can be classified? i. Combination Reaction ii. Combustion Reaction iii. Decomposition Reaction iv. Irreversible Reaction",
+      "options": [
+        {
+          "label": "a",
+          "text": "i and ii"
+        },
+        {
+          "label": "b",
+          "text": "i and iv"
+        },
+        {
+          "label": "c",
+          "text": "i, li and ini"
+        },
+        {
+          "label": "d",
+          "text": "i, ii and iv"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) i, ii and iv",
+      "pdf_page": 58,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The chemical equation Na,SO4(aq) + BaCl2(aq) → BaSO4(s) | + 2NaCl(aq) represents which of the following types of reaction? * * c) Precipitation",
+      "options": [
+        {
+          "label": "a",
+          "text": "Neutralisation"
+        },
+        {
+          "label": "b",
+          "text": "Combustion"
+        },
+        {
+          "label": "d",
+          "text": "Single displacement"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Precipitation",
+      "pdf_page": 58,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the following statements are correct about a chemical equilibrium? i. It is dynamic in nature. ii. The rate of the forward and backward reactions are equal at equilibrium. iii. Irreversible reactions do not attain chemical equilibrium. iv. The concentration of reactants and products may be different.",
+      "options": [
+        {
+          "label": "a",
+          "text": "i, ii and iii"
+        },
+        {
+          "label": "b",
+          "text": "i, ii and iv"
+        },
+        {
+          "label": "c",
+          "text": "ii, iii and iv"
+        },
+        {
+          "label": "d",
+          "text": "i, iii and iv"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) iii and iri",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "6",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A single displacement reaction is represented by Xo) + 2HClaq) → XCLaq) + H2(g)* Which of the following(s) could be X? i. Zn ii. Ag iii. Cu iv. Mg. Choose the best pair.",
+      "options": [
+        {
+          "label": "a",
+          "text": "iandii"
+        },
+        {
+          "label": "b",
+          "text": "ii and iri"
+        },
+        {
+          "label": "c",
+          "text": "ili and iv"
+        },
+        {
+          "label": "d",
+          "text": "iand iv"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) i and iv",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "7",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the following is not an \"element + element → compound\" type reaction? b) 2K(s) + Bra) → 2KBr(s)",
+      "options": [
+        {
+          "label": "a",
+          "text": "C(s) + 02(g) → CO2(g)"
+        },
+        {
+          "label": "c",
+          "text": "200(g) + 02(g) → 2C0 2(g)"
+        },
+        {
+          "label": "d",
+          "text": "4Fe(s) + 302(g) → 2Fe, 3(s)"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) 2CO(g) + O2(g) → 2CO02(g)",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "8",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the following represents a precipitation reaction?",
+      "options": [
+        {
+          "label": "a",
+          "text": "A(s) + Bs) → C(s) + D(s)"
+        },
+        {
+          "label": "b",
+          "text": "A(s) + Baq) → (aq) + D(a)"
+        },
+        {
+          "label": "c",
+          "text": "A(aq) + Baq) → C(s) + D(aq)"
+        },
+        {
+          "label": "d",
+          "text": "A(aq) + Bs) → C(ag) + Da)"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) A (ag) + B (ag) → (s) + D(ag)",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "9",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The pH of a solution is 3. Its [OH] concentration is * * * 3 M 1 × 10-1 M",
+      "options": [
+        {
+          "label": "a",
+          "text": "1 x 10-3 M"
+        },
+        {
+          "label": "d",
+          "text": "11M"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) 1 × 10-11 M",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "10",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Powdered CaCO, reacts more rapidly than flaky CaCO, because of",
+      "options": [
+        {
+          "label": "a",
+          "text": "large surface area"
+        },
+        {
+          "label": "b",
+          "text": "high pressure"
+        },
+        {
+          "label": "c",
+          "text": "high concentration"
+        },
+        {
+          "label": "d",
+          "text": "high temperature"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) large surface area",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A reaction between an acid and a base is called",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Neutralization",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "When lithium metal is placed in hydrochloric acid, gas is evolved.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Hydrogen",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The equilibrium attained during the melting of ice is known as",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Physical equilibrium",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "4",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The pH of a fruit juice is 5.6. If you add slaked lime to this juice, its pH (will increase / will decrease) *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Increase",
+      "pdf_page": 59,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "5",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The value of ionic product of water at 25° C is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "1.00 × 10-14 mol-cm-6",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "6",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The normal pH of human blood is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "7.4 (7.3 to 7.45)",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "7",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Electrolysis is a type of reaction.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Decomposition",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "8",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The number of products formed in a synthesis reaction is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "One",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "9",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Chemical volcano is an example for_ type of reaction.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Decomposition reaction",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "10",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The ion formed by dissolution of H+ in water is called",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Hydronium ion",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. Match the following",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Identify the types of reaction Reaction Type",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "NH40H(aq) +CHCOOH(aq) a) Single displacement (c) CH, COONH 4(aq) + H,°(1)",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Silver metal can displace hydrogen gas from nitric acid.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nSodium metal can displace hydrogen gas from nitric acid. Because silver is least reactive.",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The pH of rain water containing dissolved gases like SO,, CO,, NO, will be less than 7.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "At the equilibrium of a reversible reaction, the concentration of the reactants and the products will be equal.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nAt the equilibrium of a reversible reaction, the concentration of the reactants and\nthe\nproducts will be constant.",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "4",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Periodical removal of one of the products of a reversible reaction increases the yield.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "5",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "On dipping a pH paper in a solution, it turns into yellow. Then the solution is basic.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nOn dipping a pH paper in a solution, it turns into yellow. Then the solution is acidic not\nbasic.\nV. To interpret what happens in the given situations",
+      "pdf_page": 60,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Magnesium sulphate solution is added with aluminium in a beaker. What happens? There is no change in that beaker. The reaction does not occur, because aluminium is less reactive than magnesium.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Methane reacts with oxygen. What does happen? It will produce large amount of heat and light steam evaporates with carbon-di-oxide.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Non-metal oxides dissolve in rain water. What happens? Non-metal oxides dissolve in rain water,it decreases the pH of the rain water (i.e) below 7. So it causes rain water",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answer questions:",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "When an aqueous solution of potassium chloride is added to an aqueous solution of silver nitrate, a white precipitate is formed. Give the chemical equation of this reaction. KC(aq) + AgNO3(aq) → AgCs) | + KNO3(aq) White precipitate of AgCl is formed in aqueous solution of potassium nitrate.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answer questions:",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why does the reaction rate of a reaction increase on raising the temperature?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• The temperature of a reaction increases, the adding heat provides energy to break more\nbonds of the reactant molecules.\n• So more reactants ions increases, produce more products.\n• Thus speed of the reaction increases.",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answer questions:",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Define combination reaction. Give one example for an exothermic combination reaction. *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• A combination reaction is a reaction in which two or more reactants combine to form a\ncompound.\n• It is also called as synthesis reaction (or) composition reaction (a single product).\n• Ss) + 02(g) → SO2(g)\n• Sulphur reacts with oxygen and produce sulphur di-oxide.\n• Most of combination reactions are exothermic in nature, because they involve the\nformation of new.",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Short answer questions:",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Differentiate reversible and irreversible reactions.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "S.No\nReversible\nIrreversible\n1.\nIt can be reversed under suitable\nIt cannot be reversed.\nconditions.\n2.\nBoth forward and backward reactions\nIt is unidirectional. It proceeds only\ntake place simultaneously.\nin forward direction.\n3.\nIt attains equilibrium.\nEquilibrium is not attained.\n4.\nThe reactants cannot be converted\nThe reactants can be completely\ncompletely into products.\nconverted into products.\n5.\nIt is relatively slow.\nIt is fast.",
+      "pdf_page": 61,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Answer in detail",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is thermolysis reaction?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• In a decomposition reaction, a\nsingle compound splits into two or more simpler\nsubstances by the help of heat. It is called 'Thermolysis.\n• For example, It is a class of compound to element/element decomposition. i.e. a compound\n(HgO) is decomposed into two elements (Hg and Oxygen).\n2Hg0) hear → 2Hg() + 02(8)\n• In thermal decomposition reaction, heat is supplied to break the bonds.\n• Such reactions, in which heat is absorbed, are called 'Endothermic reactions'\n• When calcium carbonate is heated, it breaks down into calcium oxide and carbon dioxide.\n• It is a type of compound to compound/compound decomposition.\nCaCOg() _heat > CaO) + CO2(8)",
+      "pdf_page": 62,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Answer in detail",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Explain the types of double displacement reactions with examples. • When two compounds react, if their ions are interchanged, then the reaction is called double displacement reaction. • There are major classes of double displacement reactions. They are: • Precipitation Reactions • Neutralization Reactions Precipitation Reactions: • When aqueous solutions of two compounds are mixed, if they react to form an insoluble compound and a soluble compound, then it is called precipitation reaction. Aqueous Aqueous Insoluble Soluble Solution + Solution compound + compound • When the clear aqueous solutions of potassium iodide and lead (II) nitrate are mixed, a double displacement reaction takes place between them. PЬ(NO3)2(aq) + 2Kl (aq) → PbL2(aq) | + 2KNO3(aq) • Pbl, form a yellow precipitate Neutralization Reactions: • It is a type of displacement reaction in which the acid reacts with the base to form a salt and water. • It is called 'neutralization reaction' as both acid and base neutralize each other. Acid + Base → Salt + Water • Reaction of sodium hydroxide with hydrochloric acid is a typical neutralization reaction. • Here, sodium displaces hydrogen from hydrochloric acid forming sodium chloride, a neutral soluble salt. NaOH (ag) + HClaq) → NaClaq) + H20() 3. Explain the factors influencing the rate of a reaction Important factors that affect trate of a reaction are • Nature of the reactants • Concentration of the reactants • Temperature • Catalyst • Pressure • Surface area of the reactants Nature of the reactants: • The reaction of sodium with hydrochloric acid is faster than that with acetic acid. • Because Hydrochloric acid is a stronger acid than acetic acid and thus more reactive. • 2Na/s) + 2HC(aq) → 2NaCl(aq) + H2(g) → (fast) • 2Na/s) + 2CH,COOH(aq) → 2CHCOONa (aq) + H2(g) → (slow) Concentration of the reactants: • The amount of the substance present in a certain volume of the solution is called 'concentration. • More the concentration, more particles per volume exist in it and faster the reaction. • Granulated zinc reacts faster with 2M hydrochloric acid than 1M hydrochloric acid. Temperature: • Most of the reactions go faster at higher temperature. • Because adding heat to the reactants provides energy to break more bonds and thus speed up the reaction. • E.g: Calcium carbonate reacts slowly with hydrochloric acid at room temperature and faster when temperature increases.. Pressure: • Increasing the pressure of reactant gases increases the reaction rate. • Because, increasing pressure the reacting particles come closer and collide frequently. Catalyst: • A catalyst is a substance which increases the reaction rate without being consumed in the reaction. • E.g: On heating potassium chlorate, it decomposes into potassium chloride and oxygen gas, but at a slower rate. • If manganese dioxide is added, it increases the reaction rate. Surface area of the reactants: • When solid reactants are involved in a reaction, their powdered form reacts more readily. • Because, powdering of the reactants increases the surface area and more energy is available on collision of the reactant particles. • Thus, the reaction rate is increased. • E.g: Powdered calcium carbonate reacts more readily with hydrochloric acid than marble chips. 4. How does pH play an important role in everyday life?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Our body works within the pH range of 7.0 to 7.8.\n• Different body fluids have different pH values.\n• For example, pH of blood is ranging from 7.35 to 7.45.\n• Any increase or decrease in this value leads to diseases.\n• The ideal pH for blood is 7.4.\npH in our digestive system:\n• HCl present in our stomach helps in digestion.\n• During indigestion our stomach produces more acid and this causes pain and irritation.\n• pH of the stomach fluid is approximately 2.0.\npH changes as the cause of tooth decay:\n• pH of the saliva normally ranges between 6.5 to 7.5.\n• White enamel coating (calcium phosphate) is a hard substance in our body.\n• When the pH value falls below 5.5, it weathers.\n• The basic toothpaste neutralises the excess acid and prevents tooth decay.\npH of soil:\n• Citrus fruits require slightly alkaline soil, rice requires acidic soil and sugarcane requires\nneutral soil.\npH of rain water:\n• The pH of rain water is approximately 7\n• If the atmospheric air is polluted with oxides of non-metals, they get dissolved in the rain\nwater and make its pH less than 7.\n• As its pH value is less than 7, then it is called acid rain.\n• When this rain water reaches river water, the survival of aquatic life becomes difficult.",
+      "pdf_page": 62,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Answer in detail",
+      "original_number": "5",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is a chemical equilibrium? What are its characteristics?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Chemical equilibrium is a state of a reversable chemical reaction in which no change in the\namount of the reactants and products takes place.\n• At equilibrium\nRate of forward reaction = Rate of backward reaction\nCharacteristics of equilibrium:\n• In a chemical equilibrium, the rate of forward and backward reactions are equal.\n• The observable properties such as pressure, concentration, colour, density, viscosity, etc.,\nof the system remain unchanged with time.\n• The chemical equilibrium is a dynamic equilibrium, because both the forward and\nbackward reactions continue to occur even though it appears static externally.\n• In physical equilibrium, the volume of all the phases remain constant.\nVIII. Solve the following problems",
+      "pdf_page": 64,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Answer in detail",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Lemon juice has a pH 2, what is the concentration of H+ ions?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Concentration of hydrogen ion H+ = 10-pH M\nConcentration of hydrogen ion in lemon juice = 10-2 M\n= 0.01 M\nConcentration of lemon juice is 0.01 M",
+      "pdf_page": 64,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Answer in detail",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Calculate the pH of 1.0 x10-* molar solution of HNO; HNO, dissociates in water as HNO3(aq) → H+ + NOg*",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Each Nitric acid gives one Ht ions in water. So 1.0 × 10-* molar solution of HNO, gives\n1.0 x10-4 moles of ions in water.\nTherefore [H+] = 1.0 × 10-*\nFormula used:\npH = -log1o [H*]\npH = - 10910 [H*]\n= - 10g101.0 × 10-4\n= - (-4) log 101.0 × 10-4\n= 4 log 101º = 4 x 1\npH = 4\npH of 1.0 x 10-4 molar solution of HNO, is 4",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Answer in detail",
+      "original_number": "3",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is the pH of 1.0 x 10-5 molar solution of KOH?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "KOH is a strong base and dissolve in water and gives\nкОН → K+ + ОН-\nEach KOH molecules gives one OH- ion. So 1.0 × 10-5 molar solution of KOH gives 1.0 x\n10-5 OH- ions.\n[OH-] = 1.0 × 10-5\npOH = - log 10L0H*]\npOH = -log10 [OH-]\n=- 10910 1.0 × 10-5\n= - (-5)log 10\nрОН = 5 x 1\npOH = 5\npH + pOH = 14\npH = 14 - pOH\n= 14 - 5\npH = 9\nThe pH of 1.0 x 10-5 molar solution of KOH is 9.",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Answer in detail",
+      "original_number": "4",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The hydroxide ion concentration of a solution is 1 × 10-IM. What is the pH of the solution?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Formula used:\n[OH-] = 1 × 10-11\npOH = -log10[OH*]\npOH = - l0910 [OH*]\n= - 10g 10 1 × 10-11\npOH = 11\n= -(-11) lo9101 x 10\n= 11 log1010 = 11 x 1\nрОН = 11\npH= 14 - pOH\npH = 14 - 11\npH = 3\npH of the hydroxide ion concentration of a solution of 1 × 10-\" M is 3",
+      "pdf_page": 65,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IX. Higher Order Thinking Skill (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "A solid compound 'A' decomposes on heating into 'B' and a gas 'C. On passing the gas 'C' through water, it becomes acidic. Identify A, B and C. • On passing C' through water it becomes acidic. • Therefore the gas 'C' must be a non-metal oxide (CO,). • So a solid compound must be a calcium carbonate. • It decomposes into calcium oxide and carbon dioxide. (C) CaCO3(g) → CaO(s) + CO2(g) B • A → CaCO, • B → CaO • C→ CO2 2. Can a nickel spatula be used to stir copper sulphate solution? Justify your answer. • No, because Nickel is more reactive than Copper. • So Nickel easily reacts and displaces copper from copper sulphate solution. • Ni(s) + Cu(aq) → Ni (ag) + Cu(s)",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "4NaCl + 2Mg →",
+      "options": [
+        {
+          "label": "a",
+          "text": "MgCl, + 4Na"
+        },
+        {
+          "label": "b",
+          "text": "does not occur"
+        },
+        {
+          "label": "c",
+          "text": "NaMgCh"
+        },
+        {
+          "label": "d",
+          "text": "Na(MgCI)2"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) does not occur",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Metal + Acid → Salt +",
+      "options": [
+        {
+          "label": "a",
+          "text": "Oxygen"
+        },
+        {
+          "label": "b",
+          "text": "Water"
+        },
+        {
+          "label": "c",
+          "text": "Hydrogen"
+        },
+        {
+          "label": "d",
+          "text": "Carbon"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Hydrogen",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Copper is more reactive than a silver",
+      "options": [
+        {
+          "label": "b",
+          "text": "gold"
+        },
+        {
+          "label": "c",
+          "text": "platinum"
+        },
+        {
+          "label": "d",
+          "text": "all of these."
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "all of these",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "If the concentration of reactants increases, the rate of reaction will",
+      "options": [
+        {
+          "label": "a",
+          "text": "increase"
+        },
+        {
+          "label": "b",
+          "text": "decrease"
+        },
+        {
+          "label": "c",
+          "text": "remains same"
+        },
+        {
+          "label": "d",
+          "text": "initially decreases then increases"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) increase",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "In a solution [OH ] is 1 x 10-* then the solution is",
+      "options": [
+        {
+          "label": "a",
+          "text": "Basic"
+        },
+        {
+          "label": "b",
+          "text": "Acidic"
+        },
+        {
+          "label": "c",
+          "text": "Neutral"
+        },
+        {
+          "label": "d",
+          "text": "None of these"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) Acidic",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "6",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A substance which alters the rate of reaction without undergoing any change in its mass and composition is known as",
+      "options": [
+        {
+          "label": "a",
+          "text": "Reactants"
+        },
+        {
+          "label": "b",
+          "text": "Products"
+        },
+        {
+          "label": "c",
+          "text": "Rate of reaction"
+        },
+        {
+          "label": "d",
+          "text": "Catalyst"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Catalyst",
+      "pdf_page": 66,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "7",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The pH is the _ of the hydrogen ion concentration.",
+      "options": [
+        {
+          "label": "a",
+          "text": "logarithm"
+        },
+        {
+          "label": "b",
+          "text": "positive logarithm"
+        },
+        {
+          "label": "c",
+          "text": "negative logarithm"
+        },
+        {
+          "label": "d",
+          "text": "division of logarithm"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "C) Negative logarithm",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "8",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The acid, helps in digestion of food in stomach is",
+      "options": [
+        {
+          "label": "a",
+          "text": "H,SO4"
+        },
+        {
+          "label": "b",
+          "text": "HNO,"
+        },
+        {
+          "label": "c",
+          "text": "HCI"
+        },
+        {
+          "label": "d",
+          "text": "H3PO4"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) HCI",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "9",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "pH value for Antacids",
+      "options": [
+        {
+          "label": "a",
+          "text": "4 - 5"
+        },
+        {
+          "label": "b",
+          "text": "6-8"
+        },
+        {
+          "label": "c",
+          "text": "10"
+        },
+        {
+          "label": "d",
+          "text": "11"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "c)",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "10",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "When Potassium lodide reacts with lead nitrate, we get as a yellow precipitation. c) Potassium lodide",
+      "options": [
+        {
+          "label": "a",
+          "text": "Lead iodide"
+        },
+        {
+          "label": "b",
+          "text": "Potassium Nitrate"
+        },
+        {
+          "label": "d",
+          "text": "Lead Nitrate"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) Lead lodide",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "If a bond is breaking in a chemical reaction, it _ energy (absorb/releases)",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Absorbs",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The condition for a chemical reaction is mentioned the arrow mark.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Above",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "4",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The colour of silver bromide is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Light yellow",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "5",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Precipitation reaction is a type of reaction.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "double displacement",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "6",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Rate = - - d[A] =+ d[B] dt dt Here | represents",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Concentration",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "7",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "When temperature increases, the speed of reaction",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Increases",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "8",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The pH value of coffee is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "5.6",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "9",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "When we add water in acid, its pH value",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Increases",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks",
+      "original_number": "10",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "pH of a substance is 9. When we add acid in it, its pH value",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "will decrease",
+      "pdf_page": 67,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Match the following",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Identify the types of reaction. 1) Compound + Element - a) Speed induced by catalyst → Compound 2) 2AgBr → 2Ag + Brz - b) Do not react 3) CaCl, + Fe → - c) Combination 4) 2 KC10, nO > 2KC| + 302 - d) Photolysis (a)",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. Match the following",
+      "original_number": "2",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Substances and its colour in pH paper 1) Stomach acid - a) Dark blue 2) Drain cleaner - b) Pale blue (a) 3) Egg white - c) Red (b) 4) Freshmilk - d) Dark red (c) 3. 1) Digestion juice - a) Fast process (b) 2) Soft drinks - b) Acidic in nature (e) 3) Digestion process - c) Slow process 4) Rusting of iron - d) Alkaline in nature 5) Milk of magnesia e) Carbonic acid",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Oxidation of Iron causes rusting.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Chemical formula for marble is Ca(OH) 2",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nChemical formula for marble is CaCO3",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "In a double displacement reaction, one cation replaces anion from another molecule.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nIn a double displacement reaction the ion of one compound will be displaced by ion of\nanother compound.",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "4",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "On recharging the mobile, chemical energy is stored in the form of electric energy.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nOn recharging the mobile, electric energy is stored in the form of chemical energy.",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "5",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Addition of reactants, increase the forward reaction.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "6",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Unit of concentration of acid is pH value.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nUnit of concentration of acid is mole.",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "7",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Rice plants needs acidic soil.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. True or False: (If false give the correct statement)",
+      "original_number": "8",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "pOH of a substance is four. Then it is acidic in nature.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\npOH of a substance is four. Then it is basic in nature.",
+      "pdf_page": 68,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: The physical state of the substances in a chemical reaction are denoted in superscript of the formula. Reason: Balanced equation should give full information about the reaction.",
+      "options": [],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) A is wrong, R is correct.",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "2",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: Hydrogen displace copper from its compounds. Reason: Hydrogen is more reactive than copper.",
+      "options": [],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) A and R are correct, R explains the A",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "3",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: Reversible reaction reaches chemical equilibrium level. * Reason: In a reversible reaction, the forward reaction is always faster than the backward reaction.",
+      "options": [],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) A is correct, R is wrong",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "V. Assertion and reason type questions",
+      "original_number": "4",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion: To increase the speed of reaction, the metal may be powdered. Reason: By increasing surface area, the speed of a reaction can be increased.",
+      "options": [],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) A and R are correct, R explains the A",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions:",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What happen during a chemical reaction?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• In a chemical reaction, the atoms of the reacting molecules (or) atoms are rearranged to\nform new molecules.\n• Old chemical bonds between atoms are broken and new chemical bonds are formed.\n• Bond breaking absorbs energy whereas bond formation releases energy.",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions:",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is photolysis? Write an equation for photolysis? *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Some of the reactants (i.e silver Bromide, etc) breaking down, when it expose to light is\ncalled photolysis.\n• Eg. 2AgCl(s)\nsun light → 2Ag(s) + CLa(g)\n• It is also called as photo decomposition reaction.",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions:",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "All combustion reactions are oxidations but all oxidations are not combustion. Why?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• The process of combustion need fuel and oxygen.\n• Addition of oxygen with a substance (fuel) is called oxidation which gives heat and light\n(i.e. combustion).\n• But additionof oxygen with all substances does not give heat and light, however it is called\noxidation but not combustion. (Eg: rusting of Iron)",
+      "pdf_page": 69,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions:",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "2H,02(aq) → 2H, + 202(g) But H,O, is poured in wound, the backward reaction does not take place. Why?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "When we poured HO, on wounds, it decomposes into H, and Oz, but oxygen gas\nmoves away from wound, the backward reaction does not take place.",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions:",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write the equation for rate of a chemical reaction. Mention all symbols used in the equation. • The rate of chemical equation is given by Rate = - d[A] d[B] dt =+ dt Where [A] → Concentration of A [B] → Concentration of B • The negative sign indicates the decrease in the concentration of A with time. • The positive sign indicates the increase in the concentration of B with time. • [] Represents concentration. • d' represents the infinitesimal change in the concentration.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Short answer questions:",
+      "original_number": "6",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Conductivity of electricity in water is a reversible reaction. This reversible reaction attains equilibrium very quickly why?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• When electricity passes through water it produces Hydronium ion (HO*) and Hydroxyl\nion (OH-).\n• Hydronium ion is strong and acidic in nature and hydroxyl ion is strong and basic in nature.\n• So these react quickly again to form water.\n• So, this irreversible reaction attains equilibrium very quickly.",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Answer in detail",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is combination reaction? Write its types, Write an equation for each type of combination reactions. • A combination reaction is a reaction in which two or more reactants combine to form a compound. Element + Element → Compound • In this type of combination reaction, two elements react with one another to form a compound. • Metal reacts with non-metallic elements. 2Na(s) + C12(g) → 2NaCl(s) • Two non-metals react with each other. S (s) + 02(g) → S02(g) Compound + Element → Compound • A compound reacts with an element to form a new compound. PC 3() + C12(g) → PC|5(s) Compound + Compound → Compound • It is a reaction between two compounds to form a new compound. SiOz(s) + CaO (s) → CaSiO3(s) VIII. Solve the following problems 1. The hydroxyl ion concentration of a solution is 1 x 10-8 M. a) what is the pOH value of the solution? b) Is the given solution acidic (or) basic?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "a)\n[OH-] = 1 × 10-8\nFormula used:\npOH = - 10910(1 × 10-8)\npOH = -log10LOH*]\npOH = 8\n= - (-8) 108101 x 10 = 8 1081010 = 8 x 1\npH = 8\nb)\npOH = 8\npH = 14 - pOH\n= 14 - 8\npH = 6\nThe given solution is acidic as its pH value is less than 7.",
+      "pdf_page": 70,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Answer in detail",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Calculate the pH of 1 x 10-5 molar solution of Li(OH) LiOH is a strong base and it gives Li(OH) → Li+ + OH- One Lithium hydroxide give one OH- ion in water so 1 x 10-5 molar solution gives 1 × 10-5 OH- ions in water therefore [OH-] = 1× 10-5 Formula used: pOH = -log10(1 × 10-5) pOH= 5 = -(-5) 1og101 × 10 = 5 l0g1010 = 5 x 1 pOH = 5 pH = 14 - pOH = 14-5 pH = 9 pH value of 1 x 10-5 molar solution of LiOH is 9 3. Calculate the PH value of 1 × 10-3 molar solution of H, PO,",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "HPO is dissociate in water and give HPO + H,O→ HPO + H30+\n[H,0*] may be simply written as [H*]\nOne H3PO4 (phosphoric acid) gives one [Ht] ion in water. So 1 x 10-3 molar solution of\nH,PO4 gives 1 x 10-3 Ht of ions in water.\nFormula used:\n[H+] = 1 × 10-3 M\npH = -logioH*]\npH = -log10[H*]\npH = -logio 1 × 10-3\n= -(-3) l0g101 × 10\n= 3 10g1010 = 3 x 1\npH = 3\npH value of 1 x 10-3 molar solution of H, PO is 3",
+      "pdf_page": 71,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IX. Higher Order Thinking Skill (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why should we keep soft drinks in refrigerator?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Soft drinks contain dissolved CO, as carbonic acid.\n• When temperature increases to room temperature, the CO, undissolved back to the gas\nphase.\n• So when kept in a refrigerator, temperature decreases, more CO, is dissolved and forms\ncarbonic acid which helps in digestion.",
+      "pdf_page": 72,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IX. Higher Order Thinking Skill (HOTS)",
+      "original_number": "2",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why should we store silver bromide in dark colour bottles?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• It is because silver bromide decomposes into silver and bromine gas in the presence of\nsun light.\n2 AgBi(s)\nsunlight → 2Ag(s) + Br 2(g)",
+      "pdf_page": 72,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IX. Higher Order Thinking Skill (HOTS)",
+      "original_number": "3",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why should chemical equation be balanced?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• The equation should be balanced because matter can neither be created nor be\ndestroyed.\n• The total mass of reactants should be equal to the total mass of products.\n1111111\n››››››››",
+      "pdf_page": 72,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 10 question — answer not printed in PDF",
+      "question_text": "H2(g) + Cl2(g) → 2HCkg) is a",
+      "options": [
+        {
+          "label": "a",
+          "text": "Decomposition Reaction"
+        },
+        {
+          "label": "b",
+          "text": "Combination Reaction"
+        },
+        {
+          "label": "c",
+          "text": "Single Displacement Reaction"
+        },
+        {
+          "label": "d",
+          "text": "Double Displacement Reaction"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 10 question — answer not printed in PDF",
+      "question_text": "The pH of a solution is 3. Its [OH ] concentration is",
+      "options": [
+        {
+          "label": "a",
+          "text": "1 × 10-3 M"
+        },
+        {
+          "label": "b",
+          "text": "3 M"
+        },
+        {
+          "label": "c",
+          "text": "1 × 10-1 M"
+        },
+        {
+          "label": "d",
+          "text": "11 M"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 10 question — answer not printed in PDF",
+      "question_text": "Powdered CaCO, reacts more rapidly than flaky CaCO, because of",
+      "options": [
+        {
+          "label": "a",
+          "text": "Large surface area"
+        },
+        {
+          "label": "b",
+          "text": "High pressure"
+        },
+        {
+          "label": "c",
+          "text": "High concentration"
+        },
+        {
+          "label": "d",
+          "text": "high temperature"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 10 question — answer not printed in PDF",
+      "question_text": "A substance which alters the rate of reaction without undergoing any change in mass and composition is known as",
+      "options": [
+        {
+          "label": "a",
+          "text": "Reactants"
+        },
+        {
+          "label": "b",
+          "text": "Products"
+        },
+        {
+          "label": "c",
+          "text": "Rate of reaction"
+        },
+        {
+          "label": "d",
+          "text": "Catalyst"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 10 question — answer not printed in PDF",
+      "question_text": "The acid, helps in digestion of food in stomach is",
+      "options": [
+        {
+          "label": "a",
+          "text": "H,SO4"
+        },
+        {
+          "label": "b",
+          "text": "HNO3"
+        },
+        {
+          "label": "c",
+          "text": "HCI"
+        },
+        {
+          "label": "d",
+          "text": "H,PO4"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 10 question — answer not printed in PDF",
+      "question_text": "What happen during a chemical reaction?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 10 question — answer not printed in PDF",
+      "question_text": "What is photolysis? Write an equation for photolysis.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 10 question — answer not printed in PDF",
+      "question_text": "All combustion reactions are oxidations but all oxidations are not combustion reaction. Why?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 10 question — answer not printed in PDF",
+      "question_text": "What are the factors influencing the rate of a reaction?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Conductivity of electricity in water is a reversible reaction. This reversible reaction attains equilibrium very quickly why?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "III. Answer the following questions in brief.\n2 × 4 = 8",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 10 question — answer not printed in PDF",
+      "question_text": "Explain the factors influencing the rate of a reaction.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 73,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why should we store silver bromide in dark colour bottles?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "IV. Answer the following questions in detail.\n1 × 7 = 7\n1.i) What is a chemical equilibrium? What are its characteristics?\nii) Why should we keep soft drinks in refrigerator?",
+      "pdf_page": 73,
+      "diagrams": []
+    }
+  ]
+}

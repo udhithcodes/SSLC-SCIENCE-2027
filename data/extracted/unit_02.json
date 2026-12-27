@@ -1,0 +1,2259 @@
+{
+  "unit_number": 2,
+  "unit_title": "Optics",
+  "subject": "Physics",
+  "pdf_file": "Namma Kalvi 10th Science Full Guide – Don Science Guide (Full Guide with Unit Question Papers and Creative Questions) – Physics Guide (Unit 1 to 3) – English Medium MAT.NO. 218802.pdf",
+  "page_range": [
+    32,
+    55
+  ],
+  "notes": {
+    "points_to_remember": [],
+    "formulae": [],
+    "mind_map_page": null
+  },
+  "questions": [
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The refractive index of four substances A, B, C and D are 1.31, 1.43, 1.33, 2.4 respectively. The speed of light is maximum in c) C",
+      "options": [
+        {
+          "label": "a",
+          "text": "A"
+        },
+        {
+          "label": "b",
+          "text": "B"
+        },
+        {
+          "label": "d",
+          "text": "D"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) A",
+      "pdf_page": 35,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Where should an object be placed so that a real and inverted image of same size is obtained by a convex lens?",
+      "options": [
+        {
+          "label": "a",
+          "text": "f"
+        },
+        {
+          "label": "b",
+          "text": "2f"
+        },
+        {
+          "label": "c",
+          "text": "infinity"
+        },
+        {
+          "label": "d",
+          "text": "between fand 2f"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) 2f",
+      "pdf_page": 35,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A small bulb is placed at the principal focus of a convex lens. When the bulb is switched on, the lens will produce",
+      "options": [
+        {
+          "label": "a",
+          "text": "a convergent beam of light"
+        },
+        {
+          "label": "b",
+          "text": "a divergent beam of light"
+        },
+        {
+          "label": "c",
+          "text": "a parallel beam of light"
+        },
+        {
+          "label": "d",
+          "text": "a coloured beam of light"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) a parallel beam of light",
+      "pdf_page": 35,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Magnification of a convex lens is",
+      "options": [
+        {
+          "label": "a",
+          "text": "positive"
+        },
+        {
+          "label": "b",
+          "text": "negative"
+        },
+        {
+          "label": "c",
+          "text": "either positive or negative"
+        },
+        {
+          "label": "d",
+          "text": "zero"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) either positive or negative",
+      "pdf_page": 35,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A convex lens forms a real, diminished point sized image at focus. Then the position of the object is at",
+      "options": [
+        {
+          "label": "a",
+          "text": "focus"
+        },
+        {
+          "label": "b",
+          "text": "infinity"
+        },
+        {
+          "label": "c",
+          "text": "at 2f"
+        },
+        {
+          "label": "d",
+          "text": "between fand 2f"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) infinity",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "6",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Power of a lens is -4D, then its focal length is",
+      "options": [
+        {
+          "label": "a",
+          "text": "4m"
+        },
+        {
+          "label": "b",
+          "text": "- 40m"
+        },
+        {
+          "label": "c",
+          "text": "- 0.25 m"
+        },
+        {
+          "label": "d",
+          "text": "- 2.5 m"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) - 0.25 m",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "7",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "In a myopic eye, the image of the object is formed",
+      "options": [
+        {
+          "label": "a",
+          "text": "behind the retina"
+        },
+        {
+          "label": "b",
+          "text": "on the retina"
+        },
+        {
+          "label": "c",
+          "text": "infront of the retina"
+        },
+        {
+          "label": "d",
+          "text": "on the blind spot"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) infront of the retina",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "8",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The eye defect 'presbyopia' can be corrected by",
+      "options": [
+        {
+          "label": "a",
+          "text": "convex lens"
+        },
+        {
+          "label": "b",
+          "text": "concave lens"
+        },
+        {
+          "label": "c",
+          "text": "convex mirror"
+        },
+        {
+          "label": "d",
+          "text": "Bi focal lenses"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Bifocal lenses",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "9",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Which of the following lens would you prefer to use while reading small letters found in a dictionary?",
+      "options": [
+        {
+          "label": "a",
+          "text": "A convex lens of focal length 5 cm"
+        },
+        {
+          "label": "b",
+          "text": "A concave lens of focal length 5 cm"
+        },
+        {
+          "label": "c",
+          "text": "A convex lens of focal length 10 cm"
+        },
+        {
+          "label": "d",
+          "text": "A concave lens of focal length 10 cm"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) A convex lens of focal length 5 cm",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "10",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "If Vs, Vc Vr be the velocity of blue, green and red light respectively in a glass prism, then which of the following statement gives the correct relation? *",
+      "options": [
+        {
+          "label": "a",
+          "text": "Vp= Vg= VR"
+        },
+        {
+          "label": "b",
+          "text": "VB > Vg > VR"
+        },
+        {
+          "label": "c",
+          "text": "Vp < VG < VR"
+        },
+        {
+          "label": "d",
+          "text": "VB < Vg > VR"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) VB < VG < VR",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The path of the light is called as",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Ray",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The refractive index of a transparent medium is always greater than",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "One",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "If the energy of incident beam and the scattered beam are same, then the scattering of light is called as scattering.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Elastic",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "4",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "According to Rayleigh's scattering law, the amount of scattering of light is inversely proportional to the fourth power of its",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "wavelength",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "5",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Amount of light entering into the eye is controlled by",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Iris",
+      "pdf_page": 36,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Velocity of light is greater in denser medium than in rarer medium",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nVelocity of light is lesser in denser medium than in rarer medium.",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The power of lens depends on the focal length of the lens",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Increase in the converging power of eye lens cause 'hypermetropia *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "4",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The convex lens always gives small virtual image.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nThe concave lens always gives small virtual image.",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IV. Match the following:",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "1) Retina - a) Pathway of light (d) 2) Pupil b) Far point comes closer 3) Ciliary muscles c) Near point moves away (e) 4) Myopia d) Screen of the eye (b) 5) Hypermetropia PL e) Power of accommodation (c)",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "b) If both assertion and reason are true but reason is not the correct explanation of",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Assertion (A) : If the refractive index of the medium is high (denser medium) the velocity of the light in that medium will be small Reason(R): Refractive index of the medium is inversely proportional to the velocity of the light",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "Ans: (a) If both assertion and reason are true and reason is the correct explanation",
+      "original_number": "2",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Assertion (A) : Myopia is due to the increase in the converging power of eye lens. Reason (R) : Myopia can be corrected with the help of concave lens.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 37,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer briefly",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is refractive index?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The ratio of speed of light in vacuum to the speed of light in a medium is defined as\nrefractive index (u) of the medium.\nM =\nsin 1\nsin r",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer briefly",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "State Snell's law. The ratio of the sine of the angle of incidence and sine of the angle of refraction is equal to the ratio of refractive indices of the two media. This law is also known as Snell's law. sini = sin r",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer briefly",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Draw a ray diagram to show the image formed by a convex lens when the object is placed between F and 2F. C 2F, 2F.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer briefly",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define dispersion of light. When a beam of white light or composite light is refracted through any transparent media such as glass or water it is split into its component colours. This phenomenon is called as dispersion of light.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer briefly",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "State Rayleigh's law of scattering. Rayleigh's scattering law states that \"The amount of scattering of light is inversely proportional to the fourth power of its wavelength. Amount of scattering \"s' x",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer briefly",
+      "original_number": "6",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Differentiate convex lens and concave lens. *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "S.No\nConvex lens\nConcave lens\n1.\nA convex lens is thicker in the\nA concave lens is thinner in the\nmiddle than at edges.\nmiddle than at edges.\n2.\nIt is a converging lens.\nIt is a diverging lens.\n3.\nIt produces mostly real images.\nIt produces virtual images.\n4.\nIt is used to treat hypermeteropia.\nIt is used to treat myopia.",
+      "pdf_page": 38,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer briefly",
+      "original_number": "7",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is power of accommodation of eye?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The ability of the eye lens to focus nearby as well as the distant objects is called power\nof accommodation of the eye.",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer briefly",
+      "original_number": "8",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What are the causes of 'Myopia'?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• The focal length of eye lens is reduced or the distance between eye lens and retina\nincreases.\n• Hence the far point will not be infinity for such eyes and the far point has come closer, with\nthis defect, nearby object can be seen clearly but distant objects cannot be seen clearly.",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer briefly",
+      "original_number": "9",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why does the sky appear in blue colour?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• When sunlight passes through the atmosphere the blue colour (Shorter wavelength) is\nscattered to a greater extent than the red colour (larger wavelength).\n• This scattering causes the sky to appear in blue colour.",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VI. Answer briefly",
+      "original_number": "10",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Why are traffic signals red in colour?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• The red colour has longer wavelength.\n• So it can travel for longer distance and will be seen clearly. So red colour is used in traffic\nsignals.",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Give the answer in detail:",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "List any five properties of light *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Properties of light:\n• Light is a form of energy.\n• Light always travels along a straight line.\n• Light does not need any medium for its propagation. It can even travel through vacuum.\n• The speed of light in vacuum or air is, c = 3 × 10€ m/s\n• Since, light is in the form of waves, it is characterized by a wavelength (A) and a\nfrequency (v), which are related by the following equation: c = v ^ (c - velocity of light).",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Give the answer in detail:",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Explain the rules for obtaining images formed by a convex lens with the help of ray diagram. *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Rules for obtaining images:\n• When an object is placed infront of a lens, the light rays from the object fall on the lens.\n• The position, size and nature of the image formed can be understood only if we know\ncertain basic rules.\nRule-1:\n• When a ray of light strikes the convex lens obliquely at its optical centre, it continues to\nfollow its path without any deviation.\nRays passing through the optical centre\nRule-2:\n• When rays parallel to the principal axis strikes a convex lens, the refracted rays are\nconverged to (convex lens) the principal focus.\nF,\nRays passing parallel to the optic axis\nRule-3:\n• When a ray passing through (convex lens) the principal focus strikes a convex or\nconcave lens, the refracted ray will be parallel to the principal axis.\nRays passing through or directed towards the principal focus",
+      "pdf_page": 39,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VII. Give the answer in detail:",
+      "original_number": "3",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Differentiate the eye defects: Myopia and Hypermetropia S.No Myopia Hypermetropia 1. Short sightedness Long sightedness 2. Occurs due to lengthening of eye ball Occurs due to shortening of eye ball. 3. Nearby objects can be seen clearly Nearby objects cannot be seen clearly 4. Distant objects cannot be seen clearly Distant objects can be seen clearly 5. The focal length of eye lens is reduced The focal length of eye lens is increased The far points will not be infinity The near points will not be at 6. for such eyes and the far points have 25 cm for such eyes and the near point come closer have moved farther 7. The image of distant objects are The image of nearby objects are formed formed before the retina behind the retina 8. The defect can be corrected using The defect can be corrected using convex concave lens of negative power lens of positive power 4. Explain the construction and working of a 'Compound Microscope. Compound microscope: Construction: • A compound microscope is used to see the tiny objects has better magnification power than simple microscope. • A compound microscope consists of two convex lenses. • The lens with the shorter focal length is placed near the object, and is called as objective lens or objective piece. • The lens with larger focal length and larger aperture placed near the observer's eye is called as 'eye lens' or 'eye piece. • Both the lenses are fixed in a narrow tube with adjustable provision. Working: • The object (AB) is placed at a distance slightly greater than the focal length of objective lens (u > fo). • A real, inverted and magnified image (A' B') is formed at the other side of the objective lens. • This image behaves as the object for the eye lens. • The position of the eye lens is adjusted in such a way, that the image (A'B) falls within the principal focus of the eye piece. • This eye piece forms a virtual, enlarged and erect image (A\" B\") on the same side of the object. • Compound microscope has 50 to 200 times more magnification power than simple microscope. Image formation in compound microscope",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 40,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VIII. Numerical Problems:",
+      "original_number": "1",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "An object is placed at a distance 20cm from a convex lens of focal length 10cm. Find the image distance and nature of the image. Solution: Given: f = 10 cm, u = -20 cm, v = ?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Formula used:\n+\nImage distance\nV\n+\n+\nV\n=\n-20\n- =\nV\n=\n2-1\n=\nv = 20 cm\nImage distance = 20 cm\nNature of image:\nReal inverted is formed at the centre of curvature. The size of the image is same",
+      "pdf_page": 41,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "VIII. Numerical Problems:",
+      "original_number": "2",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "An object of height 3cm is placed at 10cm from a concave lens of focal length 15cm. Find the size of the image. Solution: Given: f = - 15 cm, u = -10 cm, v = ?, h = 3 cm Formula used: = Image distance f V A Don 1o-(65*ib) -(2+3) - = - v = -6 cm Size of the image Magnification = Formula used: - V Magnification = +v h h° - = - -6 -10 - = 0.6 h' = 0.6x 3 = 1.8 cm Size of the image = 1.8 cm",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 42,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IX. Higher Order Thinking Skills (HOTS)",
+      "original_number": "1",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "While doing an experiment for the determination of focal length of a convex lens, Raja Suddenly dropped the lens. It got broken into two halves along the axis. If he continues his experiment with the same lens, (a) can he get the image? (b) Is there any change in the focal length?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "a) Yes he got the image. But the image is not clear.\nb) No change in the focal length. Because no change in radius of curvature.",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Textbook Evaluation",
+      "source_section": "IX. Higher Order Thinking Skills (HOTS)",
+      "original_number": "2",
+      "question_type": "hots",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The eyes of the nocturnal birds like owl are having a large cornea and a large pupil. How does it help them?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "The eyes of the nocturnal birds like owl have a large cornea and a large pupil. These\nfeatures increase their field of vision and also shows an increase in retinal surface and help\nthem to collect more ambient light during night.",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Speed of light in vacuum or air is",
+      "options": [
+        {
+          "label": "a",
+          "text": "3x 108 m/s"
+        },
+        {
+          "label": "b",
+          "text": "3x 10% cm/s"
+        },
+        {
+          "label": "c",
+          "text": "3x 108 m/hr"
+        },
+        {
+          "label": "d",
+          "text": "3x 108 cm/hr"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) 3x 10® m/s",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The angle of refraction is smallest in colour. 3. lens is thicker at the centre than at the edge.",
+      "options": [
+        {
+          "label": "a",
+          "text": "green"
+        },
+        {
+          "label": "b",
+          "text": "blue"
+        },
+        {
+          "label": "c",
+          "text": "red"
+        },
+        {
+          "label": "d",
+          "text": "violet"
+        },
+        {
+          "label": "a",
+          "text": "Concave"
+        },
+        {
+          "label": "b",
+          "text": "Convex"
+        },
+        {
+          "label": "c",
+          "text": "Spherical"
+        },
+        {
+          "label": "d",
+          "text": "Bifocal"
+        }
+      ],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Red",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "4",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "When an object is placed in the collected image size is bigger than that of an object. lenses are used as camera lenses. 6. lenses are used to correct the defect of myopia. 7. is the correct lens formula for spherical lenses. a) = b) d) +",
+      "options": [
+        {
+          "label": "a",
+          "text": "at infinity"
+        },
+        {
+          "label": "b",
+          "text": "behind centre of curvature"
+        },
+        {
+          "label": "c",
+          "text": "at the centre of curvature"
+        },
+        {
+          "label": "d",
+          "text": "between the centre of curvature and principal focus"
+        },
+        {
+          "label": "a",
+          "text": "Convex"
+        },
+        {
+          "label": "b",
+          "text": "Concave"
+        },
+        {
+          "label": "c",
+          "text": "Bifocal"
+        },
+        {
+          "label": "d",
+          "text": "None of these"
+        },
+        {
+          "label": "a",
+          "text": "Convex"
+        },
+        {
+          "label": "b",
+          "text": "Concave"
+        },
+        {
+          "label": "c",
+          "text": "Bifocal"
+        },
+        {
+          "label": "d",
+          "text": "None of these"
+        }
+      ],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) between the centre of curvature and principal focus",
+      "pdf_page": 43,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "8",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Among the following is the coloured part of eye. b) pupil 9. helps to change the focal length of the eye lens",
+      "options": [
+        {
+          "label": "a",
+          "text": "cornea"
+        },
+        {
+          "label": "c",
+          "text": "Iris"
+        },
+        {
+          "label": "d",
+          "text": "Redina"
+        },
+        {
+          "label": "a",
+          "text": "Retina"
+        },
+        {
+          "label": "b",
+          "text": "Ciliary muscle"
+        },
+        {
+          "label": "c",
+          "text": "Pupil"
+        },
+        {
+          "label": "d",
+          "text": "Eye lens"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Iris",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "10",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A normal human eye can clearly see all the object placed between and infinity. 25 mm 11. can be corrected by bifocal lenses. c) Presbyopia",
+      "options": [
+        {
+          "label": "a",
+          "text": "25 cm"
+        },
+        {
+          "label": "b",
+          "text": ":"
+        },
+        {
+          "label": "c",
+          "text": "25 m"
+        },
+        {
+          "label": "d",
+          "text": "30 cm"
+        },
+        {
+          "label": "a",
+          "text": "Myopia"
+        },
+        {
+          "label": "b",
+          "text": "Hypermetropia"
+        },
+        {
+          "label": "d",
+          "text": "Astigmatism"
+        }
+      ],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) 25 cm",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "I. Choose the most suitable answer from the given four alternatives",
+      "original_number": "12",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "An telescope is used to view heavenly bodies like stars and planets.",
+      "options": [
+        {
+          "label": "a",
+          "text": "refracting"
+        },
+        {
+          "label": "b",
+          "text": "astronomical"
+        },
+        {
+          "label": "c",
+          "text": "terrestrial"
+        },
+        {
+          "label": "d",
+          "text": "galilean"
+        }
+      ],
+      "correct_option": "b",
+      "match_pairs": {},
+      "answer_text": "b) astronomical",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "1",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Light does not need any medium for its",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "propagation",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "2",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The band of colours is termed as",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "spectrum",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "3",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Angle of refraction is the highest for colour. 4. _ scattering is responsible for the white appearance of the clouds. 5. lens is thinner at the centre than at the edges.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "violet",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "6",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Convex lenses are used as lenses.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "magnifying",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "7",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Convex lenses are _lenses. 8. is the most sensitive part of human eye. lens is made of a flexible, jelly like material.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "converging",
+      "pdf_page": 44,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "10",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Astigmatism can be corrected by using lenses.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Torrid",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "11",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Travelling microscope is work based on the principle of 12. is an optical instrument to see the distant objects.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Vernier",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "II. Fill in the blanks:",
+      "original_number": "13",
+      "question_type": "fill_blank",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The SI unit of power of lens is",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "dioptre",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "1",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Different coloured lights have different wavelength and frequency.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "2",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "A convex lens is thinner at the centre than at the edge.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nA convex lens is thicker at the centre than at the edge.",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "3",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "When an object is placed at the focus, a real image is formed at the centre of curvature.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nWhen an object is placed at the focus, a real image is formed at infinity.",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "4",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Concave lenses are used as eye lens of Galilean Telescope.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "True",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "5",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "According to Cartesian sign convention the distances measured against the direction of incident light are taken as positive.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nAccording to Cartesian sign convention the distances measured against the\ndirection of incident light are taken as negative.",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "6",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "In human eye, a tough membrane called Iris protects the internal parts of the eye.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nIn human eye, a tough membrane called sclera protects the internal parts of the eye.",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "7",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Hypermetropia occurs due to lengthening of eye ball.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "False\nHypermetropia occurs due to shortening of eye ball.\n(OR)\nMyopia occurs due to lengthening of eye ball.",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "III. State whether the following statements are true or false.",
+      "original_number": "8",
+      "question_type": "true_false",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Compound microscope is an optical instrument to see the distant objects. False Telescope is an optical instrument to see the distant objects.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 45,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Match the following:",
+      "original_number": "1",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "1) Velocity of light a) Violet (d) 2) Law of refraction b) Snell's law 3) Spectrum c) Red 4) Angle of refraction is smallest d) 3x 108 m/s (c) 5) Angle of refraction is highest - e) VIBGYOR (a) 2 1) Diverging lens a) Optical nerves * * 2) Converging lens - b) Enlarged image 3) Sign Convention - c) Convex lens 4) Image to brain - d) Concave lens 5) Microscope - e) Cartesian",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Match the following:",
+      "original_number": "3",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Object Placed Image Formed 1) At infinity a) Centre of curvature (d) 2) Beyond C (>2F) b) At infinity (e) 3) At C c) Behind centre of curvature (a) 4) Between F and C d) Principal focus (c) 5) At the principal Focus (F) e) Between C and F (b",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "IV. Match the following:",
+      "original_number": "4",
+      "question_type": "match",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "1) Myopia a) Torrid lens (c) 2) Hypermetropia b) Bifocal lens (d) 3) Presbyopia c) Concave lens (b) 4) Astigmatism d) Convex lens",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "b) If both assertion and reason are true but reason is not the correct explanation of",
+      "original_number": "1",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion (A) : When light travels from one medium into another medium it deviates in both. Reason(R) : It takes place due to the difference in the velocity of light in different mediums.",
+      "options": [],
+      "correct_option": "a",
+      "match_pairs": {},
+      "answer_text": "a) Both A and R are correct.",
+      "pdf_page": 46,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "b) If both assertion and reason are true but reason is not the correct explanation of",
+      "original_number": "2",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion (A) : Sunlight is a composite light which consists of various colours or wavelengths. Reason (R) : The amount of scattering is independent of wavelength.",
+      "options": [],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Assertion is true but reason is false.",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "b) If both assertion and reason are true but reason is not the correct explanation of",
+      "original_number": "3",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion (A) : Convex lenses are used in slide projectors. Reason (R) : The image is formed between optical centre and principal focus",
+      "options": [],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Assertion is true but reason is false.",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "b) If both assertion and reason are true but reason is not the correct explanation of",
+      "original_number": "4",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Assertion (A) : Concave lenses are used on the main door of houses. Reason (R) : They are used in wide angle spy hole in doors.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "Ans: a) If both assertion and reason are true and reason is the correct explanation of",
+      "original_number": "5",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion (A) : Power of lens is numerically defined as the reciprocal of its focal length. Reason (R) : The power of concave lens is taken as positive",
+      "options": [],
+      "correct_option": "c",
+      "match_pairs": {},
+      "answer_text": "c) Assertion is true but reason is false.",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "Ans: a) If both assertion and reason are true and reason is the correct explanation of",
+      "original_number": "6",
+      "question_type": "assertion_reason",
+      "marks": 1,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Assertion (A) : Myopia is also known as long sightedness Reason (R) : The images of distant objects are formed before retina in myopia",
+      "options": [],
+      "correct_option": "d",
+      "match_pairs": {},
+      "answer_text": "d) Assertion is false but reason is true.",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define refraction. When a ray of light travels from one medium to another if path of light undergoes deviation. This deviation of ray of light is called refraction.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write the first law of refraction. The incident ray, the refracted ray of light and the normal to the refracting surface all lie in the same plane.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "List the types of scattering According to the initial and final energy of the light beam. They are classified into two types. • Elastic Scattering • Inelastic Scattering The nature and size of scatter results they are divided into, • Rayleigh scattering • Mie scattering • Tyndall scattering • Raman Scattering",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define Elastic scattering. If the energy of the incident beam of light and the scattered beam of light are same. Then it is called elastic scattering.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 47,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define Tyndall effect. The scattering of light rays by the colloidal particles in the colloidal solution is called Tyndall scattering or Tyndall effect.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "6",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define Raman scattering. Raman scattering is defined as \"The interaction of light ray with the particles of pure liquids or transparent solids which leads to a change in wavelength or frequency\".",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "7",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Differentiate Rayleigh lines and Raman lines. Rayleigh lines Raman lines The spectral lines having frequency equal The spectral lines which are having to the incident ray frequency frequencies other than the incident ray frequency",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "8",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define Plano-convex lens and Plano-concave lens. Plano-convex lens • One of the faces of a biconvex lens is plane Plane-concave lens • If one of the faces of a biconcave lens is plane",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "9",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Define-magnification of a lens. *",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "It is defined as the ratio of the height of the image to the height of an object\nm =\nheight of the image\nh\nheight of the object\nh",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "10",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write the lens makers equation. = (u - 1) R, R, M = Refractive index of the material R,, R2 = Radii of the curvature of the two faces of the lens.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VI. Answer briefly",
+      "original_number": "11",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "section_standard",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Define power of lens. Give its unit. The power of a lens can be defined as the degree of convergence or divergence of light",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "rays. It is numerically defined as the reciprocal of the focal length.",
+      "original_number": "12",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Differentiate far points and near points of human eye. Far points Near points Minimum distance is required to see The maximum distance upto which the the objects distinctly without strain. eye can see objects clearly. The near point is 25 cm for normal Its far point is infinity for normal eye. human eye. 13. What are the causes of presbyopia?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Due to ageing, ciliary muscles become weak and the eye lens become rigid and so the\neye loses its power of accommodation.",
+      "pdf_page": 48,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "rays. It is numerically defined as the reciprocal of the focal length.",
+      "original_number": "14",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is the purpose of bifocal lenses? Why?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• Lenses are used for the upright of eye sight.\n• The eye loses its power due to many reasons including ageing.\n• Hence their vision becomes defective, to correct these defects bifocal lenses are used.",
+      "pdf_page": 49,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "rays. It is numerically defined as the reciprocal of the focal length.",
+      "original_number": "15",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "What is Astigmatism?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "• In this defect, the eye cannot see parallel and horizontal lines clearly.\n• It may be inherited or acquired.\n• It is due to the imperfect structure of eye lens due to the development of cataract on the\nlens, ulceration of cornea, injury to the refracting surfaces, etc.\n• It is corrected by cylindrical lenses (Torrid lenses).",
+      "pdf_page": 49,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "rays. It is numerically defined as the reciprocal of the focal length.",
+      "original_number": "16",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "List the uses of simple microscope. It is used • by watch repairers and jewellers • to read small letters clearly • to observe parts of flowers, insects, etc. • to observe finger prints in the field of forensic sciences. 17. Give the types of Telescope. • Refracting Telescope • Reflecting telescope According to the things which one observes • Astronomical telescope • Terrestrial telescope",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 49,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Give the answer in detail:",
+      "original_number": "1",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "Draw the ray diagram for following object placed at i) At infinity ii) beyond C iii) placed at 'C' iv) between C and F v) at the principle focus (F) then write the position, nature and size of the image",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "i) Object at infinity:\n• When an object is placed at infinity, a real image is formed at the principal focus.\n• The size of the image is much smaller than that of the object.\nM\nii) Object placed beyond C (>2F)\n• When an object is placed behind the center of curvature (beyond C), a real and inverted\nimage is formed between the center of curvature and the principal focus.\n• The size of the image is the same as that of the object.\nBI\n2F,\nF,\n2F,\nA'\nN\niii) Object placed at C\n• When an object is placed at the center of curvature, a real and inverted image is formed\nat the other center of curvature.\n• The size of the image is the same as that of the object.\nB\n2F\nF,\nNon\nC,\nN\niv) Object placed between F and C\n• When an object is placed in between the center of curvature and principal focus, a real\nand inverted image is formed behind the center of curvature.\n• The size of the image is bigger than that of the object.\nM\nC,\n2F,\nB'\n2F,\nF,\nv) Object placed at the principal focus F\n• When an object is placed at the focus, a real image is formed at infinity.\n• The size of the image is much larger than that of the object.\nA\nM\nF,\n2F,\nF\nC,\nN",
+      "pdf_page": 49,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VII. Give the answer in detail:",
+      "original_number": "2",
+      "question_type": "long_answer",
+      "marks": 7,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "Write about Cartesian sign conventions. Cartesian sign conventions are used for measuring the various distances in the ray diagrams of spherical lenses. According to Cartesian sign convention: • The object is always placed on the left side of the lens. • All the distances are measured from the optical centre of the lens. • The distances measured in the same direction as that of incident light are taken as positive. • The distances measured against the direction of incident light are taken as negative. • The distances measured upward and perpendicular to the principal axis is taken as positive. • The distances measured downward and perpendicular to the principal axis is taken as negative. 3. Describe the structure of eye and working of human eye. Structure of the eye • The eye ball is approximately spherical in shape with a diameter of about 2.3 cm. • It consists of a tough membrane called sclera, which protects the internal parts of the eye. Important parts of human eye are as follows: Cornea: • This is the thin and transparent layer on the front surface of the eyeball. • It is the main refracting surface. • When light enters through the cornea, it refracts or bends the light on to the lens. Iris: • It is the coloured part of the eye. • It may be blue, brown or green in colour. • Every person has a unique colour, pattern and texture. • Iris controls amount of light entering into the pupil like camera aperture. Pupil: • It is the centre part of the Iris. • It is the pathway for the light to retina. Retina: • This is the back surface of the eye. • It is the most sensitive part of human eye, on which real and inverted images of objects is formed. Ciliary muscles: • Eye lens is fixed between the ciliary muscles. • It helps to change the focal length of the eye lens according to the position of the object. Eye Lens: • It is the important part of the human eye. It is convex in nature. Ciliary body Choroid Retina coved centralis Aquecus body Suspensory ligament Vitreous body Ton Working of the eye: • The transparent layer cornea bends the light rays through the pupil located at the centre part of the Iris. • The adjusted light passes through the eye lens. Eye lens is convex in nature. • So, the light rays from the objects are converged and a real and inverted image is formed on the retina. • Then, the retina passes the received real and inverted image to the brain through optical nerves. Finally, the brain senses it as an erect image. 4. Describe the following i) Myopia, ii) Hypermeteropia Myopia: • Myopia, also known as short sightedness, occurs due to the lengthening of eye ball. • With this defect, nearby objects can be seen clearly but distant objects cannot be seen clearly. • The focal length of eye lens is reduced or the distance between eye lens and retina increases. • Hence, the far point will not be at infinity for such eyes and the far point has come closer. • Due to this, the image of distant objects are formed before the retina. • This defect can be corrected using a concave lens. (a) Myopia (b) Myopia corrected eye Hypermeteropia: • Hypermeteropia, also known as long sightedness, occurs due to the shortening of eye ball. • With this defect, distant objects can be seen clearly but nearby objects cannot be seen clearly. • The focal length of eye lens is increased or the distance between eye lens and retina decreases. • Hence, the near point will not be at 25cm for such eyes and the near point has moved farther. • Due to this, the image of nearby objects are formed behind the retina. • This defect can be corrected using a convex lens. (a) Hypermeteropia (b) Hypermeteropia corrected eye",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 51,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIII. Numerical Problems:",
+      "original_number": "1",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "published",
+      "review_note": "",
+      "question_text": "The focal length of the concave lens is 7 m. Calculate the power of lens. Solution: Formula used: Given: f = - 7 m Power of lens = Power of lens = -7 P = -0.14 dioptre 2. A light ray enter into the medium 'A' its angle of incident is 45° then enters into medium 'B' angle of refraction is 30°. Find the refraction index.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "Solution:\nGiven:\nIncident ray (i) = 45°\nFormula used:\nsnell's law\nRefraction ray (r) = 30°\nsin i\nAccording to snells law\n| =\nsinr\np =\nsini\nsinr\n=\nsin 45°\n- = /2\nsin 30°\nM = 1.414\nRefractive index = 1.414",
+      "pdf_page": 53,
+      "diagrams": []
+    },
+    {
+      "source_group": "Additional Questions",
+      "source_section": "VIII. Numerical Problems:",
+      "original_number": "3",
+      "question_type": "numerical",
+      "marks": 4,
+      "mark_confidence": "needs_verification",
+      "in_unit_test": false,
+      "status": "pending",
+      "review_note": "Answer not automatically resolved from PDF — verify before publishing",
+      "question_text": "A person with hypermeteropia eye can see object beyond the distance 20 m. suppose he went to see the closer object at 1.5 m. Find the focal length and power of the convex lens he must wear. Solution: Given: d = 20 m, D = 1.5 m Formula used: dD dD focal length f = - According to the formula f = d- D d- D f = 20×1.5 Power of lens = 1 20-1.5 18.5 = 23.2 Power of correction lens = 23.2 - = 0.04 dioptre ‹‹^^‹‹@››››››› Time: 1 hr Marks: 30",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 54,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "1",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "Where should an object be placed so that a real and inverted image of same size is obtained by a convex lens",
+      "options": [
+        {
+          "label": "a",
+          "text": "f"
+        },
+        {
+          "label": "b",
+          "text": "2f"
+        },
+        {
+          "label": "c",
+          "text": "infinity"
+        },
+        {
+          "label": "d",
+          "text": "between fand 2f"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "2",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "In a myopic eye, the image of the object is formed",
+      "options": [
+        {
+          "label": "a",
+          "text": "behind the retina"
+        },
+        {
+          "label": "b",
+          "text": "on the retina"
+        },
+        {
+          "label": "c",
+          "text": "infront of the retina"
+        },
+        {
+          "label": "d",
+          "text": "on the blind spot"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "3",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "When an object is placed in the collected image size is bigger than that of an object. 4. can be corrected by bifocal lenses.",
+      "options": [
+        {
+          "label": "a",
+          "text": "at infinity"
+        },
+        {
+          "label": "b",
+          "text": "behind centre of curvature"
+        },
+        {
+          "label": "c",
+          "text": "at the centre of curvature"
+        },
+        {
+          "label": "d",
+          "text": "between the centre of curvature and principal focus"
+        },
+        {
+          "label": "a",
+          "text": "Myopia"
+        },
+        {
+          "label": "b",
+          "text": "Hypermetropia"
+        },
+        {
+          "label": "c",
+          "text": "Presbyopia"
+        },
+        {
+          "label": "d",
+          "text": "Astigmatism"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "I. Choose the most suitable answer and write the code with the",
+      "original_number": "5",
+      "question_type": "mcq",
+      "marks": 1,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "An telescope is used to view heavenly bodies like stars and planets.",
+      "options": [
+        {
+          "label": "a",
+          "text": "refracting"
+        },
+        {
+          "label": "b",
+          "text": "astronomical"
+        },
+        {
+          "label": "c",
+          "text": "terrestrial"
+        },
+        {
+          "label": "d",
+          "text": "galilean"
+        }
+      ],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "State Snell's law.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "Define power of lens. Give its unit.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "3",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "What is Astigmatism?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "4",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "List the uses of simple microscope.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "5",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "Define refraction. III. Answer the fllowing questions in brief: 2 × 4 = 8",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "Differentiate convex lens and concave lens.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "2",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "published",
+      "review_note": "",
+      "question_text": "i) What is Astigmatism?",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "ii) State Rayleigh's law of scattering.\nIV. Answer the fllowing questions in detail:\n1 x 7 = 7",
+      "pdf_page": 55,
+      "diagrams": []
+    },
+    {
+      "source_group": "Unit Test",
+      "source_section": "II. Answer the following questions in one or two lines.",
+      "original_number": "1",
+      "question_type": "short_answer",
+      "marks": 2,
+      "mark_confidence": "explicit",
+      "in_unit_test": true,
+      "status": "pending",
+      "review_note": "Unit Test - 2 question — answer not printed in PDF",
+      "question_text": "i) Explain the construction and working of a 'Compound Microscope'. ii) An object is placed at a distance 20cm from a convex lens of focal length 10cm. Find the image distance and nature of the image.",
+      "options": [],
+      "correct_option": "",
+      "match_pairs": {},
+      "answer_text": "",
+      "pdf_page": 55,
+      "diagrams": []
+    }
+  ]
+}
