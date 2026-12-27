@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ClipboardCheck, Clock, FileSpreadsheet, Play, Trophy } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { getStaleCached, invalidateCache, setCached } from '../lib/cache';
 import { ExamAttemptPublic, ExamHistoryItem, SubjectWithChapters } from '../types';
 
 interface ExamSetupPageProps {
@@ -12,8 +13,12 @@ export function ExamSetupPage({ defaultMode }: ExamSetupPageProps) {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const [subjects, setSubjects] = useState<SubjectWithChapters[]>([]);
-  const [history, setHistory] = useState<ExamHistoryItem[]>([]);
+  const [subjects, setSubjects] = useState<SubjectWithChapters[]>(
+    () => getStaleCached<SubjectWithChapters[]>('subjects')?.data ?? [],
+  );
+  const [history, setHistory] = useState<ExamHistoryItem[]>(
+    () => getStaleCached<ExamHistoryItem[]>('exam_history')?.data ?? [],
+  );
   const [mode, setMode] = useState<'practice' | 'exam'>(defaultMode);
   const [scopeType, setScopeType] = useState<'chapter' | 'subject' | 'syllabus'>('chapter');
   const [subjectId, setSubjectId] = useState('');
@@ -32,7 +37,7 @@ export function ExamSetupPage({ defaultMode }: ExamSetupPageProps) {
   }, [defaultMode]);
 
   useEffect(() => {
-    apiRequest<SubjectWithChapters[]>('/api/subjects').then((data) => {
+    const applySubjects = (data: SubjectWithChapters[]) => {
       setSubjects(data);
       const qChapId = searchParams.get('chapterId');
       if (qChapId) {
@@ -45,15 +50,35 @@ export function ExamSetupPage({ defaultMode }: ExamSetupPageProps) {
             break;
           }
         }
-      } else if (data.length > 0) {
+      } else if (data.length > 0 && !subjectId) {
         setSubjectId(data[0].id);
         if (data[0].chapters.length > 0) {
           setChapterId(data[0].chapters[0].id);
         }
       }
-    });
+    };
 
-    apiRequest<ExamHistoryItem[]>('/api/exams/history').then(setHistory).catch(() => {});
+    const cachedSubj = getStaleCached<SubjectWithChapters[]>('subjects');
+    if (cachedSubj?.data) {
+      applySubjects(cachedSubj.data);
+    }
+    if (!cachedSubj?.isFresh) {
+      apiRequest<SubjectWithChapters[]>('/api/subjects').then((data) => {
+        setCached('subjects', data);
+        applySubjects(data);
+      });
+    }
+
+    const cachedHist = getStaleCached<ExamHistoryItem[]>('exam_history');
+    if (cachedHist?.data) setHistory(cachedHist.data);
+    if (!cachedHist?.isFresh) {
+      apiRequest<ExamHistoryItem[]>('/api/exams/history')
+        .then((h) => {
+          setCached('exam_history', h);
+          setHistory(h);
+        })
+        .catch(() => {});
+    }
   }, [searchParams]);
 
   useEffect(() => {
@@ -92,6 +117,8 @@ export function ExamSetupPage({ defaultMode }: ExamSetupPageProps) {
           use_board_blueprint: useBoardBlueprint,
         }),
       });
+      invalidateCache('dashboard');
+      invalidateCache('exam_history');
       navigate(`/exam/${attempt.attempt_id}`);
     } catch (err: any) {
       setError(err?.message || 'Could not start test.');

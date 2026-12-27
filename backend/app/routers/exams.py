@@ -353,21 +353,27 @@ def create_and_start_exam(
     if payload.use_board_blueprint:
         # 75-mark TN SSLC Board Pattern: 12 x 1m, 7 x 2m, 7 x 4m, 3 x 7m
         blueprint = [(1, 12), (2, 7), (4, 7), (7, 3)]
+        selected_ids: List[str] = []
         for m, target_cnt in blueprint:
-            pool = base_query.filter(Question.marks == m).all()
-            if pool:
-                chosen = random.sample(pool, min(target_cnt, len(pool)))
-                selected.extend(chosen)
+            id_pool = [r[0] for r in base_query.with_entities(Question.id).filter(Question.marks == m).all()]
+            if id_pool:
+                selected_ids.extend(random.sample(id_pool, min(target_cnt, len(id_pool))))
+        if selected_ids:
+            q_map = {q.id: q for q in db.query(Question).filter(Question.id.in_(selected_ids)).all()}
+            selected = [q_map[qid] for qid in selected_ids if qid in q_map]
         duration_seconds = max(payload.duration_minutes, 180) * 60 if payload.duration_minutes == 180 else payload.duration_minutes * 60
         marks_filter = [1, 2, 4, 7]
     else:
-        pool = base_query.filter(Question.marks.in_(marks_filter)).all()
-        if not pool:
+        # Fetch only (id, marks) first so sampling doesn't pull full text/JSON for all 1,700+ questions
+        id_rows = base_query.with_entities(Question.id, Question.marks).filter(Question.marks.in_(marks_filter)).all()
+        if not id_rows:
             raise HTTPException(status_code=404, detail="No published questions found for the selected criteria.")
-        count = min(payload.question_count, len(pool))
-        selected = random.sample(pool, count)
-        # Keep mark groups ordered nicely (1 -> 2 -> 4 -> 7) with randomized questions inside each group
-        selected.sort(key=lambda q: (q.marks, random.random()))
+        count = min(payload.question_count, len(id_rows))
+        chosen_rows = random.sample(id_rows, count)
+        chosen_rows.sort(key=lambda r: (r[1], random.random()))
+        chosen_ids = [r[0] for r in chosen_rows]
+        q_map = {q.id: q for q in db.query(Question).filter(Question.id.in_(chosen_ids)).all()}
+        selected = [q_map[qid] for qid in chosen_ids if qid in q_map]
         duration_seconds = payload.duration_minutes * 60
 
     if not selected:

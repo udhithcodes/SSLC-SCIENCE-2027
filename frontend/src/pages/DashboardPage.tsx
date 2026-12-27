@@ -16,6 +16,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { getStaleCached, setCached } from '../lib/cache';
 import { DashboardData } from '../types';
 import { DashboardSkeleton } from '../components/Skeletons';
 
@@ -27,15 +28,34 @@ const SUBJECT_META: Record<string, { icon: JSX.Element; firstUnit: number; units
 };
 
 export function DashboardPage() {
-  const [data, setData] = useState<DashboardData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const initial = getStaleCached<DashboardData>('dashboard');
+  const [data, setData] = useState<DashboardData | null>(() => initial?.data ?? null);
+  const [loading, setLoading] = useState(() => !initial?.data);
   const [error, setError] = useState('');
 
   useEffect(() => {
+    let active = true;
+    const cached = getStaleCached<DashboardData>('dashboard');
+    if (cached?.data) {
+      setData(cached.data);
+      setLoading(false);
+      if (cached.isFresh) return;
+    }
     apiRequest<DashboardData>('/api/dashboard')
-      .then(setData)
-      .catch((e) => setError(e.message))
-      .finally(() => setLoading(false));
+      .then((res) => {
+        if (!active) return;
+        setCached('dashboard', res);
+        setData(res);
+      })
+      .catch((e) => {
+        if (active && !cached?.data) setError(e.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   if (loading) {

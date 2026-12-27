@@ -10,6 +10,7 @@ import {
   Search,
 } from 'lucide-react';
 import { apiRequest, resolveAssetUrl } from '../lib/api';
+import { getStaleCached, invalidateCache, setCached } from '../lib/cache';
 import { ChapterDetail, Question } from '../types';
 import { QuestionCard } from '../components/QuestionCard';
 import { ChapterSkeleton } from '../components/Skeletons';
@@ -25,23 +26,47 @@ export function ChapterPage() {
   const { unitNumber } = useParams<{ unitNumber: string }>();
   const unitNum = Number(unitNumber || 1);
 
-  const [chapter, setChapter] = useState<ChapterDetail | null>(null);
-  const [questions, setQuestions] = useState<Question[]>([]);
+  const chapKey = `chapter:${unitNum}`;
+  const qKey = `chapter_qs:${unitNum}`;
+  const cachedChap = getStaleCached<ChapterDetail>(chapKey);
+  const cachedQs = getStaleCached<Question[]>(qKey);
+
+  const [chapter, setChapter] = useState<ChapterDetail | null>(() => cachedChap?.data ?? null);
+  const [questions, setQuestions] = useState<Question[]>(() => cachedQs?.data ?? []);
   const [activeMarks, setActiveMarks] = useState<1 | 2 | 4 | 7>(1);
   const [searchTerm, setSearchTerm] = useState('');
   const [sourceFilter, setSourceFilter] = useState<string>('ALL');
   const [globalShowAnswers, setGlobalShowAnswers] = useState<boolean | undefined>(undefined);
   const [showNotes, setShowNotes] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !(cachedChap?.data && cachedQs?.data));
   const [error, setError] = useState('');
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
+    const cChap = getStaleCached<ChapterDetail>(`chapter:${unitNum}`);
+    const cQs = getStaleCached<Question[]>(`chapter_qs:${unitNum}`);
+    const hasCache = Boolean(cChap?.data && cQs?.data);
+
     setError('');
     setSearchTerm('');
     setSourceFilter('ALL');
     setGlobalShowAnswers(undefined);
+
+    if (hasCache && cChap?.data && cQs?.data) {
+      setChapter(cChap.data);
+      setQuestions(cQs.data);
+      setLoading(false);
+      const counts = cChap.data.counts_by_marks || {};
+      if ((counts['1'] || 0) === 0) {
+        const firstNonEmpty = ([1, 2, 4, 7] as const).find((m) => (counts[String(m)] || 0) > 0);
+        if (firstNonEmpty) setActiveMarks(firstNonEmpty);
+      } else {
+        setActiveMarks(1);
+      }
+      if (cChap.isFresh && cQs.isFresh) return;
+    } else {
+      setLoading(true);
+    }
 
     Promise.all([
       apiRequest<ChapterDetail>(`/api/chapters/${unitNum}`),
@@ -49,19 +74,22 @@ export function ChapterPage() {
     ])
       .then(([chapData, qData]) => {
         if (!active) return;
+        setCached(`chapter:${unitNum}`, chapData);
+        setCached(`chapter_qs:${unitNum}`, qData);
         setChapter(chapData);
         setQuestions(qData);
-        // If current mark tab has 0 questions, pick first non-empty tab
-        const counts = chapData.counts_by_marks || {};
-        if ((counts['1'] || 0) === 0) {
-          const firstNonEmpty = ([1, 2, 4, 7] as const).find((m) => (counts[String(m)] || 0) > 0);
-          if (firstNonEmpty) setActiveMarks(firstNonEmpty);
-        } else {
-          setActiveMarks(1);
+        if (!hasCache) {
+          const counts = chapData.counts_by_marks || {};
+          if ((counts['1'] || 0) === 0) {
+            const firstNonEmpty = ([1, 2, 4, 7] as const).find((m) => (counts[String(m)] || 0) > 0);
+            if (firstNonEmpty) setActiveMarks(firstNonEmpty);
+          } else {
+            setActiveMarks(1);
+          }
         }
       })
       .catch((e) => {
-        if (active) setError(e.message);
+        if (active && !hasCache) setError(e.message);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -78,9 +106,15 @@ export function ChapterPage() {
     } else {
       await apiRequest(`/api/bookmarks/${questionId}`, { method: 'POST', body: JSON.stringify({ notes: '' }) });
     }
-    setQuestions((prev) =>
-      prev.map((q) => (q.id === questionId ? { ...q, is_bookmarked: !currentlyBookmarked } : q)),
-    );
+    setQuestions((prev) => {
+      const updated = prev.map((q) =>
+        q.id === questionId ? { ...q, is_bookmarked: !currentlyBookmarked } : q,
+      );
+      setCached(`chapter_qs:${unitNum}`, updated);
+      return updated;
+    });
+    invalidateCache('dashboard');
+    invalidateCache('bookmarks');
   };
 
   const handleToggleCompleted = async (questionId: string, currentlyCompleted: boolean) => {
@@ -88,17 +122,24 @@ export function ChapterPage() {
       method: 'POST',
       body: JSON.stringify({ is_completed: !currentlyCompleted }),
     });
-    setQuestions((prev) =>
-      prev.map((q) => (q.id === questionId ? { ...q, is_completed: !currentlyCompleted } : q)),
-    );
-    setChapter((prev) =>
-      prev
-        ? {
-            ...prev,
-            completed_count: prev.completed_count + (currentlyCompleted ? -1 : 1),
-          }
-        : prev,
-    );
+    setQuestions((prev) => {
+      const updated = prev.map((q) =>
+        q.id === questionId ? { ...q, is_completed: !currentlyCompleted } : q,
+      );
+      setCached(`chapter_qs:${unitNum}`, updated);
+      return updated;
+    });
+    setChapter((prev) => {
+      if (!prev) return prev;
+      const updated = {
+        ...prev,
+        completed_count: prev.completed_count + (currentlyCompleted ? -1 : 1),
+      };
+      setCached(`chapter:${unitNum}`, updated);
+      return updated;
+    });
+    invalidateCache('dashboard');
+    invalidateCache('progress');
   };
 
   const filteredQuestions = useMemo(() => {

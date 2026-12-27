@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { AlertCircle, BookOpen, CheckCircle2, ClipboardCheck, Layers, Sparkles } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ClipboardCheck, Layers, Sparkles } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { isSupabaseClientConfigured } from '../lib/supabase';
 
@@ -8,9 +8,15 @@ declare global {
   interface Window {
     google?: {
       accounts: {
-        id: {
-          initialize: (cfg: { client_id: string; callback: (resp: { credential: string }) => void }) => void;
-          renderButton: (el: HTMLElement, opts: Record<string, unknown>) => void;
+        oauth2?: {
+          initTokenClient: (cfg: {
+            client_id: string;
+            scope: string;
+            callback: (resp: { access_token?: string; error?: string; error_description?: string }) => void;
+            error_callback?: (err: { type?: string; message?: string }) => void;
+          }) => {
+            requestAccessToken: (opts?: { prompt?: string }) => void;
+          };
         };
       };
     };
@@ -18,11 +24,18 @@ declare global {
 }
 
 export function LoginPage() {
-  const { profile, loading, authConfig, signInWithGoogle, signInWithGoogleCredential, signInDev } = useAuth();
+  const {
+    profile,
+    loading,
+    authConfig,
+    signInWithGoogle,
+    signInWithGoogleAccessToken,
+    signInDev,
+  } = useAuth();
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const googleBtnRef = useRef<HTMLDivElement | null>(null);
-  const gsiInitializedRef = useRef(false);
+  const [gsiReady, setGsiReady] = useState(false);
+  const tokenClientRef = useRef<{ requestAccessToken: (opts?: { prompt?: string }) => void } | null>(null);
 
   const [devEmail, setDevEmail] = useState('student@sslc2027.local');
   const [devName, setDevName] = useState('Aarav Kumar');
@@ -33,56 +46,74 @@ export function LoginPage() {
     (authConfig?.google_client_id || '').trim();
 
   useEffect(() => {
-    if (!googleClientId || !googleBtnRef.current) return;
+    if (!googleClientId) return;
 
-    const initGsi = () => {
-      if (!window.google?.accounts?.id || !googleBtnRef.current) return;
-      if (!gsiInitializedRef.current) {
-        window.google.accounts.id.initialize({
-          client_id: googleClientId,
-          callback: async (resp: { credential: string }) => {
-            setError('');
-            setSubmitting(true);
-            try {
-              await signInWithGoogleCredential(resp.credential);
-            } catch (err: any) {
-              setError(err?.message || 'Google sign-in failed.');
-            } finally {
-              setSubmitting(false);
-            }
-          },
-        });
-        gsiInitializedRef.current = true;
-      }
-      googleBtnRef.current.innerHTML = '';
-      window.google.accounts.id.renderButton(googleBtnRef.current, {
-        theme: 'outline',
-        size: 'large',
-        width: 400,
-        text: 'continue_with',
-        shape: 'rectangular',
+    const setupClient = () => {
+      if (!window.google?.accounts?.oauth2) return;
+      tokenClientRef.current = window.google.accounts.oauth2.initTokenClient({
+        client_id: googleClientId,
+        scope: 'openid email profile',
+        callback: async (resp) => {
+          if (resp.error || !resp.access_token) {
+            setError(resp.error_description || resp.error || 'Google sign-in was cancelled.');
+            setSubmitting(false);
+            return;
+          }
+          try {
+            await signInWithGoogleAccessToken(resp.access_token);
+          } catch (err: any) {
+            setError(err?.message || 'Google sign-in failed.');
+          } finally {
+            setSubmitting(false);
+          }
+        },
+        error_callback: (err) => {
+          if (err?.type === 'popup_closed') {
+            setSubmitting(false);
+            return;
+          }
+          setError(err?.message || 'Google sign-in popup was closed or blocked.');
+          setSubmitting(false);
+        },
       });
+      setGsiReady(true);
     };
 
-    if (window.google?.accounts?.id) {
-      initGsi();
+    if (window.google?.accounts?.oauth2) {
+      setupClient();
       return;
+    }
+
+    const existing = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+    if (existing) {
+      existing.addEventListener('load', setupClient);
+      return () => existing.removeEventListener('load', setupClient);
     }
 
     const script = document.createElement('script');
     script.src = 'https://accounts.google.com/gsi/client';
     script.async = true;
     script.defer = true;
-    script.onload = initGsi;
+    script.onload = setupClient;
     document.head.appendChild(script);
-  }, [googleClientId, signInWithGoogleCredential]);
+  }, [googleClientId, signInWithGoogleAccessToken]);
 
   if (!loading && profile) {
     return <Navigate to="/dashboard" replace />;
   }
 
-  const handleGoogleLogin = async () => {
+  const handleGoogleButtonClick = async () => {
     setError('');
+    if (googleClientId) {
+      if (!tokenClientRef.current) {
+        setError('Google Sign-In is still initializing. Please try again in a second.');
+        return;
+      }
+      setSubmitting(true);
+      tokenClientRef.current.requestAccessToken({ prompt: 'select_account' });
+      return;
+    }
+
     setSubmitting(true);
     try {
       await signInWithGoogle();
@@ -205,63 +236,35 @@ export function LoginPage() {
             </div>
           )}
 
-          {/* Google OAuth Button */}
-          {googleClientId ? (
-            <div className="group relative w-full overflow-hidden rounded-xl">
-              <div className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#B79E7E] bg-[#FFFAF5] px-4 py-3 text-sm font-semibold text-[#302424] shadow-sm transition-colors group-hover:bg-[#F0EADA]/70">
-                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="#EA4335"
-                    d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.49 14.97 0 12 0 7.31 0 3.25 2.69 1.28 6.62l3.68 2.86C5.83 6.89 8.66 5 12 5Z"
-                  />
-                  <path
-                    fill="#4285F4"
-                    d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.72 2.89c2.17-2 3.7-4.94 3.7-8.71Z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M4.96 14.52A7.18 7.18 0 0 1 4.58 12c0-.88.15-1.73.38-2.52L1.28 6.62A11.96 11.96 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l3.68-2.86Z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.72-2.89c-1.08.72-2.45 1.16-4.21 1.16-3.34 0-6.17-1.89-7.04-4.84L1.28 17.38C3.25 21.31 7.31 24 12 24Z"
-                  />
-                </svg>
-                <span>{submitting ? 'Signing in...' : 'Continue with Google'}</span>
-              </div>
-              <div
-                ref={googleBtnRef}
-                className="absolute inset-0 flex items-center justify-center opacity-[0.01] cursor-pointer [&>div]:w-full [&_iframe]:!w-full [&_iframe]:!h-full"
+          {/* Native Warm Ivory Google OAuth Button */}
+          <button
+            type="button"
+            onClick={handleGoogleButtonClick}
+            disabled={submitting || !googleReady || (Boolean(googleClientId) && !gsiReady)}
+            className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#B79E7E] bg-[#FFFAF5] px-4 py-3 text-sm font-semibold text-[#302424] shadow-sm transition-colors hover:bg-[#F0EADA]/70 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#EA4335"
+                d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.49 14.97 0 12 0 7.31 0 3.25 2.69 1.28 6.62l3.68 2.86C5.83 6.89 8.66 5 12 5Z"
               />
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={handleGoogleLogin}
-              disabled={submitting || !supabaseReady}
-              className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#B79E7E] bg-[#FFFAF5] px-4 py-3 text-sm font-semibold text-[#302424] shadow-sm transition-colors hover:bg-[#F0EADA]/70 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="#EA4335"
-                  d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.49 14.97 0 12 0 7.31 0 3.25 2.69 1.28 6.62l3.68 2.86C5.83 6.89 8.66 5 12 5Z"
-                />
-                <path
-                  fill="#4285F4"
-                  d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.72 2.89c2.17-2 3.7-4.94 3.7-8.71Z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M4.96 14.52A7.18 7.18 0 0 1 4.58 12c0-.88.15-1.73.38-2.52L1.28 6.62A11.96 11.96 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l3.68-2.86Z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.72-2.89c-1.08.72-2.45 1.16-4.21 1.16-3.34 0-6.17-1.89-7.04-4.84L1.28 17.38C3.25 21.31 7.31 24 12 24Z"
-                />
-              </svg>
-              <span>Continue with Google</span>
-            </button>
-          )}
+              <path
+                fill="#4285F4"
+                d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.72 2.89c2.17-2 3.7-4.94 3.7-8.71Z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M4.96 14.52A7.18 7.18 0 0 1 4.58 12c0-.88.15-1.73.38-2.52L1.28 6.62A11.96 11.96 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l3.68-2.86Z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.72-2.89c-1.08.72-2.45 1.16-4.21 1.16-3.34 0-6.17-1.89-7.04-4.84L1.28 17.38C3.25 21.31 7.31 24 12 24Z"
+              />
+            </svg>
+            <span>
+              {submitting ? 'Signing in with Google...' : 'Continue with Google'}
+            </span>
+          </button>
 
           <p className="mt-4 text-center text-xs text-[#AC9F92]">
             Your progress and examination records are securely isolated to your account.
@@ -272,7 +275,7 @@ export function LoginPage() {
               <p className="font-semibold text-[#302424]">Neon & Google OAuth Setup Notice</p>
               <p className="mt-1 leading-relaxed">
                 Database is powered by <strong>Neon PostgreSQL</strong>. To enable Google OAuth, configure{' '}
-                <code className="rounded bg-[#E7DCCB]/60 px-1">VITE_GOOGLE_CLIENT_ID</code> (or Neon Auth) in{' '}
+                <code className="rounded bg-[#E7DCCB]/60 px-1">VITE_GOOGLE_CLIENT_ID</code> in{' '}
                 <code className="rounded bg-[#E7DCCB]/60 px-1">frontend/.env</code> and{' '}
                 <code className="rounded bg-[#E7DCCB]/60 px-1">GOOGLE_CLIENT_ID</code> on the backend.
               </p>

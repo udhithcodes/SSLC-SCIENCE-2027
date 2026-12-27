@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LogOut, Save, User } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { getStaleCached, setCached } from '../lib/cache';
 import { useAuth } from '../contexts/AuthContext';
 import { ExamHistoryItem } from '../types';
 
@@ -10,14 +11,25 @@ export function ProfilePage() {
   const [fullName, setFullName] = useState(profile?.full_name || '');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
-  const [history, setHistory] = useState<ExamHistoryItem[]>([]);
+  const [history, setHistory] = useState<ExamHistoryItem[]>(
+    () => getStaleCached<ExamHistoryItem[]>('exam_history')?.data ?? [],
+  );
 
   useEffect(() => {
     setFullName(profile?.full_name || '');
   }, [profile]);
 
   useEffect(() => {
-    apiRequest<ExamHistoryItem[]>('/api/exams/history').then(setHistory).catch(() => {});
+    const cached = getStaleCached<ExamHistoryItem[]>('exam_history');
+    if (cached?.data) setHistory(cached.data);
+    if (!cached?.isFresh) {
+      apiRequest<ExamHistoryItem[]>('/api/exams/history')
+        .then((h) => {
+          setCached('exam_history', h);
+          setHistory(h);
+        })
+        .catch(() => {});
+    }
   }, []);
 
   const handleSave = async (e: React.FormEvent) => {

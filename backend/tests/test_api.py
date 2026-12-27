@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import sys
 
@@ -45,13 +46,20 @@ def test_full_platform_flow():
         total_chapters = sum(len(s["chapters"]) for s in subjects)
         assert total_chapters == 23
 
-        # 4. Verify Chapter 1, 5, 23 questions
-        for unit in (1, 5, 23):
+        # 4. Verify all 23 chapters and 1/2/4/7-mark filtering
+        for unit in range(1, 24):
             c_res = client.get(f"/api/chapters/{unit}", headers=stu_headers)
             assert c_res.status_code == 200
             q_res = client.get(f"/api/chapters/{unit}/questions", headers=stu_headers)
             assert q_res.status_code == 200
             assert len(q_res.json()) > 0
+        for m in (1, 2, 4, 7):
+            m_res = client.get(f"/api/chapters/1/questions?marks={m}", headers=stu_headers)
+            assert m_res.status_code == 200
+
+        # 4b. Google auth endpoint validates missing/invalid tokens cleanly
+        g_empty = client.post("/api/auth/google", json={})
+        assert g_empty.status_code in (400, 401)
 
         # 5. Global Search
         sr = client.get("/api/search?q=Newton", headers=stu_headers)
@@ -123,3 +131,14 @@ def test_full_platform_flow():
         csv_res = client.get("/api/admin/results/export.csv", headers=adm_headers)
         assert csv_res.status_code == 200
         assert "Student Name" in csv_res.text
+
+        # 9. Concurrency & Cache Stress Check (60 parallel requests across endpoints)
+        def hit_endpoint(i: int):
+            unit = (i % 23) + 1
+            r1 = client.get("/api/subjects", headers=stu_headers)
+            r2 = client.get(f"/api/chapters/{unit}/questions", headers=stu_headers)
+            return r1.status_code, r2.status_code
+
+        with ThreadPoolExecutor(max_workers=20) as pool:
+            statuses = list(pool.map(hit_endpoint, range(30)))
+        assert all(s1 == 200 and s2 == 200 for s1, s2 in statuses)

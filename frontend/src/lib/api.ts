@@ -2,6 +2,7 @@ const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const DEV_TOKEN_KEY = 'sslc_science_dev_token';
 
 let tokenGetter: () => Promise<string | null> = async () => localStorage.getItem(DEV_TOKEN_KEY);
+const inFlightGets = new Map<string, Promise<unknown>>();
 
 export function setAuthTokenGetter(fn: () => Promise<string | null>) {
   tokenGetter = fn;
@@ -25,10 +26,7 @@ export function resolveAssetUrl(path?: string | null): string {
   return `${API_BASE}${path.startsWith('/') ? '' : '/'}${path}`;
 }
 
-export async function apiRequest<T>(
-  path: string,
-  options: RequestInit = {},
-): Promise<T> {
+async function performFetch<T>(path: string, options: RequestInit): Promise<T> {
   const token = await tokenGetter();
   const headers = new Headers(options.headers || {});
   if (token) {
@@ -38,25 +36,52 @@ export async function apiRequest<T>(
     headers.set('Content-Type', 'application/json');
   }
 
-  const resp = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers,
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 20000);
 
-  if (!resp.ok) {
-    let message = `Request failed (${resp.status})`;
-    try {
-      const data = await resp.json();
-      message = data.detail || data.message || message;
-    } catch {
-      // ignore parse errors
+  try {
+    const resp = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers,
+      signal: options.signal ?? controller.signal,
+    });
+
+    if (!resp.ok) {
+      let message = `Request failed (${resp.status})`;
+      try {
+        const data = await resp.json();
+        message = data.detail || data.message || message;
+      } catch {
+        // ignore parse errors
+      }
+      throw new Error(message);
     }
-    throw new Error(message);
-  }
 
-  const contentType = resp.headers.get('content-type') || '';
-  if (contentType.includes('text/csv')) {
-    return (await resp.text()) as unknown as T;
+    const contentType = resp.headers.get('content-type') || '';
+    if (contentType.includes('text/csv')) {
+      return (await resp.text()) as unknown as T;
+    }
+    return (await resp.json()) as T;
+  } finally {
+    clearTimeout(timeoutId);
   }
-  return (await resp.json()) as T;
+}
+
+export async function apiRequest<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<T> {
+  const method = (options.method || 'GET').toUpperCase();
+  if (method === 'GET' && !options.signal) {
+    const existing = inFlightGets.get(path);
+    if (existing) {
+      return existing as Promise<T>;
+    }
+    const promise = performFetch<T>(path, options).finally(() => {
+      inFlightGets.delete(path);
+    });
+    inFlightGets.set(path, promise);
+    return promise;
+  }
+  return performFetch<T>(path, options);
 }

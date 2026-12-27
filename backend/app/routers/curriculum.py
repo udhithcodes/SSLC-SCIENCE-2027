@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session, joinedload
 
+from ..core.cache import cache_get, cache_set
 from ..core.database import get_db
 from ..core.security import get_optional_user
 from ..models.tables import (
@@ -70,22 +71,50 @@ def list_subjects_and_chapters(
     db: Session = Depends(get_db),
     user: Optional[Profile] = Depends(get_optional_user),
 ):
-    subjects = db.query(Subject).order_by(Subject.display_order).all()
-    chapters = db.query(Chapter).order_by(Chapter.unit_number).all()
+    base_data = cache_get("curriculum:subjects_base", max_age_seconds=120.0)
+    if base_data is None:
+        subjects = db.query(Subject).order_by(Subject.display_order).all()
+        chapters = db.query(Chapter).order_by(Chapter.unit_number).all()
 
-    # Published counts per (chapter_id, marks)
-    counts_rows = (
-        db.query(Question.chapter_id, Question.marks, func.count(Question.id))
-        .filter(Question.status == "published")
-        .group_by(Question.chapter_id, Question.marks)
-        .all()
-    )
-    chapter_mark_counts: Dict[str, Dict[str, int]] = {}
-    chapter_totals: Dict[str, int] = {}
-    for cid, m, cnt in counts_rows:
-        chapter_mark_counts.setdefault(cid, {"1": 0, "2": 0, "4": 0, "7": 0})
-        chapter_mark_counts[cid][str(m)] = cnt
-        chapter_totals[cid] = chapter_totals.get(cid, 0) + cnt
+        counts_rows = (
+            db.query(Question.chapter_id, Question.marks, func.count(Question.id))
+            .filter(Question.status == "published")
+            .group_by(Question.chapter_id, Question.marks)
+            .all()
+        )
+        chapter_mark_counts: Dict[str, Dict[str, int]] = {}
+        chapter_totals: Dict[str, int] = {}
+        for cid, m, cnt in counts_rows:
+            chapter_mark_counts.setdefault(cid, {"1": 0, "2": 0, "4": 0, "7": 0})
+            chapter_mark_counts[cid][str(m)] = cnt
+            chapter_totals[cid] = chapter_totals.get(cid, 0) + cnt
+
+        chapters_by_subject: Dict[str, List[dict]] = {}
+        for ch in chapters:
+            chapters_by_subject.setdefault(ch.subject_id, []).append({
+                "id": ch.id,
+                "subject_id": ch.subject_id,
+                "unit_number": ch.unit_number,
+                "title": ch.title,
+                "slug": ch.slug,
+                "description": ch.description,
+                "display_order": ch.display_order,
+                "total_questions": chapter_totals.get(ch.id, 0),
+                "counts_by_marks": chapter_mark_counts.get(ch.id, {"1": 0, "2": 0, "4": 0, "7": 0}),
+            })
+
+        base_data = [
+            {
+                "id": s.id,
+                "name": s.name,
+                "slug": s.slug,
+                "description": s.description,
+                "display_order": s.display_order,
+                "chapters": chapters_by_subject.get(s.id, []),
+            }
+            for s in subjects
+        ]
+        cache_set("curriculum:subjects_base", base_data)
 
     completed_by_chapter: Dict[str, int] = {}
     if user:
@@ -103,33 +132,22 @@ def list_subjects_and_chapters(
         for cid, cnt in comp_rows:
             completed_by_chapter[cid] = cnt
 
-    chapters_by_subject: Dict[str, List[ChapterBriefOut]] = {}
-    for ch in chapters:
-        chapters_by_subject.setdefault(ch.subject_id, []).append(
-            ChapterBriefOut(
-                id=ch.id,
-                subject_id=ch.subject_id,
-                unit_number=ch.unit_number,
-                title=ch.title,
-                slug=ch.slug,
-                description=ch.description,
-                display_order=ch.display_order,
-                total_questions=chapter_totals.get(ch.id, 0),
-                counts_by_marks=chapter_mark_counts.get(ch.id, {"1": 0, "2": 0, "4": 0, "7": 0}),
-                completed_count=completed_by_chapter.get(ch.id, 0),
-            )
-        )
-
     return [
         SubjectWithChaptersOut(
-            id=s.id,
-            name=s.name,
-            slug=s.slug,
-            description=s.description,
-            display_order=s.display_order,
-            chapters=chapters_by_subject.get(s.id, []),
+            id=s["id"],
+            name=s["name"],
+            slug=s["slug"],
+            description=s["description"],
+            display_order=s["display_order"],
+            chapters=[
+                ChapterBriefOut(
+                    **ch,
+                    completed_count=completed_by_chapter.get(ch["id"], 0),
+                )
+                for ch in s["chapters"]
+            ],
         )
-        for s in subjects
+        for s in base_data
     ]
 
 
@@ -198,6 +216,43 @@ def get_chapter_questions(
     db: Session = Depends(get_db),
     user: Optional[Profile] = Depends(get_optional_user),
 ):
+    is_default_query = marks is None and not (q and q.strip()) and not question_type and not source_group
+    cache_key = f"curriculum:unit_qs:{unit_number}"
+
+    if is_default_query:
+        cached_list = cache_get(cache_key, max_age_seconds=120.0)
+        if cached_list is not None:
+            bookmarked_ids: set[str] = set()
+            completed_ids: set[str] = set()
+            if user and cached_list:
+                cid = cached_list[0]["chapter_id"]
+                bookmarked_ids = {
+                    row[0]
+                    for row in db.query(Bookmark.question_id)
+                    .filter(Bookmark.user_id == user.id)
+                    .all()
+                }
+                completed_ids = {
+                    row[0]
+                    for row in db.query(StudentProgress.question_id)
+                    .filter(
+                        StudentProgress.user_id == user.id,
+                        StudentProgress.chapter_id == cid,
+                        StudentProgress.is_completed == True,  # noqa: E712
+                    )
+                    .all()
+                }
+            return [
+                QuestionOut(
+                    **{
+                        **item,
+                        "is_bookmarked": item["id"] in bookmarked_ids,
+                        "is_completed": item["id"] in completed_ids,
+                    }
+                )
+                for item in cached_list
+            ]
+
     ch = db.query(Chapter).filter(Chapter.unit_number == unit_number).first()
     if not ch:
         raise HTTPException(status_code=404, detail=f"Unit {unit_number} not found")
@@ -226,8 +281,18 @@ def get_chapter_questions(
 
     questions = query.order_by(Question.marks, Question.question_number).all()
 
-    bookmarked_ids: set[str] = set()
-    completed_ids: set[str] = set()
+    subj_map = {subj.id: subj} if subj else {}
+    chap_map = {ch.id: ch}
+
+    if is_default_query:
+        raw_dicts = [
+            _serialize_question(item, subj_map, chap_map, set(), set()).model_dump()
+            for item in questions
+        ]
+        cache_set(cache_key, raw_dicts)
+
+    bookmarked_ids = set()
+    completed_ids = set()
     if user:
         bookmarked_ids = {
             row[0]
@@ -246,8 +311,6 @@ def get_chapter_questions(
             .all()
         }
 
-    subj_map = {subj.id: subj} if subj else {}
-    chap_map = {ch.id: ch}
     return [
         _serialize_question(item, subj_map, chap_map, bookmarked_ids, completed_ids)
         for item in questions

@@ -22,8 +22,9 @@ import {
   X,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { getStaleCached, setCached } from '../lib/cache';
 import { useAuth } from '../contexts/AuthContext';
-import { SubjectWithChapters } from '../types';
+import { ChapterDetail, Question, SubjectWithChapters } from '../types';
 import { TopProgressBar } from './Skeletons';
 
 interface LayoutProps {
@@ -103,6 +104,21 @@ export function Layout({ children }: LayoutProps) {
 
   const toggleSubject = (slug: string) => {
     setExpandedSubjects((prev) => ({ ...prev, [slug]: !prev[slug] }));
+  };
+
+  const prefetchUnit = (unitNumber: number) => {
+    const chapKey = `chapter:${unitNumber}`;
+    const qKey = `chapter_qs:${unitNumber}`;
+    if (!getStaleCached(chapKey)?.isFresh) {
+      apiRequest<ChapterDetail>(`/api/chapters/${unitNumber}`)
+        .then((d) => setCached(chapKey, d))
+        .catch(() => {});
+    }
+    if (!getStaleCached(qKey)?.isFresh) {
+      apiRequest<Question[]>(`/api/chapters/${unitNumber}/questions`)
+        .then((d) => setCached(qKey, d))
+        .catch(() => {});
+    }
   };
 
   const handleGlobalSearchSubmit = (e: React.FormEvent) => {
@@ -202,6 +218,7 @@ export function Layout({ children }: LayoutProps) {
                       <NavLink
                         key={ch.id}
                         to={`/unit/${ch.unit_number}`}
+                        onMouseEnter={() => prefetchUnit(ch.unit_number)}
                         className={({ isActive }) =>
                           `flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors ${
                             isActive

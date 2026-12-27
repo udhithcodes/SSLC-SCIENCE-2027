@@ -7,14 +7,15 @@ import { ListPageSkeleton, TopProgressBar } from './components/Skeletons';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ChapterPage } from './pages/ChapterPage';
+import { SearchPage } from './pages/SearchPage';
+import { BookmarksPage } from './pages/BookmarksPage';
+import { ProgressPage } from './pages/ProgressPage';
+import { ExamSetupPage } from './pages/ExamSetupPage';
+import { ProfilePage } from './pages/ProfilePage';
 
-const SearchPage = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
-const BookmarksPage = lazy(() => import('./pages/BookmarksPage').then((m) => ({ default: m.BookmarksPage })));
-const ProgressPage = lazy(() => import('./pages/ProgressPage').then((m) => ({ default: m.ProgressPage })));
-const ExamSetupPage = lazy(() => import('./pages/ExamSetupPage').then((m) => ({ default: m.ExamSetupPage })));
+// Heavy/secondary routes stay lazy-loaded
 const ExamRunnerPage = lazy(() => import('./pages/ExamRunnerPage').then((m) => ({ default: m.ExamRunnerPage })));
 const ExamResultPage = lazy(() => import('./pages/ExamResultPage').then((m) => ({ default: m.ExamResultPage })));
-const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 
 function PageLoader() {

@@ -1,30 +1,55 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Bookmark } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { getStaleCached, invalidateCache, setCached } from '../lib/cache';
 import { Question, SubjectWithChapters } from '../types';
 import { QuestionCard } from '../components/QuestionCard';
 import { ListPageSkeleton } from '../components/Skeletons';
 
 export function BookmarksPage() {
-  const [subjects, setSubjects] = useState<SubjectWithChapters[]>([]);
-  const [questions, setQuestions] = useState<Question[]>([]);
+  const [subjects, setSubjects] = useState<SubjectWithChapters[]>(
+    () => getStaleCached<SubjectWithChapters[]>('subjects')?.data ?? [],
+  );
+  const [questions, setQuestions] = useState<Question[]>(
+    () => getStaleCached<Question[]>('bookmarks:')?.data ?? [],
+  );
   const [subjectId, setSubjectId] = useState('');
   const [chapterId, setChapterId] = useState('');
   const [marks, setMarks] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !getStaleCached<Question[]>('bookmarks:')?.data);
 
   useEffect(() => {
-    apiRequest<SubjectWithChapters[]>('/api/subjects').then(setSubjects).catch(() => {});
-  }, []);
+    if (subjects.length === 0) {
+      apiRequest<SubjectWithChapters[]>('/api/subjects')
+        .then((d) => {
+          setCached('subjects', d);
+          setSubjects(d);
+        })
+        .catch(() => {});
+    }
+  }, [subjects.length]);
 
   useEffect(() => {
-    setLoading(true);
     const params = new URLSearchParams();
     if (subjectId) params.set('subject_id', subjectId);
     if (chapterId) params.set('chapter_id', chapterId);
     if (marks) params.set('marks', marks);
+    const cacheKey = `bookmarks:${params.toString()}`;
+    const cached = getStaleCached<Question[]>(cacheKey);
+
+    if (cached?.data) {
+      setQuestions(cached.data);
+      setLoading(false);
+      if (cached.isFresh) return;
+    } else {
+      setLoading(true);
+    }
+
     apiRequest<Question[]>(`/api/bookmarks?${params.toString()}`)
-      .then(setQuestions)
+      .then((res) => {
+        setCached(cacheKey, res);
+        setQuestions(res);
+      })
       .catch(() => {})
       .finally(() => setLoading(false));
   }, [subjectId, chapterId, marks]);
@@ -38,6 +63,9 @@ export function BookmarksPage() {
     if (currentlyBookmarked) {
       await apiRequest(`/api/bookmarks/${questionId}`, { method: 'DELETE' });
       setQuestions((prev) => prev.filter((q) => q.id !== questionId));
+      invalidateCache('bookmarks');
+      invalidateCache('dashboard');
+      invalidateCache('chapter_qs:');
     }
   };
 
@@ -49,6 +77,9 @@ export function BookmarksPage() {
     setQuestions((prev) =>
       prev.map((q) => (q.id === questionId ? { ...q, is_completed: !currentlyCompleted } : q)),
     );
+    invalidateCache('dashboard');
+    invalidateCache('progress');
+    invalidateCache('chapter');
   };
 
   return (

@@ -166,7 +166,8 @@ def _sync_profile(db: Session, claims: dict, settings: Settings) -> Profile:
             profile.avatar_url = avatar_url
             changed = True
         now = utcnow()
-        if profile.last_active_at is None or (now - profile.last_active_at.replace(tzinfo=timezone.utc if profile.last_active_at.tzinfo is None else profile.last_active_at.tzinfo)).total_seconds() > 60:
+        # Update last_active_at at most once every 15 minutes to avoid DB write contention under high load
+        if profile.last_active_at is None or (now - profile.last_active_at.replace(tzinfo=timezone.utc if profile.last_active_at.tzinfo is None else profile.last_active_at.tzinfo)).total_seconds() > 900:
             profile.last_active_at = now
             changed = True
         if changed:

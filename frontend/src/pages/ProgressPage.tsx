@@ -2,18 +2,36 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BarChart3, CheckCircle2, Circle, Layers } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { getStaleCached, setCached } from '../lib/cache';
 import { ProgressSummary } from '../types';
 import { ListPageSkeleton } from '../components/Skeletons';
 
 export function ProgressPage() {
-  const [progress, setProgress] = useState<ProgressSummary | null>(null);
-  const [loading, setLoading] = useState(true);
+  const initial = getStaleCached<ProgressSummary>('progress');
+  const [progress, setProgress] = useState<ProgressSummary | null>(() => initial?.data ?? null);
+  const [loading, setLoading] = useState(() => !initial?.data);
 
   useEffect(() => {
+    let active = true;
+    const cached = getStaleCached<ProgressSummary>('progress');
+    if (cached?.data) {
+      setProgress(cached.data);
+      setLoading(false);
+      if (cached.isFresh) return;
+    }
     apiRequest<ProgressSummary>('/api/progress')
-      .then(setProgress)
+      .then((res) => {
+        if (!active) return;
+        setCached('progress', res);
+        setProgress(res);
+      })
       .catch(() => {})
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   if (loading) {

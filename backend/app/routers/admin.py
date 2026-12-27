@@ -10,6 +10,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy import desc, func
 from sqlalchemy.orm import Session, joinedload
 
+from ..core.cache import cache_invalidate
 from ..core.database import get_db
 from ..core.security import require_admin
 from ..models.tables import (
@@ -177,6 +178,7 @@ def admin_create_question(
     )
     db.commit()
     db.refresh(q)
+    cache_invalidate("curriculum:")
     return _serialize_question(q, {subj.id: subj}, {ch.id: ch}, set(), set())
 
 
@@ -233,6 +235,7 @@ def admin_update_question(
     q.updated_at = utcnow()
     db.commit()
     db.refresh(q)
+    cache_invalidate("curriculum:")
 
     subj_map = {s.id: s for s in db.query(Subject).all()}
     chap_map = {c.id: c for c in db.query(Chapter).all()}
@@ -264,6 +267,7 @@ def admin_approve_question(
     q.updated_at = utcnow()
     db.commit()
     db.refresh(q)
+    cache_invalidate("curriculum:")
     subj_map = {s.id: s for s in db.query(Subject).all()}
     chap_map = {c.id: c for c in db.query(Chapter).all()}
     return _serialize_question(q, subj_map, chap_map, set(), set())
@@ -280,6 +284,7 @@ def admin_delete_question(
         raise HTTPException(status_code=404, detail="Question not found")
     db.delete(q)
     db.commit()
+    cache_invalidate("curriculum:")
     return {"deleted": True, "id": question_id}
 
 
@@ -307,6 +312,7 @@ def admin_create_chapter(
     db.add(ch)
     db.commit()
     db.refresh(ch)
+    cache_invalidate("curriculum:")
     return ChapterDetailOut(
         id=ch.id,
         subject_id=ch.subject_id,
@@ -344,6 +350,7 @@ def admin_update_chapter(
     ch.updated_at = utcnow()
     db.commit()
     db.refresh(ch)
+    cache_invalidate("curriculum:")
     subj = db.get(Subject, ch.subject_id)
     return ChapterDetailOut(
         id=ch.id,
@@ -370,6 +377,7 @@ def admin_delete_chapter(
         raise HTTPException(status_code=404, detail="Chapter not found")
     db.delete(ch)
     db.commit()
+    cache_invalidate("curriculum:")
     return {"deleted": True, "id": chapter_id}
 
 

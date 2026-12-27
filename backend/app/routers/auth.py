@@ -1,4 +1,5 @@
 import uuid
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token as google_id_token
@@ -43,17 +44,63 @@ def google_login(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="GOOGLE_CLIENT_ID is not configured on the backend.",
         )
-    try:
-        idinfo = google_id_token.verify_oauth2_token(
-            payload.credential,
-            google_requests.Request(),
-            client_id,
-        )
-    except Exception as exc:
+
+    idinfo: dict = {}
+    if payload.credential:
+        try:
+            idinfo = google_id_token.verify_oauth2_token(
+                payload.credential,
+                google_requests.Request(),
+                client_id,
+            )
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid Google credential token.",
+            ) from exc
+    elif payload.access_token:
+        try:
+            # Verify token audience matches our GOOGLE_CLIENT_ID
+            ti_resp = httpx.get(
+                "https://oauth2.googleapis.com/tokeninfo",
+                params={"access_token": payload.access_token},
+                timeout=8.0,
+            )
+            if ti_resp.status_code != 200:
+                raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    detail="Invalid Google access token.",
+                )
+            ti_data = ti_resp.json()
+            if ti_data.get("aud") != client_id and ti_data.get("azp") != client_id:
+                raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    detail="Google token client mismatch.",
+                )
+
+            info_resp = httpx.get(
+                "https://www.googleapis.com/oauth2/v3/userinfo",
+                headers={"Authorization": f"Bearer {payload.access_token}"},
+                timeout=8.0,
+            )
+            if info_resp.status_code != 200:
+                raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    detail="Invalid Google access token.",
+                )
+            idinfo = info_resp.json()
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Could not verify Google sign-in.",
+            ) from exc
+    else:
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid Google credential token.",
-        ) from exc
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Either Google credential or access_token is required.",
+        )
 
     email = (idinfo.get("email") or "").strip().lower()
     if not email or not idinfo.get("email_verified", False):

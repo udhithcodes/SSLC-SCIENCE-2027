@@ -23,14 +23,25 @@ def _build_engine():
         url = re.sub(r"([?&])channel_binding=[^&]*&?", r"\1", url).rstrip("?&")
 
     is_sqlite = url.startswith("sqlite")
-    connect_args = {"check_same_thread": False} if is_sqlite else {}
-    engine = create_engine(
-        url,
-        connect_args=connect_args,
-        pool_pre_ping=not is_sqlite,
-        pool_recycle=300 if not is_sqlite else -1,
-        future=True,
-    )
+    if is_sqlite:
+        connect_args = {"check_same_thread": False}
+        engine = create_engine(
+            url,
+            connect_args=connect_args,
+            future=True,
+        )
+    else:
+        # Bounded serverless-safe pool sized for Neon PgBouncer (-pooler) under high concurrency
+        engine = create_engine(
+            url,
+            connect_args={"connect_timeout": 10},
+            pool_size=3,
+            max_overflow=5,
+            pool_timeout=15,
+            pool_pre_ping=True,
+            pool_recycle=240,
+            future=True,
+        )
     if is_sqlite:
         @event.listens_for(engine, "connect")
         def _set_sqlite_pragma(dbapi_connection, _connection_record):

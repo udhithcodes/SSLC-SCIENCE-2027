@@ -9,6 +9,7 @@ import {
   Send,
 } from 'lucide-react';
 import { apiRequest, resolveAssetUrl } from '../lib/api';
+import { invalidateCache } from '../lib/cache';
 import { ExamAttemptPublic } from '../types';
 import { ExamSkeleton } from '../components/Skeletons';
 
@@ -49,6 +50,8 @@ export function ExamRunnerPage() {
     setSubmitting(true);
     try {
       await apiRequest(`/api/exams/${attemptId}/submit`, { method: 'POST' });
+      invalidateCache('dashboard');
+      invalidateCache('exam_history');
       navigate(`/exam/${attemptId}/result`, { replace: true });
     } catch (err: any) {
       setError(err?.message || 'Submission failed.');
