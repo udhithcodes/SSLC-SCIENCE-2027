@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import {
   Bookmark,
   Check,
@@ -22,7 +22,7 @@ interface QuestionCardProps {
   showChapterBadge?: boolean;
 }
 
-export function QuestionCard({
+export const QuestionCard = memo(function QuestionCard({
   question,
   displayIndex,
   forceShowAnswer,
@@ -54,7 +54,7 @@ export function QuestionCard({
 
   return (
     <article
-      className={`rounded-xl border transition-colors ${
+      className={`question-card-perf rounded-xl border transition-colors ${
         question.is_completed
           ? 'border-[#B79E7E] bg-[#FFFAF5]'
           : 'border-[#E7DCCB] bg-[#FCF4EE]'
@@ -259,4 +259,4 @@ export function QuestionCard({
       )}
     </article>
   );
-}
+});

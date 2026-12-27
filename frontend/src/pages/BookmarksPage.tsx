@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Bookmark } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { getStaleCached, invalidateCache, setCached } from '../lib/cache';
@@ -59,28 +59,28 @@ export function BookmarksPage() {
     return subjects.find((s) => s.id === subjectId)?.chapters || [];
   }, [subjects, subjectId]);
 
-  const handleToggleBookmark = async (questionId: string, currentlyBookmarked: boolean) => {
+  const handleToggleBookmark = useCallback(async (questionId: string, currentlyBookmarked: boolean) => {
     if (currentlyBookmarked) {
-      await apiRequest(`/api/bookmarks/${questionId}`, { method: 'DELETE' });
       setQuestions((prev) => prev.filter((q) => q.id !== questionId));
       invalidateCache('bookmarks');
       invalidateCache('dashboard');
       invalidateCache('chapter_qs:');
+      apiRequest(`/api/bookmarks/${questionId}`, { method: 'DELETE' }).catch(() => {});
     }
-  };
+  }, []);
 
-  const handleToggleCompleted = async (questionId: string, currentlyCompleted: boolean) => {
-    await apiRequest(`/api/progress/${questionId}`, {
-      method: 'POST',
-      body: JSON.stringify({ is_completed: !currentlyCompleted }),
-    });
+  const handleToggleCompleted = useCallback(async (questionId: string, currentlyCompleted: boolean) => {
     setQuestions((prev) =>
       prev.map((q) => (q.id === questionId ? { ...q, is_completed: !currentlyCompleted } : q)),
     );
     invalidateCache('dashboard');
     invalidateCache('progress');
     invalidateCache('chapter');
-  };
+    apiRequest(`/api/progress/${questionId}`, {
+      method: 'POST',
+      body: JSON.stringify({ is_completed: !currentlyCompleted }),
+    }).catch(() => {});
+  }, []);
 
   return (
     <div className="space-y-5">

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Atom,
@@ -25,7 +25,6 @@ import { apiRequest } from '../lib/api';
 import { getStaleCached, setCached } from '../lib/cache';
 import { useAuth } from '../contexts/AuthContext';
 import { ChapterDetail, Question, SubjectWithChapters } from '../types';
-import { TopProgressBar } from './Skeletons';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -61,13 +60,7 @@ export function Layout({ children }: LayoutProps) {
   const [sidebarCollapsedDesktop, setSidebarCollapsedDesktop] = useState(false);
   const [chapterFilter, setChapterFilter] = useState('');
   const [globalSearch, setGlobalSearch] = useState('');
-  const [routeTransitioning, setRouteTransitioning] = useState(false);
-
-  useEffect(() => {
-    setRouteTransitioning(true);
-    const t = setTimeout(() => setRouteTransitioning(false), 380);
-    return () => clearTimeout(t);
-  }, [location.pathname]);
+  const prefetchTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     apiRequest<SubjectWithChapters[]>('/api/subjects')
@@ -107,17 +100,29 @@ export function Layout({ children }: LayoutProps) {
   };
 
   const prefetchUnit = (unitNumber: number) => {
-    const chapKey = `chapter:${unitNumber}`;
-    const qKey = `chapter_qs:${unitNumber}`;
-    if (!getStaleCached(chapKey)?.isFresh) {
-      apiRequest<ChapterDetail>(`/api/chapters/${unitNumber}`)
-        .then((d) => setCached(chapKey, d))
-        .catch(() => {});
+    if (prefetchTimerRef.current) {
+      window.clearTimeout(prefetchTimerRef.current);
     }
-    if (!getStaleCached(qKey)?.isFresh) {
-      apiRequest<Question[]>(`/api/chapters/${unitNumber}/questions`)
-        .then((d) => setCached(qKey, d))
-        .catch(() => {});
+    prefetchTimerRef.current = window.setTimeout(() => {
+      const chapKey = `chapter:${unitNumber}`;
+      const qKey = `chapter_qs:${unitNumber}`;
+      if (!getStaleCached(chapKey)?.isFresh) {
+        apiRequest<ChapterDetail>(`/api/chapters/${unitNumber}`)
+          .then((d) => setCached(chapKey, d))
+          .catch(() => {});
+      }
+      if (!getStaleCached(qKey)?.isFresh) {
+        apiRequest<Question[]>(`/api/chapters/${unitNumber}/questions`)
+          .then((d) => setCached(qKey, d))
+          .catch(() => {});
+      }
+    }, 120);
+  };
+
+  const cancelPrefetch = () => {
+    if (prefetchTimerRef.current) {
+      window.clearTimeout(prefetchTimerRef.current);
+      prefetchTimerRef.current = null;
     }
   };
 
@@ -219,6 +224,7 @@ export function Layout({ children }: LayoutProps) {
                         key={ch.id}
                         to={`/unit/${ch.unit_number}`}
                         onMouseEnter={() => prefetchUnit(ch.unit_number)}
+                        onMouseLeave={cancelPrefetch}
                         className={({ isActive }) =>
                           `flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors ${
                             isActive
@@ -306,7 +312,6 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen bg-[#F0EADA] text-[#302424]">
-      <TopProgressBar active={routeTransitioning} />
       {/* Fixed Desktop Sidebar */}
       {!sidebarCollapsedDesktop && (
         <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 lg:block">
@@ -327,12 +332,12 @@ export function Layout({ children }: LayoutProps) {
 
       {/* Main Content Area */}
       <div
-        className={`flex min-h-screen flex-col transition-all duration-200 ${
+        className={`flex min-h-screen flex-col transition-[padding] duration-150 ${
           sidebarCollapsedDesktop ? 'lg:pl-0' : 'lg:pl-72'
         }`}
       >
-        {/* Sticky Top Header */}
-        <header className="sticky top-0 z-20 border-b border-[#E7DCCB] bg-[#FCF4EE]/95 backdrop-blur">
+        {/* Sticky Top Header (solid background avoids backdrop-blur scroll jank) */}
+        <header className="sticky top-0 z-20 border-b border-[#E7DCCB] bg-[#FCF4EE]">
           <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
             <div className="flex items-center gap-2 shrink-0">
               <button

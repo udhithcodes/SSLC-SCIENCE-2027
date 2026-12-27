@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   BookOpen,
@@ -22,6 +22,8 @@ const MARK_TABS: Array<{ marks: 1 | 2 | 4 | 7; label: string }> = [
   { marks: 7, label: '7-Mark' },
 ];
 
+const PAGE_BATCH = 20;
+
 export function ChapterPage() {
   const { unitNumber } = useParams<{ unitNumber: string }>();
   const unitNum = Number(unitNumber || 1);
@@ -38,8 +40,10 @@ export function ChapterPage() {
   const [sourceFilter, setSourceFilter] = useState<string>('ALL');
   const [globalShowAnswers, setGlobalShowAnswers] = useState<boolean | undefined>(undefined);
   const [showNotes, setShowNotes] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_BATCH);
   const [loading, setLoading] = useState(() => !(cachedChap?.data && cachedQs?.data));
   const [error, setError] = useState('');
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -100,47 +104,91 @@ export function ChapterPage() {
     };
   }, [unitNum]);
 
-  const handleToggleBookmark = async (questionId: string, currentlyBookmarked: boolean) => {
-    if (currentlyBookmarked) {
-      await apiRequest(`/api/bookmarks/${questionId}`, { method: 'DELETE' });
-    } else {
-      await apiRequest(`/api/bookmarks/${questionId}`, { method: 'POST', body: JSON.stringify({ notes: '' }) });
-    }
-    setQuestions((prev) => {
-      const updated = prev.map((q) =>
-        q.id === questionId ? { ...q, is_bookmarked: !currentlyBookmarked } : q,
-      );
-      setCached(`chapter_qs:${unitNum}`, updated);
-      return updated;
-    });
-    invalidateCache('dashboard');
-    invalidateCache('bookmarks');
-  };
+  const handleToggleBookmark = useCallback(
+    async (questionId: string, currentlyBookmarked: boolean) => {
+      // Optimistic instant update
+      setQuestions((prev) => {
+        const updated = prev.map((q) =>
+          q.id === questionId ? { ...q, is_bookmarked: !currentlyBookmarked } : q,
+        );
+        setCached(`chapter_qs:${unitNum}`, updated);
+        return updated;
+      });
+      invalidateCache('dashboard');
+      invalidateCache('bookmarks');
 
-  const handleToggleCompleted = async (questionId: string, currentlyCompleted: boolean) => {
-    await apiRequest(`/api/progress/${questionId}`, {
-      method: 'POST',
-      body: JSON.stringify({ is_completed: !currentlyCompleted }),
-    });
-    setQuestions((prev) => {
-      const updated = prev.map((q) =>
-        q.id === questionId ? { ...q, is_completed: !currentlyCompleted } : q,
-      );
-      setCached(`chapter_qs:${unitNum}`, updated);
-      return updated;
-    });
-    setChapter((prev) => {
-      if (!prev) return prev;
-      const updated = {
-        ...prev,
-        completed_count: prev.completed_count + (currentlyCompleted ? -1 : 1),
-      };
-      setCached(`chapter:${unitNum}`, updated);
-      return updated;
-    });
-    invalidateCache('dashboard');
-    invalidateCache('progress');
-  };
+      try {
+        if (currentlyBookmarked) {
+          await apiRequest(`/api/bookmarks/${questionId}`, { method: 'DELETE' });
+        } else {
+          await apiRequest(`/api/bookmarks/${questionId}`, {
+            method: 'POST',
+            body: JSON.stringify({ notes: '' }),
+          });
+        }
+      } catch {
+        // Revert on failure
+        setQuestions((prev) => {
+          const reverted = prev.map((q) =>
+            q.id === questionId ? { ...q, is_bookmarked: currentlyBookmarked } : q,
+          );
+          setCached(`chapter_qs:${unitNum}`, reverted);
+          return reverted;
+        });
+      }
+    },
+    [unitNum],
+  );
+
+  const handleToggleCompleted = useCallback(
+    async (questionId: string, currentlyCompleted: boolean) => {
+      // Optimistic instant update
+      setQuestions((prev) => {
+        const updated = prev.map((q) =>
+          q.id === questionId ? { ...q, is_completed: !currentlyCompleted } : q,
+        );
+        setCached(`chapter_qs:${unitNum}`, updated);
+        return updated;
+      });
+      setChapter((prev) => {
+        if (!prev) return prev;
+        const updated = {
+          ...prev,
+          completed_count: Math.max(0, prev.completed_count + (currentlyCompleted ? -1 : 1)),
+        };
+        setCached(`chapter:${unitNum}`, updated);
+        return updated;
+      });
+      invalidateCache('dashboard');
+      invalidateCache('progress');
+
+      try {
+        await apiRequest(`/api/progress/${questionId}`, {
+          method: 'POST',
+          body: JSON.stringify({ is_completed: !currentlyCompleted }),
+        });
+      } catch {
+        // Revert on failure
+        setQuestions((prev) => {
+          const reverted = prev.map((q) =>
+            q.id === questionId ? { ...q, is_completed: currentlyCompleted } : q,
+          );
+          setCached(`chapter_qs:${unitNum}`, reverted);
+          return reverted;
+        });
+        setChapter((prev) => {
+          if (!prev) return prev;
+          const reverted = {
+            ...prev,
+            completed_count: Math.max(0, prev.completed_count + (currentlyCompleted ? 1 : -1)),
+          };
+          setCached(`chapter:${unitNum}`, reverted);
+          return reverted;
+        });
+      }
+    },
+    [unitNum],
+  );
 
   const filteredQuestions = useMemo(() => {
     const qLower = searchTerm.trim().toLowerCase();
@@ -162,6 +210,30 @@ export function ChapterPage() {
     questions.filter((q) => q.marks === activeMarks).forEach((q) => groups.add(q.source_group));
     return Array.from(groups);
   }, [questions, activeMarks]);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_BATCH);
+  }, [unitNum, activeMarks, sourceFilter, searchTerm]);
+
+  const visibleQuestions = useMemo(
+    () => filteredQuestions.slice(0, visibleCount),
+    [filteredQuestions, visibleCount],
+  );
+  const hasMore = visibleCount < filteredQuestions.length;
+
+  useEffect(() => {
+    if (!hasMore || !loadMoreRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((v) => v + PAGE_BATCH);
+        }
+      },
+      { rootMargin: '300px' },
+    );
+    observer.observe(loadMoreRef.current);
+    return () => observer.disconnect();
+  }, [hasMore]);
 
   if (loading) {
     return <ChapterSkeleton />;
@@ -388,7 +460,7 @@ export function ChapterPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {filteredQuestions.map((q, idx) => (
+          {visibleQuestions.map((q, idx) => (
             <QuestionCard
               key={q.id}
               question={q}
@@ -398,6 +470,24 @@ export function ChapterPage() {
               onToggleCompleted={handleToggleCompleted}
             />
           ))}
+          {hasMore && (
+            <div ref={loadMoreRef} className="flex items-center justify-center gap-3 py-4">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((v) => v + PAGE_BATCH)}
+                className="rounded-xl border border-[#B79E7E] bg-[#FFFAF5] px-4 py-2 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB]"
+              >
+                Load More ({filteredQuestions.length - visibleQuestions.length} remaining)
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleCount(filteredQuestions.length)}
+                className="rounded-xl bg-[#302424] px-4 py-2 text-xs font-semibold text-[#FCF4EE] hover:bg-[#433333]"
+              >
+                Show All ({filteredQuestions.length})
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

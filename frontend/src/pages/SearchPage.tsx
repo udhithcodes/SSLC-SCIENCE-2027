@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, Search } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { invalidateCache } from '../lib/cache';
 import { SearchResults } from '../types';
 import { QuestionCard } from '../components/QuestionCard';
 import { ListPageSkeleton } from '../components/Skeletons';
@@ -36,12 +37,7 @@ export function SearchPage() {
     setSearchParams({ q: queryInput.trim() });
   };
 
-  const handleToggleBookmark = async (questionId: string, currentlyBookmarked: boolean) => {
-    if (currentlyBookmarked) {
-      await apiRequest(`/api/bookmarks/${questionId}`, { method: 'DELETE' });
-    } else {
-      await apiRequest(`/api/bookmarks/${questionId}`, { method: 'POST', body: JSON.stringify({ notes: '' }) });
-    }
+  const handleToggleBookmark = useCallback(async (questionId: string, currentlyBookmarked: boolean) => {
     setResults((prev) =>
       prev
         ? {
@@ -52,13 +48,17 @@ export function SearchPage() {
           }
         : prev,
     );
-  };
+    invalidateCache('dashboard');
+    invalidateCache('bookmarks');
+    invalidateCache('chapter_qs:');
+    if (currentlyBookmarked) {
+      apiRequest(`/api/bookmarks/${questionId}`, { method: 'DELETE' }).catch(() => {});
+    } else {
+      apiRequest(`/api/bookmarks/${questionId}`, { method: 'POST', body: JSON.stringify({ notes: '' }) }).catch(() => {});
+    }
+  }, []);
 
-  const handleToggleCompleted = async (questionId: string, currentlyCompleted: boolean) => {
-    await apiRequest(`/api/progress/${questionId}`, {
-      method: 'POST',
-      body: JSON.stringify({ is_completed: !currentlyCompleted }),
-    });
+  const handleToggleCompleted = useCallback(async (questionId: string, currentlyCompleted: boolean) => {
     setResults((prev) =>
       prev
         ? {
@@ -69,7 +69,14 @@ export function SearchPage() {
           }
         : prev,
     );
-  };
+    invalidateCache('dashboard');
+    invalidateCache('progress');
+    invalidateCache('chapter');
+    apiRequest(`/api/progress/${questionId}`, {
+      method: 'POST',
+      body: JSON.stringify({ is_completed: !currentlyCompleted }),
+    }).catch(() => {});
+  }, []);
 
   return (
     <div className="space-y-6">

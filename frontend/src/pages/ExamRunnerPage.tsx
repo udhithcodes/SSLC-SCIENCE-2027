@@ -13,13 +13,59 @@ import { invalidateCache } from '../lib/cache';
 import { ExamAttemptPublic } from '../types';
 import { ExamSkeleton } from '../components/Skeletons';
 
+function ExamTimer({
+  initialSeconds,
+  active,
+  onExpire,
+}: {
+  initialSeconds: number;
+  active: boolean;
+  onExpire: () => void;
+}) {
+  const [secsLeft, setSecsLeft] = useState(initialSeconds);
+
+  useEffect(() => {
+    setSecsLeft(initialSeconds);
+  }, [initialSeconds]);
+
+  useEffect(() => {
+    if (!active) return;
+    const timer = setInterval(() => {
+      setSecsLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          onExpire();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [active, onExpire]);
+
+  const mins = Math.floor(secsLeft / 60);
+  const secs = secsLeft % 60;
+  const formattedTime = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+  return (
+    <div
+      className={`flex items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-sm font-bold ${
+        secsLeft < 120 ? 'bg-red-100 text-red-900' : 'bg-[#302424] text-[#FCF4EE]'
+      }`}
+    >
+      <Clock className="h-4 w-4" />
+      <span>{formattedTime}</span>
+    </div>
+  );
+}
+
 export function ExamRunnerPage() {
   const { attemptId } = useParams<{ attemptId: string }>();
   const navigate = useNavigate();
 
   const [attempt, setAttempt] = useState<ExamAttemptPublic | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [remainingSeconds, setRemainingSeconds] = useState(0);
+  const [initialRemainingSeconds, setInitialRemainingSeconds] = useState(0);
   const [answers, setAnswers] = useState<Record<string, { selected_option?: string; text_answer?: string }>>({});
   const [markedForReview, setMarkedForReview] = useState<string[]>([]);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
@@ -37,7 +83,7 @@ export function ExamRunnerPage() {
         }
         setAttempt(data);
         setCurrentIndex(data.current_question_index || 0);
-        setRemainingSeconds(data.remaining_seconds);
+        setInitialRemainingSeconds(data.remaining_seconds);
         setAnswers(data.answers || {});
         setMarkedForReview(data.marked_for_review || []);
       })
@@ -58,22 +104,6 @@ export function ExamRunnerPage() {
       setSubmitting(false);
     }
   }, [attemptId, navigate, submitting]);
-
-  // Countdown timer synced to server remaining_seconds
-  useEffect(() => {
-    if (!attempt || attempt.status !== 'in_progress') return;
-    const timer = setInterval(() => {
-      setRemainingSeconds((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          handleSubmitExam();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [attempt, handleSubmitExam]);
 
   const persistAnswer = async (
     questionId: string,
@@ -107,10 +137,6 @@ export function ExamRunnerPage() {
 
   const currentAns = answers[currentQ.question_id] || {};
   const isMarked = markedForReview.includes(currentQ.question_id);
-
-  const mins = Math.floor(remainingSeconds / 60);
-  const secs = remainingSeconds % 60;
-  const formattedTime = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
   const handleSelectOption = (label: string) => {
     const next = { ...answers, [currentQ.question_id]: { ...currentAns, selected_option: label } };
@@ -158,16 +184,11 @@ export function ExamRunnerPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <div
-            className={`flex items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-sm font-bold ${
-              remainingSeconds < 120
-                ? 'bg-red-100 text-red-900'
-                : 'bg-[#302424] text-[#FCF4EE]'
-            }`}
-          >
-            <Clock className="h-4 w-4" />
-            <span>{formattedTime}</span>
-          </div>
+          <ExamTimer
+            initialSeconds={initialRemainingSeconds}
+            active={attempt.status === 'in_progress'}
+            onExpire={handleSubmitExam}
+          />
 
           <button
             type="button"

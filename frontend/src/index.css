@@ -84,3 +84,8 @@ h1, h2, h3, h4, h5, h6 {
 .animate-fade-in {
   animation: fade-in 0.25s ease-out both;
 }
+
+.question-card-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 
 interface RichContentProps {
   text: string;
@@ -9,7 +9,7 @@ interface RichContentProps {
  * Renders structured science answers: paragraphs, bullet lists, numbered lists,
  * and Markdown tables while preserving equations and terminology.
  */
-export function RichContent({ text, className = '' }: RichContentProps) {
+export const RichContent = memo(function RichContent({ text, className = '' }: RichContentProps) {
   if (!text || !text.trim()) {
     return <p className="text-sm italic text-[#AC9F92]">No content available.</p>;
   }
@@ -119,4 +119,4 @@ export function RichContent({ text, className = '' }: RichContentProps) {
   }
 
   return <div className={className}>{blocks}</div>;
-}
+});
