@@ -56,12 +56,13 @@ export function Layout({ children }: LayoutProps) {
     biology: true,
     'computer-science': true,
   });
-  const [expandedUnits, setExpandedUnits] = useState<Record<number, boolean>>({ 1: true });
+  const [expandedUnits, setExpandedUnits] = useState<Record<number, boolean>>({});
   const [sidebarOpenMobile, setSidebarOpenMobile] = useState(false);
   const [sidebarCollapsedDesktop, setSidebarCollapsedDesktop] = useState(false);
   const [chapterFilter, setChapterFilter] = useState('');
   const [globalSearch, setGlobalSearch] = useState('');
   const prefetchTimerRef = useRef<number | null>(null);
+  const lastUnitInPathRef = useRef<number | null>(null);
 
   useEffect(() => {
     apiRequest<SubjectWithChapters[]>('/api/subjects')
@@ -81,7 +82,12 @@ export function Layout({ children }: LayoutProps) {
     const m = location.pathname.match(/^\/unit\/(\d+)/);
     if (m) {
       const u = Number(m[1]);
-      setExpandedUnits((prev) => (prev[u] ? prev : { ...prev, [u]: true }));
+      if (lastUnitInPathRef.current !== u) {
+        lastUnitInPathRef.current = u;
+        setExpandedUnits((prev) => ({ ...prev, [u]: true }));
+      }
+    } else {
+      lastUnitInPathRef.current = null;
     }
   }, [location.pathname]);
 
@@ -246,43 +252,60 @@ export function Layout({ children }: LayoutProps) {
                           )
                         : ch.sections || [];
 
+                      const isActiveUnitPage = location.pathname === `/unit/${ch.unit_number}`;
+                      const isUnitHighlighted =
+                        isActiveUnitPage || location.pathname.startsWith(`/unit/${ch.unit_number}/section/`);
+
                       return (
                         <div key={ch.id} className="space-y-0.5">
-                          <div className="flex items-center gap-0.5">
+                          <div
+                            onMouseEnter={() => prefetchUnit(ch.unit_number)}
+                            onMouseLeave={cancelPrefetch}
+                            className={`flex items-center justify-between rounded-md transition-colors ${
+                              isActiveUnitPage
+                                ? 'bg-[#302424] font-semibold text-[#FCF4EE]'
+                                : isUnitHighlighted
+                                  ? 'bg-[#E7DCCB] font-semibold text-[#302424]'
+                                  : 'text-[#433333] hover:bg-[#E7DCCB]/70'
+                            }`}
+                          >
+                            <NavLink
+                              to={`/unit/${ch.unit_number}`}
+                              end
+                              onClick={(e) => {
+                                if (isActiveUnitPage) {
+                                  e.preventDefault();
+                                  toggleUnit(ch.unit_number);
+                                } else {
+                                  setExpandedUnits((prev) => ({ ...prev, [ch.unit_number]: true }));
+                                }
+                              }}
+                              className="min-w-0 flex-1 truncate px-2.5 py-1.5 text-xs"
+                            >
+                              Unit {ch.unit_number} – {ch.title}
+                            </NavLink>
                             {hasSections && (
                               <button
                                 type="button"
                                 aria-label={`Toggle Unit ${ch.unit_number} sections`}
-                                onClick={() => toggleUnit(ch.unit_number)}
-                                className="rounded p-1 text-[#AC9F92] hover:bg-[#E7DCCB]/70 hover:text-[#302424]"
+                                aria-expanded={isUnitExpanded}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleUnit(ch.unit_number);
+                                }}
+                                className={`mr-1 shrink-0 rounded p-1 transition-colors ${
+                                  isActiveUnitPage
+                                    ? 'text-[#FCF4EE]/80 hover:bg-[#433333] hover:text-[#FCF4EE]'
+                                    : 'text-[#AC9F92] hover:bg-[#E7DCCB] hover:text-[#302424]'
+                                }`}
                               >
                                 {isUnitExpanded ? (
-                                  <ChevronDown className="h-3 w-3" />
+                                  <ChevronDown className="h-3.5 w-3.5" />
                                 ) : (
-                                  <ChevronRight className="h-3 w-3" />
+                                  <ChevronRight className="h-3.5 w-3.5" />
                                 )}
                               </button>
                             )}
-                            <NavLink
-                              to={`/unit/${ch.unit_number}`}
-                              end
-                              onMouseEnter={() => prefetchUnit(ch.unit_number)}
-                              onMouseLeave={cancelPrefetch}
-                              onClick={() =>
-                                setExpandedUnits((prev) => ({ ...prev, [ch.unit_number]: true }))
-                              }
-                              className={({ isActive }) =>
-                                `flex flex-1 items-center justify-between rounded-md px-2 py-1.5 text-xs transition-colors min-w-0 ${
-                                  isActive
-                                    ? 'bg-[#302424] font-semibold text-[#FCF4EE]'
-                                    : 'text-[#433333] hover:bg-[#E7DCCB]/70'
-                                }`
-                              }
-                            >
-                              <span className="truncate">
-                                Unit {ch.unit_number} – {ch.title}
-                              </span>
-                            </NavLink>
                           </div>
 
                           {hasSections && isUnitExpanded && (
