@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { BugDropIntegration } from './components/BugDropWidget';
 import { Layout } from './components/Layout';
 import { BrandLoader } from './components/BrandLoader';
 import { ListPageSkeleton, TopProgressBar } from './components/Skeletons';
@@ -58,101 +59,103 @@ function ProtectedRoute({
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/onboarding" element={<OnboardingPage />} />
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <DashboardPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/unit/:unitNumber"
-            element={
-              <ProtectedRoute>
-                <ChapterPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/search"
-            element={
-              <ProtectedRoute>
-                <SearchPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/bookmarks"
-            element={
-              <ProtectedRoute>
-                <BookmarksPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/progress"
-            element={
-              <ProtectedRoute>
-                <ProgressPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/practice"
-            element={
-              <ProtectedRoute>
-                <ExamSetupPage defaultMode="practice" />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/exams"
-            element={
-              <ProtectedRoute>
-                <ExamSetupPage defaultMode="exam" />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/exam/:attemptId"
-            element={
-              <ProtectedRoute>
-                <ExamRunnerPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/exam/:attemptId/result"
-            element={
-              <ProtectedRoute>
-                <ExamResultPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/profile"
-            element={
-              <ProtectedRoute>
-                <ProfilePage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute requireAdmin>
-                <AdminPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
-        </Routes>
-      </BrowserRouter>
+      <BugDropIntegration>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/onboarding" element={<OnboardingPage />} />
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/unit/:unitNumber"
+              element={
+                <ProtectedRoute>
+                  <ChapterPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/search"
+              element={
+                <ProtectedRoute>
+                  <SearchPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/bookmarks"
+              element={
+                <ProtectedRoute>
+                  <BookmarksPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/progress"
+              element={
+                <ProtectedRoute>
+                  <ProgressPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/practice"
+              element={
+                <ProtectedRoute>
+                  <ExamSetupPage defaultMode="practice" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/exams"
+              element={
+                <ProtectedRoute>
+                  <ExamSetupPage defaultMode="exam" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/exam/:attemptId"
+              element={
+                <ProtectedRoute>
+                  <ExamRunnerPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/exam/:attemptId/result"
+              element={
+                <ProtectedRoute>
+                  <ExamResultPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <ProfilePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute requireAdmin>
+                  <AdminPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </BugDropIntegration>
     </AuthProvider>
   );
 }

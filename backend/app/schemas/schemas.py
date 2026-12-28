@@ -532,3 +532,37 @@ class PdfUploadOut(BaseModel):
     pending_count: int
     error_message: str = ""
     created_at: datetime
+
+
+class BugDropSubmitOut(BaseModel):
+    id: str
+    status: str = "created"
+
+
+class BugReportOut(BaseModel):
+    id: str
+    reference_code: str
+    project_key: str
+    reporter_user_id: Optional[str] = None
+    reporter_name: str
+    reporter_email: str
+    title: str
+    description: str
+    category: str
+    severity: str
+    status: str
+    page_url: str
+    environment_json: Dict[str, Any] = Field(default_factory=dict)
+    console_errors_json: List[Dict[str, Any]] = Field(default_factory=list)
+    network_errors_json: List[Dict[str, Any]] = Field(default_factory=list)
+    breadcrumbs_json: List[Dict[str, Any]] = Field(default_factory=list)
+    screenshots_json: List[Dict[str, Any]] = Field(default_factory=list)
+    metadata_json: Dict[str, Any] = Field(default_factory=dict)
+    admin_note: str = ""
+    created_at: datetime
+    updated_at: datetime
+
+
+class AdminBugReportUpdateIn(BaseModel):
+    status: Optional[str] = Field(default=None, pattern="^(open|in_progress|resolved|closed)$")
+    admin_note: Optional[str] = None

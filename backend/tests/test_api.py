@@ -347,3 +347,71 @@ def test_student_onboarding_and_schools_flow():
         client.delete(f"/api/admin/schools/{req_school['id']}", headers=adm_headers)
         client.delete(f"/api/admin/departments/{bio_dept_id}", headers=adm_headers)
 
+
+def test_bugdrop_report_flow():
+    import json
+
+    with TestClient(app) as client:
+        stu_res = client.post(
+            "/api/auth/dev-login",
+            json={"email": "bugdrop_student@sslc.local", "full_name": "Bug Tester", "role": "student"},
+        )
+        assert stu_res.status_code == 200
+        stu_headers = {"Authorization": f"Bearer {stu_res.json()['access_token']}"}
+
+        adm_res = client.post(
+            "/api/auth/dev-login",
+            json={"email": "bugdrop_admin@sslc.local", "full_name": "Bug Admin", "role": "admin"},
+        )
+        assert adm_res.status_code == 200
+        adm_headers = {"Authorization": f"Bearer {adm_res.json()['access_token']}"}
+
+        # 1. Multipart BugDrop submission matching @bugdrop-js/core client
+        payload = {
+            "projectKey": "sslc-science-2027",
+            "title": "Unit 5 diagram zoom cut off",
+            "description": "Diagram overflows on mobile viewport.",
+            "category": "ui",
+            "severity": "medium",
+            "reporter": {"name": "Bug Tester", "email": "bugdrop_student@sslc.local"},
+            "environment": {"url": "http://localhost:5173/unit/5", "userAgent": "pytest", "viewport": {"width": 390, "height": 844}},
+            "consoleErrors": [{"level": "error", "message": "Sample console error"}],
+            "networkErrors": [],
+            "breadcrumbs": [{"type": "navigation", "message": "/unit/5"}],
+            "metadata": {"role": "student"},
+        }
+        rep_res = client.post(
+            "/api/bugdrop/v1/reports",
+            data={"payload": json.dumps(payload)},
+            files={"screenshots": ("shot.webp", b"fake-webp-bytes", "image/webp")},
+            headers=stu_headers,
+        )
+        assert rep_res.status_code == 201
+        rep_data = rep_res.json()
+        assert rep_data["status"] == "created"
+        assert rep_data["id"].startswith("bd-")
+
+        # 2. Student cannot access admin bug-reports list
+        assert client.get("/api/admin/bug-reports", headers=stu_headers).status_code == 403
+
+        # 3. Admin views, updates status, and cleans up report
+        list_res = client.get("/api/admin/bug-reports", headers=adm_headers)
+        assert list_res.status_code == 200
+        matching = [r for r in list_res.json() if r["reference_code"] == rep_data["id"]]
+        assert len(matching) == 1
+        report_id = matching[0]["id"]
+        assert len(matching[0]["screenshots_json"]) == 1
+        assert matching[0]["console_errors_json"][0]["message"] == "Sample console error"
+
+        upd_res = client.patch(
+            f"/api/admin/bug-reports/{report_id}",
+            json={"status": "resolved", "admin_note": "Fixed CSS max-width"},
+            headers=adm_headers,
+        )
+        assert upd_res.status_code == 200
+        assert upd_res.json()["status"] == "resolved"
+
+        del_res = client.delete(f"/api/admin/bug-reports/{report_id}", headers=adm_headers)
+        assert del_res.status_code == 200
+
+

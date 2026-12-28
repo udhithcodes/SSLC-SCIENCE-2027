@@ -314,3 +314,36 @@ class StudentResult(Base):
     percentage: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     breakdown_json: Mapped[Dict[str, Any]] = mapped_column(JsonType, default=dict, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+
+class BugReport(Base):
+    __tablename__ = "bug_reports"
+    __table_args__ = (
+        CheckConstraint("category IN ('bug', 'ui', 'performance', 'feature', 'other')", name="ck_bug_reports_category"),
+        CheckConstraint("severity IN ('low', 'medium', 'high', 'critical')", name="ck_bug_reports_severity"),
+        CheckConstraint("status IN ('open', 'in_progress', 'resolved', 'closed')", name="ck_bug_reports_status"),
+    )
+
+    id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True, default=new_uuid)
+    reference_code: Mapped[str] = mapped_column(String(24), unique=True, nullable=False, index=True)
+    project_key: Mapped[str] = mapped_column(String(120), default="sslc-science-2027", nullable=False, index=True)
+    reporter_user_id: Mapped[Optional[str]] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("profiles.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    reporter_name: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    reporter_email: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    category: Mapped[str] = mapped_column(String(32), default="bug", nullable=False)
+    severity: Mapped[str] = mapped_column(String(24), default="medium", nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="open", nullable=False, index=True)
+    page_url: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    environment_json: Mapped[Dict[str, Any]] = mapped_column(JsonType, default=dict, nullable=False)
+    console_errors_json: Mapped[List[Dict[str, Any]]] = mapped_column(JsonType, default=list, nullable=False)
+    network_errors_json: Mapped[List[Dict[str, Any]]] = mapped_column(JsonType, default=list, nullable=False)
+    breadcrumbs_json: Mapped[List[Dict[str, Any]]] = mapped_column(JsonType, default=list, nullable=False)
+    screenshots_json: Mapped[List[Dict[str, Any]]] = mapped_column(JsonType, default=list, nullable=False)
+    metadata_json: Mapped[Dict[str, Any]] = mapped_column(JsonType, default=dict, nullable=False)
+    admin_note: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)

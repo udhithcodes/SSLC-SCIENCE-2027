@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Bug,
   Building2,
   CheckCircle2,
   Download,
@@ -13,6 +14,7 @@ import { apiRequest } from '../lib/api';
 import {
   AdminAnalytics,
   AdminStudentRow,
+  BugReportRecord,
   DepartmentRecord,
   PdfUploadRecord,
   Question,
@@ -20,7 +22,7 @@ import {
   SubjectWithChapters,
 } from '../types';
 
-type AdminTab = 'questions' | 'pdf' | 'chapters' | 'schools' | 'students';
+type AdminTab = 'questions' | 'pdf' | 'chapters' | 'schools' | 'bugs' | 'students';
 
 export function AdminPage() {
   const [tab, setTab] = useState<AdminTab>('questions');
@@ -73,6 +75,11 @@ export function AdminPage() {
   const [newDeptName, setNewDeptName] = useState('');
   const [newDeptLevel, setNewDeptLevel] = useState('SSLC / Class 10 & Higher Secondary');
 
+  // BugDrop Bug Reports
+  const [bugReports, setBugReports] = useState<BugReportRecord[]>([]);
+  const [bugStatusFilter, setBugStatusFilter] = useState('');
+  const [previewShot, setPreviewShot] = useState<string | null>(null);
+
   const loadOverview = async () => {
     const [an, subj] = await Promise.all([
       apiRequest<AdminAnalytics>('/api/admin/analytics'),
@@ -107,6 +114,13 @@ export function AdminPage() {
     setDepartments(dpList);
   };
 
+  const loadBugReports = async () => {
+    const params = new URLSearchParams();
+    if (bugStatusFilter) params.set('status', bugStatusFilter);
+    const list = await apiRequest<BugReportRecord[]>(`/api/admin/bug-reports?${params.toString()}`);
+    setBugReports(list);
+  };
+
   useEffect(() => {
     loadOverview().catch(() => {});
   }, []);
@@ -115,6 +129,7 @@ export function AdminPage() {
     if (tab === 'questions') loadQuestions().catch(() => {});
     if (tab === 'pdf') apiRequest<PdfUploadRecord[]>('/api/admin/pdf-uploads').then(setUploads).catch(() => {});
     if (tab === 'schools') loadSchoolsAndDepartments().catch(() => {});
+    if (tab === 'bugs') loadBugReports().catch(() => {});
     if (tab === 'students') {
       Promise.all([
         apiRequest<AdminStudentRow[]>('/api/admin/students'),
@@ -319,6 +334,22 @@ export function AdminPage() {
     await loadSchoolsAndDepartments();
   };
 
+  const handleUpdateBugStatus = async (
+    reportId: string,
+    statusVal: 'open' | 'in_progress' | 'resolved' | 'closed',
+  ) => {
+    await apiRequest(`/api/admin/bug-reports/${reportId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status: statusVal }),
+    });
+    await loadBugReports();
+  };
+
+  const handleDeleteBugReport = async (reportId: string) => {
+    await apiRequest(`/api/admin/bug-reports/${reportId}`, { method: 'DELETE' });
+    await loadBugReports();
+  };
+
   const allChapters = subjects.flatMap((s) => s.chapters);
 
   return (
@@ -365,6 +396,7 @@ export function AdminPage() {
           { id: 'pdf', label: 'PDF Uploads & Extraction' },
           { id: 'chapters', label: 'Manage Chapters' },
           { id: 'schools', label: 'Schools & Departments' },
+          { id: 'bugs', label: 'BugDrop Reports' },
           { id: 'students', label: 'Students & Exam Results' },
         ].map((t) => (
           <button
@@ -904,7 +936,203 @@ export function AdminPage() {
         </section>
       )}
 
-      {/* TAB 5: Students & Results */}
+      {/* TAB 5: BugDrop Reports */}
+      {tab === 'bugs' && (
+        <section className="space-y-4 rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="flex items-center gap-2 font-heading text-base font-bold text-[#302424]">
+                <Bug className="h-4 w-4 text-[#B79E7E]" />
+                BugDrop Reports ({bugReports.length})
+              </h2>
+              <p className="text-xs text-[#433333]">
+                User feedback, annotated screenshots, console errors, network errors, and breadcrumbs captured via BugDrop.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <select
+                value={bugStatusFilter}
+                onChange={(e) => {
+                  setBugStatusFilter(e.target.value);
+                  setTimeout(() => loadBugReports(), 0);
+                }}
+                className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+              >
+                <option value="">All Statuses</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+              <button
+                type="button"
+                onClick={() => loadBugReports()}
+                className="rounded-xl bg-[#302424] px-3.5 py-2 text-xs font-semibold text-[#FCF4EE]"
+              >
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          {bugReports.length === 0 ? (
+            <div className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-8 text-center text-xs text-[#AC9F92]">
+              No BugDrop reports match this filter yet. Click &ldquo;Report issue&rdquo; in the bottom-right corner anytime to test!
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {bugReports.map((rep) => (
+                <div
+                  key={rep.id}
+                  className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-4 space-y-3"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-1 min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="rounded bg-[#302424] px-2 py-0.5 text-[10px] font-bold text-[#FCF4EE]">
+                          {rep.reference_code}
+                        </span>
+                        <span className="rounded bg-[#E7DCCB] px-2 py-0.5 text-[10px] font-bold uppercase text-[#302424]">
+                          {rep.category}
+                        </span>
+                        <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-900">
+                          {rep.severity}
+                        </span>
+                        <span
+                          className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
+                            rep.status === 'resolved' || rep.status === 'closed'
+                              ? 'bg-emerald-100 text-emerald-900'
+                              : rep.status === 'in_progress'
+                              ? 'bg-blue-100 text-blue-900'
+                              : 'bg-red-100 text-red-900'
+                          }`}
+                        >
+                          {rep.status.replace('_', ' ')}
+                        </span>
+                      </div>
+                      <h3 className="font-heading text-sm font-bold text-[#302424]">{rep.title}</h3>
+                      {rep.description && (
+                        <p className="whitespace-pre-wrap text-xs text-[#433333]">{rep.description}</p>
+                      )}
+                      <p className="text-[11px] text-[#AC9F92]">
+                        Reporter: {rep.reporter_name || 'Guest'} {rep.reporter_email ? `(${rep.reporter_email})` : ''} · Page: {rep.page_url || 'N/A'} ·{' '}
+                        {new Date(rep.created_at).toLocaleString()}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <select
+                        value={rep.status}
+                        onChange={(e) =>
+                          handleUpdateBugStatus(
+                            rep.id,
+                            e.target.value as 'open' | 'in_progress' | 'resolved' | 'closed',
+                          )
+                        }
+                        className="rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] px-2.5 py-1.5 text-xs font-semibold text-[#302424]"
+                      >
+                        <option value="open">Open</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteBugReport(rep.id)}
+                        className="rounded-lg border border-red-200 bg-red-50 p-1.5 text-red-800 hover:bg-red-100"
+                        title="Delete report"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Attached Annotated Screenshots */}
+                  {rep.screenshots_json.length > 0 && (
+                    <div className="flex flex-wrap gap-2.5 pt-1">
+                      {rep.screenshots_json.map((shot, i) =>
+                        shot.data_url ? (
+                          <button
+                            key={i}
+                            type="button"
+                            onClick={() => setPreviewShot(shot.data_url || null)}
+                            className="overflow-hidden rounded-lg border border-[#E7DCCB] bg-white hover:border-[#302424]"
+                          >
+                            <img
+                              src={shot.data_url}
+                              alt={shot.filename || `Screenshot ${i + 1}`}
+                              className="h-24 w-40 object-cover"
+                            />
+                          </button>
+                        ) : null,
+                      )}
+                    </div>
+                  )}
+
+                  {/* Diagnostic Summary */}
+                  {(rep.console_errors_json.length > 0 ||
+                    rep.network_errors_json.length > 0 ||
+                    rep.breadcrumbs_json.length > 0) && (
+                    <details className="rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] p-2.5 text-[11px] text-[#433333]">
+                      <summary className="cursor-pointer font-semibold text-[#302424]">
+                        Diagnostics ({rep.console_errors_json.length} console errors ·{' '}
+                        {rep.network_errors_json.length} network errors ·{' '}
+                        {rep.breadcrumbs_json.length} breadcrumbs)
+                      </summary>
+                      <div className="mt-2 space-y-2 max-h-48 overflow-y-auto">
+                        {rep.console_errors_json.length > 0 && (
+                          <div>
+                            <p className="font-bold text-red-800">Console Errors:</p>
+                            {rep.console_errors_json.map((ce, idx) => (
+                              <p key={idx} className="font-mono text-[10px]">
+                                [{ce.level}] {ce.message}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                        {rep.network_errors_json.length > 0 && (
+                          <div>
+                            <p className="font-bold text-amber-800">Failed Network Requests:</p>
+                            {rep.network_errors_json.map((ne, idx) => (
+                              <p key={idx} className="font-mono text-[10px]">
+                                {ne.method} {ne.url} → {ne.status}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                        {rep.breadcrumbs_json.length > 0 && (
+                          <div>
+                            <p className="font-bold text-[#302424]">Recent Breadcrumbs:</p>
+                            {rep.breadcrumbs_json.slice(-8).map((bc, idx) => (
+                              <p key={idx} className="font-mono text-[10px]">
+                                [{bc.type}] {bc.message}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </details>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {previewShot && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+              onClick={() => setPreviewShot(null)}
+            >
+              <img
+                src={previewShot}
+                alt="Bug report screenshot preview"
+                className="max-h-[90vh] max-w-[92vw] rounded-xl border border-[#E7DCCB] object-contain"
+              />
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* TAB 6: Students & Results */}
       {tab === 'students' && (
         <section className="space-y-6 rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-6">
           <div className="flex items-center justify-between">

@@ -356,3 +356,27 @@ export interface PdfUploadRecord {
   error_message: string;
   created_at: string;
 }
+
+export interface BugReportRecord {
+  id: string;
+  reference_code: string;
+  project_key: string;
+  reporter_user_id?: string | null;
+  reporter_name: string;
+  reporter_email: string;
+  title: string;
+  description: string;
+  category: 'bug' | 'ui' | 'performance' | 'feature' | 'other';
+  severity: 'low' | 'medium' | 'high' | 'critical';
+  status: 'open' | 'in_progress' | 'resolved' | 'closed';
+  page_url: string;
+  environment_json: Record<string, any>;
+  console_errors_json: Array<{ level?: string; message?: string; stack?: string; timestamp?: string }>;
+  network_errors_json: Array<{ method?: string; url?: string; status?: number; durationMs?: number; timestamp?: string }>;
+  breadcrumbs_json: Array<{ type?: string; message?: string; timestamp?: string }>;
+  screenshots_json: Array<{ filename?: string; mime_type?: string; size_bytes?: number; data_url?: string }>;
+  metadata_json: Record<string, any>;
+  admin_note: string;
+  created_at: string;
+  updated_at: string;
+}

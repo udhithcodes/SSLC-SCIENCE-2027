@@ -7,7 +7,8 @@ from sqlalchemy import text
 
 from .core.config import REPO_ROOT, get_settings
 from .core.database import Base, engine, session_scope
-from .routers import admin, auth, curriculum, exams, learning, onboarding
+from .models.tables import BugReport
+from .routers import admin, auth, bugdrop, curriculum, exams, learning, onboarding
 from .services.onboarding_seed import ensure_onboarding_schema, seed_onboarding_data
 from .services.seed import seed_curriculum_if_needed
 
@@ -44,6 +45,13 @@ async def lifespan(_app: FastAPI):
             ensure_onboarding_schema(engine)
             with session_scope() as db:
                 seed_onboarding_data(db)
+
+        # Ensure BugDrop reports table exists on existing deployments
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("SELECT 1 FROM bug_reports LIMIT 1")).first()
+        except Exception:
+            Base.metadata.create_all(bind=engine, tables=[BugReport.__table__])
     except Exception as exc:
         print(f"[startup] DB init/seed warning: {exc}")
     yield
@@ -68,6 +76,7 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(onboarding.router)
+app.include_router(bugdrop.router)
 app.include_router(curriculum.router)
 app.include_router(learning.router)
 app.include_router(exams.router)
