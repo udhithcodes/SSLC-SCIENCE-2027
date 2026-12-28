@@ -81,6 +81,14 @@ export default function App() {
               }
             />
             <Route
+              path="/unit/:unitNumber/section/:sectionKey"
+              element={
+                <ProtectedRoute>
+                  <ChapterPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/search"
               element={
                 <ProtectedRoute>

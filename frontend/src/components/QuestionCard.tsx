@@ -64,17 +64,36 @@ export const QuestionCard = memo(function QuestionCard({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center rounded-md bg-[#302424] px-2.5 py-0.5 text-xs font-semibold text-[#FCF4EE]">
-            Q{displayIndex ?? question.question_number}
+            Q{question.original_number || displayIndex || question.question_number}
           </span>
           <span className="inline-flex items-center rounded-md bg-[#E7DCCB] px-2.5 py-0.5 text-xs font-semibold text-[#302424]">
             {question.marks} {question.marks === 1 ? 'Mark' : 'Marks'}
           </span>
-          <span className="inline-flex items-center rounded-md border border-[#E7DCCB] bg-[#FFFAF5] px-2 py-0.5 text-xs font-medium text-[#433333]">
-            {question.source_group}
+          <span
+            className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-[11px] font-bold tracking-wide uppercase ${
+              question.source_type === 'ADDITIONAL QUESTIONS'
+                ? 'border border-[#B79E7E] bg-[#FFFAF5] text-[#433333]'
+                : 'border border-[#302424]/20 bg-[#F0EADA] text-[#302424]'
+            }`}
+          >
+            {question.source_type || (question.in_unit_test || question.source_group?.toLowerCase().includes('additional') ? 'ADDITIONAL QUESTIONS' : 'BOOK BACK')}
           </span>
-          {showChapterBadge && question.unit_number > 0 && (
+          {question.section_title && (
+            <span className="inline-flex items-center rounded-md border border-[#E7DCCB] bg-[#FFFAF5] px-2 py-0.5 text-xs font-medium text-[#433333]">
+              {question.section_title}
+            </span>
+          )}
+          {(showChapterBadge || question.unit_number > 0) && question.unit_number > 0 && (
             <span className="inline-flex items-center rounded-md bg-[#F0EADA] px-2 py-0.5 text-xs font-medium text-[#302424]">
-              {question.subject_name} · Unit {question.unit_number}
+              {showChapterBadge && question.subject_name ? `${question.subject_name} · ` : ''}Unit {question.unit_number}
+            </span>
+          )}
+          {question.pdf_page && (
+            <span
+              title={question.pdf_filename || 'Source Don Science Guide PDF'}
+              className="inline-flex items-center rounded-md border border-[#E7DCCB] bg-[#FFFAF5] px-2 py-0.5 text-[11px] font-medium text-[#6B5B53]"
+            >
+              PDF p.{question.pdf_page}
             </span>
           )}
           {question.in_unit_test && (

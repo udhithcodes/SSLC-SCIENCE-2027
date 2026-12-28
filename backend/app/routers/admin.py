@@ -34,12 +34,16 @@ from ..schemas.schemas import (
     AdminChapterUpdateIn,
     AdminDepartmentCreateIn,
     AdminDepartmentUpdateIn,
+    AdminDuplicateGroupOut,
+    AdminDuplicateItemOut,
     AdminQuestionCreateIn,
     AdminQuestionUpdateIn,
     AdminSchoolCreateIn,
     AdminSchoolUpdateIn,
+    AdminSectionCountRowOut,
     AdminStudentProgressRowOut,
     AdminStudentUpdateIn,
+    AdminUnitCountSummaryOut,
     ChapterDetailOut,
     DepartmentOut,
     ExamHistoryItemOut,
@@ -110,6 +114,9 @@ def admin_list_questions(
     chapter_id: Optional[str] = Query(default=None),
     subject_id: Optional[str] = Query(default=None),
     marks: Optional[int] = Query(default=None),
+    source_type: Optional[str] = Query(default=None),
+    section_key: Optional[str] = Query(default=None),
+    missing_answer: Optional[bool] = Query(default=None),
     needs_mark_verification: Optional[bool] = Query(default=None),
     q: Optional[str] = Query(default=None),
     limit: int = Query(default=100, ge=1, le=500),
@@ -127,21 +134,180 @@ def admin_list_questions(
         query = query.filter(Question.chapter_id == chapter_id)
     if subject_id:
         query = query.filter(Question.subject_id == subject_id)
-    if marks in (1, 2, 4, 7):
+    if marks in (1, 2, 3, 4, 5, 7):
         query = query.filter(Question.marks == marks)
+    if source_type in ("BOOK BACK", "ADDITIONAL QUESTIONS"):
+        query = query.filter(Question.source_type == source_type)
+    if section_key:
+        query = query.filter(Question.section_key == section_key)
+    if missing_answer:
+        query = query.outerjoin(Answer, Answer.question_id == Question.id).filter(
+            or_(
+                Answer.id.is_(None),
+                (func.length(func.trim(func.coalesce(Answer.answer_text, ""))) == 0)
+                & (func.length(func.trim(func.coalesce(Answer.correct_option, ""))) == 0),
+            )
+        )
     if needs_mark_verification is not None:
         query = query.filter(Question.needs_mark_verification == needs_mark_verification)
     if q and q.strip():
         term = f"%{q.strip()}%"
-        query = query.filter(Question.question_text.ilike(term))
+        query = query.filter(
+            or_(
+                Question.question_text.ilike(term),
+                Question.section_title.ilike(term),
+                Question.source_section.ilike(term),
+            )
+        )
 
     rows = (
-        query.order_by(Question.status.desc(), Question.needs_mark_verification.desc(), Question.marks, Question.question_number)
+        query.order_by(Question.status.desc(), Question.needs_mark_verification.desc(), Question.section_order, Question.marks, Question.question_number)
         .offset(offset)
         .limit(limit)
         .all()
     )
     return [_serialize_question(item, subj_map, chap_map, set(), set()) for item in rows]
+
+
+@router.get("/question-counts", response_model=List[AdminUnitCountSummaryOut])
+def admin_question_counts(
+    _admin: Profile = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    subj_map = {s.id: s for s in db.query(Subject).all()}
+    chapters = db.query(Chapter).order_by(Chapter.unit_number).all()
+    rows = (
+        db.query(
+            Question.chapter_id,
+            Question.section_key,
+            Question.section_title,
+            Question.section_order,
+            Question.source_type,
+            Question.status,
+            Answer.answer_text,
+            Answer.correct_option,
+        )
+        .outerjoin(Answer, Answer.question_id == Question.id)
+        .filter(Question.status != "archived")
+        .all()
+    )
+    by_chap: Dict[str, Dict] = {}
+    for cid, skey, stitle, sorder, src_t, st, atext, copt in rows:
+        c_entry = by_chap.setdefault(
+            cid,
+            {
+                "bb": 0,
+                "add": 0,
+                "pub": 0,
+                "pend": 0,
+                "miss": 0,
+                "tot": 0,
+                "sections": {},
+            },
+        )
+        s_entry = c_entry["sections"].setdefault(
+            skey,
+            {
+                "section_key": skey,
+                "section_title": stitle,
+                "section_order": sorder,
+                "book_back_count": 0,
+                "additional_count": 0,
+                "published_count": 0,
+                "pending_count": 0,
+                "missing_answer_count": 0,
+                "total_count": 0,
+            },
+        )
+        c_entry["tot"] += 1
+        s_entry["total_count"] += 1
+        if src_t == "BOOK BACK":
+            c_entry["bb"] += 1
+            s_entry["book_back_count"] += 1
+        else:
+            c_entry["add"] += 1
+            s_entry["additional_count"] += 1
+        if st == "published":
+            c_entry["pub"] += 1
+            s_entry["published_count"] += 1
+        elif st == "pending":
+            c_entry["pend"] += 1
+            s_entry["pending_count"] += 1
+        if not ((atext or "").strip() or (copt or "").strip()):
+            c_entry["miss"] += 1
+            s_entry["missing_answer_count"] += 1
+
+    out: List[AdminUnitCountSummaryOut] = []
+    for ch in chapters:
+        subj = subj_map.get(ch.subject_id)
+        ce = by_chap.get(ch.id, {"bb": 0, "add": 0, "pub": 0, "pend": 0, "miss": 0, "tot": 0, "sections": {}})
+        secs = [
+            AdminSectionCountRowOut(**s)
+            for s in sorted(ce["sections"].values(), key=lambda x: (x["section_order"], x["section_title"]))
+        ]
+        out.append(
+            AdminUnitCountSummaryOut(
+                chapter_id=ch.id,
+                unit_number=ch.unit_number,
+                unit_title=ch.title,
+                subject_name=subj.name if subj else "",
+                book_back_count=ce["bb"],
+                additional_count=ce["add"],
+                published_count=ce["pub"],
+                pending_count=ce["pend"],
+                missing_answer_count=ce["miss"],
+                total_count=ce["tot"],
+                sections=secs,
+            )
+        )
+    return out
+
+
+@router.get("/duplicates", response_model=List[AdminDuplicateGroupOut])
+def admin_detect_duplicates(
+    chapter_id: Optional[str] = Query(default=None),
+    _admin: Profile = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    chap_map = {c.id: c for c in db.query(Chapter).all()}
+    query = db.query(Question).filter(Question.status != "archived")
+    if chapter_id:
+        query = query.filter(Question.chapter_id == chapter_id)
+    groups: Dict[str, List[Question]] = {}
+    for q in query.all():
+        norm = re.sub(r"\W+", "", (q.question_text or "").lower())[:85]
+        if len(norm) < 12:
+            continue
+        groups.setdefault(norm, []).append(q)
+
+    res: List[AdminDuplicateGroupOut] = []
+    for norm, items in groups.items():
+        if len(items) < 2:
+            continue
+        units = {chap_map[it.chapter_id].unit_number if it.chapter_id in chap_map else 0 for it in items}
+        res.append(
+            AdminDuplicateGroupOut(
+                normalized_key=norm,
+                count=len(items),
+                same_unit=len(units) == 1,
+                items=[
+                    AdminDuplicateItemOut(
+                        id=it.id,
+                        unit_number=chap_map[it.chapter_id].unit_number if it.chapter_id in chap_map else 0,
+                        chapter_title=chap_map[it.chapter_id].title if it.chapter_id in chap_map else "",
+                        source_type=it.source_type,
+                        section_title=it.section_title,
+                        marks=it.marks,
+                        status=it.status,
+                        question_text=it.question_text,
+                        pdf_page=it.pdf_page,
+                    )
+                    for it in sorted(items, key=lambda x: (chap_map[x.chapter_id].unit_number if x.chapter_id in chap_map else 0, x.source_type))
+                ],
+            )
+        )
+    res.sort(key=lambda g: (-int(g.same_unit), -g.count))
+    return res[:80]
 
 
 @router.post("/questions", response_model=QuestionOut, status_code=status.HTTP_201_CREATED)
@@ -150,8 +316,8 @@ def admin_create_question(
     _admin: Profile = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
-    if payload.marks not in (1, 2, 4, 7):
-        raise HTTPException(status_code=400, detail="Marks must be one of 1, 2, 4, or 7.")
+    if payload.marks not in (1, 2, 3, 4, 5, 7):
+        raise HTTPException(status_code=400, detail="Marks must be one of 1, 2, 3, 4, 5, or 7.")
     ch = db.get(Chapter, payload.chapter_id)
     subj = db.get(Subject, payload.subject_id)
     if not ch or not subj:
@@ -163,6 +329,13 @@ def admin_create_question(
         .scalar()
         or 0
     )
+    src_group = payload.source_group
+    if src_group in ("Admin Added", "Textbook Evaluation", "Additional Questions"):
+        src_group = "Textbook Evaluation" if payload.source_type == "BOOK BACK" else "Additional Questions"
+
+    sec_title = (payload.section_title or "General Questions").strip()
+    sec_key = (payload.section_key or "").strip() or _slugify(sec_title).replace("-", "_")
+
     q = Question(
         subject_id=subj.id,
         chapter_id=ch.id,
@@ -170,8 +343,14 @@ def admin_create_question(
         original_number=payload.original_number,
         marks=payload.marks,
         question_type=payload.question_type,
-        source_group=payload.source_group,
-        source_section=payload.source_section,
+        source_type=payload.source_type,
+        source_group=src_group,
+        source_section=payload.source_section or sec_title,
+        section_key=sec_key,
+        section_title=sec_title,
+        section_order=payload.section_order,
+        pdf_filename=payload.pdf_filename,
+        pdf_page=payload.pdf_page,
         question_text=payload.question_text,
         options_json=payload.options_json,
         status=payload.status,
@@ -206,8 +385,8 @@ def admin_update_question(
     if not q:
         raise HTTPException(status_code=404, detail="Question not found")
 
-    if payload.marks is not None and payload.marks not in (1, 2, 4, 7):
-        raise HTTPException(status_code=400, detail="Marks must be one of 1, 2, 4, or 7.")
+    if payload.marks is not None and payload.marks not in (1, 2, 3, 4, 5, 7):
+        raise HTTPException(status_code=400, detail="Marks must be one of 1, 2, 3, 4, 5, or 7.")
 
     if payload.subject_id is not None:
         q.subject_id = payload.subject_id
@@ -217,10 +396,25 @@ def admin_update_question(
         q.marks = payload.marks
     if payload.question_type is not None:
         q.question_type = payload.question_type
+    if payload.source_type is not None:
+        q.source_type = payload.source_type
+        q.source_group = "Textbook Evaluation" if payload.source_type == "BOOK BACK" else "Additional Questions"
     if payload.source_group is not None:
         q.source_group = payload.source_group
     if payload.source_section is not None:
         q.source_section = payload.source_section
+    if payload.section_key is not None:
+        q.section_key = payload.section_key
+    if payload.section_title is not None:
+        q.section_title = payload.section_title
+        if payload.section_key is None:
+            q.section_key = _slugify(payload.section_title).replace("-", "_")
+    if payload.section_order is not None:
+        q.section_order = payload.section_order
+    if payload.pdf_filename is not None:
+        q.pdf_filename = payload.pdf_filename
+    if payload.pdf_page is not None:
+        q.pdf_page = payload.pdf_page
     if payload.question_text is not None:
         q.question_text = payload.question_text
     if payload.options_json is not None:
@@ -266,8 +460,8 @@ def admin_approve_question(
     if not q:
         raise HTTPException(status_code=404, detail="Question not found")
     if marks is not None:
-        if marks not in (1, 2, 4, 7):
-            raise HTTPException(status_code=400, detail="Marks must be one of 1, 2, 4, or 7.")
+        if marks not in (1, 2, 3, 4, 5, 7):
+            raise HTTPException(status_code=400, detail="Marks must be one of 1, 2, 3, 4, 5, or 7.")
         q.marks = marks
     if not q.answer or not (q.answer.answer_text.strip() or q.answer.correct_option.strip()):
         raise HTTPException(
@@ -627,10 +821,15 @@ async def admin_upload_and_extract_pdf(
                 pdf_upload_id=upload.id,
                 question_number=max_num + idx,
                 original_number=str(item.get("original_number") or idx),
-                marks=item.get("marks", 2) if item.get("marks") in (1, 2, 4, 7) else 2,
+                marks=item.get("marks", 2) if item.get("marks") in (1, 2, 3, 4, 5, 7) else 2,
                 question_type=item.get("question_type", "short_answer"),
+                source_type="ADDITIONAL QUESTIONS" if "additional" in (item.get("source_group", "")).lower() else "BOOK BACK",
                 source_group=item.get("source_group", "Uploaded PDF"),
                 source_section=item.get("source_section", "Uploaded PDF"),
+                section_key=_slugify(item.get("source_section", "Uploaded PDF")).replace("-", "_"),
+                section_title=item.get("source_section", "Uploaded PDF"),
+                section_order=99,
+                pdf_filename=file.filename or "",
                 question_text=item.get("question_text", "").strip(),
                 options_json=item.get("options_json", []),
                 status="pending",

@@ -58,6 +58,16 @@ export interface AuthConfigStatus {
   environment: string;
 }
 
+export interface SectionSummary {
+  section_key: string;
+  section_title: string;
+  section_order: number;
+  book_back_count: number;
+  additional_count: number;
+  total_count: number;
+  pending_count: number;
+}
+
 export interface ChapterBrief {
   id: string;
   subject_id: string;
@@ -67,8 +77,11 @@ export interface ChapterBrief {
   description: string;
   display_order: number;
   total_questions: number;
+  book_back_count?: number;
+  additional_count?: number;
   counts_by_marks: Record<string, number>;
   completed_count: number;
+  sections?: SectionSummary[];
 }
 
 export interface SubjectWithChapters {
@@ -83,6 +96,7 @@ export interface SubjectWithChapters {
 export interface ChapterDetail extends ChapterBrief {
   subject_name: string;
   subject_slug: string;
+  total_sections?: number;
   notes_json: {
     points_to_remember?: Array<{ term: string; definition: string }>;
     formulae?: Array<{ name: string; formula: string }>;
@@ -125,9 +139,14 @@ export interface Question {
   chapter_title: string;
   question_number: number;
   original_number: string;
-  marks: 1 | 2 | 4 | 7;
+  marks: 1 | 2 | 3 | 4 | 5 | 7;
   question_type: string;
+  source_type?: 'BOOK BACK' | 'ADDITIONAL QUESTIONS' | string;
   source_group: string;
+  section_key?: string;
+  section_title?: string;
+  section_order?: number;
+  pdf_filename?: string;
   source_section: string;
   question_text: string;
   options_json: QuestionOption[];
@@ -186,9 +205,14 @@ export interface ProgressSummary {
 export interface ExamQuestionPublic {
   question_id: string;
   question_order: number;
-  marks: 1 | 2 | 4 | 7;
+  marks: 1 | 2 | 3 | 4 | 5 | 7;
   question_type: string;
+  source_type?: 'BOOK BACK' | 'ADDITIONAL QUESTIONS' | string;
   source_group: string;
+  section_key?: string;
+  section_title?: string;
+  section_order?: number;
+  pdf_filename?: string;
   source_section: string;
   unit_number: number;
   chapter_title: string;
@@ -379,4 +403,49 @@ export interface BugReportRecord {
   admin_note: string;
   created_at: string;
   updated_at: string;
+}
+
+export interface AdminSectionCountRow {
+  section_key: string;
+  section_title: string;
+  section_order: number;
+  book_back_count: number;
+  additional_count: number;
+  published_count: number;
+  pending_count: number;
+  missing_answer_count: number;
+  total_count: number;
+}
+
+export interface AdminUnitCountSummary {
+  chapter_id: string;
+  unit_number: number;
+  unit_title: string;
+  subject_name: string;
+  book_back_count: number;
+  additional_count: number;
+  published_count: number;
+  pending_count: number;
+  missing_answer_count: number;
+  total_count: number;
+  sections: AdminSectionCountRow[];
+}
+
+export interface AdminDuplicateItem {
+  id: string;
+  unit_number: number;
+  chapter_title: string;
+  source_type: string;
+  section_title: string;
+  marks: number;
+  status: string;
+  question_text: string;
+  pdf_page?: number | null;
+}
+
+export interface AdminDuplicateGroup {
+  normalized_key: string;
+  count: number;
+  same_unit: boolean;
+  items: AdminDuplicateItem[];
 }

@@ -13,7 +13,9 @@ import {
 import { apiRequest } from '../lib/api';
 import {
   AdminAnalytics,
+  AdminDuplicateGroup,
   AdminStudentRow,
+  AdminUnitCountSummary,
   BugReportRecord,
   DepartmentRecord,
   PdfUploadRecord,
@@ -22,7 +24,7 @@ import {
   SubjectWithChapters,
 } from '../types';
 
-type AdminTab = 'questions' | 'pdf' | 'chapters' | 'schools' | 'bugs' | 'students';
+type AdminTab = 'questions' | 'counts' | 'duplicates' | 'pdf' | 'chapters' | 'schools' | 'bugs' | 'students';
 
 export function AdminPage() {
   const [tab, setTab] = useState<AdminTab>('questions');
@@ -36,15 +38,42 @@ export function AdminPage() {
   // Question filters
   const [statusFilter, setStatusFilter] = useState('');
   const [verifyFilter, setVerifyFilter] = useState('');
+  const [sourceTypeFilter, setSourceTypeFilter] = useState('');
+  const [missingAnsFilter, setMissingAnsFilter] = useState(false);
   const [chapterFilter, setChapterFilter] = useState('');
   const [searchQ, setSearchQ] = useState('');
 
+  // Counts & Duplicates tabs
+  const [unitCounts, setUnitCounts] = useState<AdminUnitCountSummary[]>([]);
+  const [expandedCountUnits, setExpandedCountUnits] = useState<Record<number, boolean>>({ 1: true });
+  const [duplicates, setDuplicates] = useState<AdminDuplicateGroup[]>([]);
+  const [dupUnitFilter, setDupUnitFilter] = useState('');
+
   // Edit Question Modal
   const [editingQ, setEditingQ] = useState<Question | null>(null);
+  const [editChapterId, setEditChapterId] = useState('');
+  const [editSourceType, setEditSourceType] = useState<'BOOK BACK' | 'ADDITIONAL QUESTIONS'>('BOOK BACK');
+  const [editSectionTitle, setEditSectionTitle] = useState('');
   const [editQText, setEditQText] = useState('');
   const [editAText, setEditAText] = useState('');
+  const [editCorrectOpt, setEditCorrectOpt] = useState('');
   const [editMarks, setEditMarks] = useState(2);
+  const [editPdfPage, setEditPdfPage] = useState('');
   const [editStatus, setEditStatus] = useState<'published' | 'pending' | 'archived'>('published');
+
+  // Add Question Modal
+  const [addingQ, setAddingQ] = useState(false);
+  const [addChapterId, setAddChapterId] = useState('');
+  const [addSourceType, setAddSourceType] = useState<'BOOK BACK' | 'ADDITIONAL QUESTIONS'>('BOOK BACK');
+  const [addSectionTitle, setAddSectionTitle] = useState('Choose the Correct Answer');
+  const [addMarks, setAddMarks] = useState(1);
+  const [addQType, setAddQType] = useState('mcq');
+  const [addPdfFilename, setAddPdfFilename] = useState('');
+  const [addPdfPage, setAddPdfPage] = useState('');
+  const [addQText, setAddQText] = useState('');
+  const [addAText, setAddAText] = useState('');
+  const [addCorrectOpt, setAddCorrectOpt] = useState('');
+  const [addStatus, setAddStatus] = useState<'published' | 'pending'>('published');
 
   // PDF Upload Form
   const [pdfFile, setPdfFile] = useState<File | null>(null);
@@ -95,11 +124,25 @@ export function AdminPage() {
     const params = new URLSearchParams();
     if (statusFilter) params.set('status', statusFilter);
     if (verifyFilter === 'true') params.set('needs_mark_verification', 'true');
+    if (sourceTypeFilter) params.set('source_type', sourceTypeFilter);
+    if (missingAnsFilter) params.set('missing_answer', 'true');
     if (chapterFilter) params.set('chapter_id', chapterFilter);
     if (searchQ.trim()) params.set('q', searchQ.trim());
     params.set('limit', '150');
     const data = await apiRequest<Question[]>(`/api/admin/questions?${params.toString()}`);
     setQuestions(data);
+  };
+
+  const loadUnitCounts = async () => {
+    const data = await apiRequest<AdminUnitCountSummary[]>('/api/admin/question-counts');
+    setUnitCounts(data);
+  };
+
+  const loadDuplicates = async () => {
+    const params = new URLSearchParams();
+    if (dupUnitFilter) params.set('chapter_id', dupUnitFilter);
+    const data = await apiRequest<AdminDuplicateGroup[]>(`/api/admin/duplicates?${params.toString()}`);
+    setDuplicates(data);
   };
 
   const loadSchoolsAndDepartments = async () => {
@@ -127,6 +170,8 @@ export function AdminPage() {
 
   useEffect(() => {
     if (tab === 'questions') loadQuestions().catch(() => {});
+    if (tab === 'counts') loadUnitCounts().catch(() => {});
+    if (tab === 'duplicates') loadDuplicates().catch(() => {});
     if (tab === 'pdf') apiRequest<PdfUploadRecord[]>('/api/admin/pdf-uploads').then(setUploads).catch(() => {});
     if (tab === 'schools') loadSchoolsAndDepartments().catch(() => {});
     if (tab === 'bugs') loadBugReports().catch(() => {});
@@ -141,29 +186,70 @@ export function AdminPage() {
         })
         .catch(() => {});
     }
-  }, [tab, statusFilter, verifyFilter, chapterFilter]);
+  }, [tab, statusFilter, verifyFilter, sourceTypeFilter, missingAnsFilter, chapterFilter, dupUnitFilter]);
 
   const openEdit = (q: Question) => {
     setEditingQ(q);
+    setEditChapterId(q.chapter_id);
+    setEditSourceType((q.source_type as 'BOOK BACK' | 'ADDITIONAL QUESTIONS') || 'BOOK BACK');
+    setEditSectionTitle(q.section_title || q.source_section || 'General Questions');
     setEditQText(q.question_text);
     setEditAText(q.answer?.answer_text || '');
+    setEditCorrectOpt(q.answer?.correct_option || '');
     setEditMarks(q.marks);
+    setEditPdfPage(q.pdf_page ? String(q.pdf_page) : '');
     setEditStatus(q.status);
   };
 
   const saveEdit = async () => {
     if (!editingQ) return;
+    const ch = subjects.flatMap((s) => s.chapters).find((c) => c.id === editChapterId);
     await apiRequest(`/api/admin/questions/${editingQ.id}`, {
       method: 'PATCH',
       body: JSON.stringify({
+        chapter_id: editChapterId || editingQ.chapter_id,
+        subject_id: ch?.subject_id || editingQ.subject_id,
+        source_type: editSourceType,
+        section_title: editSectionTitle.trim() || 'General Questions',
         question_text: editQText,
         answer_text: editAText,
+        correct_option: editCorrectOpt.trim(),
         marks: editMarks,
+        pdf_page: editPdfPage ? Number(editPdfPage) : undefined,
         status: editStatus,
         needs_mark_verification: false,
       }),
     });
     setEditingQ(null);
+    await Promise.all([loadQuestions(), loadOverview()]);
+  };
+
+  const handleCreateQuestion = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const allChs = subjects.flatMap((s) => s.chapters);
+    const ch = allChs.find((c) => c.id === addChapterId) || allChs[0];
+    if (!ch || !addQText.trim()) return;
+    await apiRequest('/api/admin/questions', {
+      method: 'POST',
+      body: JSON.stringify({
+        subject_id: ch.subject_id,
+        chapter_id: ch.id,
+        source_type: addSourceType,
+        section_title: addSectionTitle.trim() || 'General Questions',
+        marks: addMarks,
+        question_type: addQType,
+        pdf_filename: addPdfFilename.trim(),
+        pdf_page: addPdfPage ? Number(addPdfPage) : null,
+        question_text: addQText.trim(),
+        answer_text: addAText.trim(),
+        correct_option: addCorrectOpt.trim(),
+        status: addStatus,
+      }),
+    });
+    setAddingQ(false);
+    setAddQText('');
+    setAddAText('');
+    setAddCorrectOpt('');
     await Promise.all([loadQuestions(), loadOverview()]);
   };
 
@@ -393,6 +479,8 @@ export function AdminPage() {
       <div className="flex flex-wrap gap-2">
         {[
           { id: 'questions', label: 'Review & Manage Questions' },
+          { id: 'counts', label: 'Unit & Section Counts' },
+          { id: 'duplicates', label: 'Duplicate Check' },
           { id: 'pdf', label: 'PDF Uploads & Extraction' },
           { id: 'chapters', label: 'Manage Chapters' },
           { id: 'schools', label: 'Schools & Departments' },
@@ -417,7 +505,23 @@ export function AdminPage() {
       {/* TAB 1: Questions */}
       {tab === 'questions' && (
         <section className="space-y-4 rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-5">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-medium text-[#433333]">
+              Showing {questions.length} questions matching filter (review missing answers, source type, unit &amp; marks).
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                if (!addChapterId && allChapters[0]) setAddChapterId(allChapters[0].id);
+                setAddingQ(true);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#302424] px-4 py-2 text-xs font-semibold text-[#FCF4EE] hover:bg-[#433333]"
+            >
+              <Plus className="h-3.5 w-3.5" /> Add Question
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
@@ -427,6 +531,16 @@ export function AdminPage() {
               <option value="pending">Pending Review</option>
               <option value="published">Published</option>
               <option value="archived">Archived</option>
+            </select>
+
+            <select
+              value={sourceTypeFilter}
+              onChange={(e) => setSourceTypeFilter(e.target.value)}
+              className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+            >
+              <option value="">All Sources</option>
+              <option value="BOOK BACK">BOOK BACK</option>
+              <option value="ADDITIONAL QUESTIONS">ADDITIONAL QUESTIONS</option>
             </select>
 
             <select
@@ -443,7 +557,7 @@ export function AdminPage() {
               onChange={(e) => setChapterFilter(e.target.value)}
               className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
             >
-              <option value="">All Chapters</option>
+              <option value="">All Units</option>
               {allChapters.map((c) => (
                 <option key={c.id} value={c.id}>
                   Unit {c.unit_number} – {c.title}
@@ -451,12 +565,21 @@ export function AdminPage() {
               ))}
             </select>
 
+            <label className="inline-flex items-center gap-2 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs font-medium text-[#302424] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={missingAnsFilter}
+                onChange={(e) => setMissingAnsFilter(e.target.checked)}
+              />
+              <span>Missing Answer Only</span>
+            </label>
+
             <div className="flex gap-2">
               <input
                 type="text"
                 value={searchQ}
                 onChange={(e) => setSearchQ(e.target.value)}
-                placeholder="Filter question text..."
+                placeholder="Filter question / section..."
                 className="flex-1 rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
               />
               <button
@@ -480,9 +603,22 @@ export function AdminPage() {
                     <span className="rounded bg-[#302424] px-2 py-0.5 text-[11px] font-semibold text-[#FCF4EE]">
                       Unit {q.unit_number}
                     </span>
+                    <span className="rounded border border-[#B79E7E] bg-[#F0EADA] px-2 py-0.5 text-[10px] font-bold text-[#302424]">
+                      {q.source_type || q.source_group}
+                    </span>
+                    {q.section_title && (
+                      <span className="rounded border border-[#E7DCCB] bg-[#FCF4EE] px-2 py-0.5 text-[11px] text-[#433333]">
+                        {q.section_title}
+                      </span>
+                    )}
                     <span className="rounded bg-[#E7DCCB] px-2 py-0.5 text-[11px] font-semibold text-[#302424]">
                       {q.marks}M
                     </span>
+                    {q.pdf_page && (
+                      <span className="rounded bg-[#FCF4EE] px-2 py-0.5 text-[11px] text-[#AC9F92]">
+                        p.{q.pdf_page}
+                      </span>
+                    )}
                     <span
                       className={`rounded px-2 py-0.5 text-[11px] font-semibold uppercase ${
                         q.status === 'published'
@@ -532,6 +668,145 @@ export function AdminPage() {
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* TAB 1B: Unit & Section Question Counts */}
+      {tab === 'counts' && (
+        <section className="space-y-4 rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-6">
+          <h2 className="font-heading text-base font-bold text-[#302424]">
+            Question Counts Across All 23 Units &amp; Sections
+          </h2>
+          <div className="space-y-2.5">
+            {unitCounts.map((uc) => {
+              const isOpen = Boolean(expandedCountUnits[uc.unit_number]);
+              return (
+                <div key={uc.chapter_id} className="overflow-hidden rounded-xl border border-[#E7DCCB] bg-[#FFFAF5]">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedCountUnits((p) => ({ ...p, [uc.unit_number]: !p[uc.unit_number] }))
+                    }
+                    className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-3 text-left hover:bg-[#F0EADA]/50"
+                  >
+                    <div>
+                      <span className="font-heading text-sm font-bold text-[#302424]">
+                        Unit {uc.unit_number} – {uc.unit_title}
+                      </span>
+                      <span className="ml-2 text-xs text-[#AC9F92]">({uc.subject_name})</span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="rounded bg-[#F0EADA] px-2 py-0.5 font-semibold text-[#302424]">
+                        Book Back: {uc.book_back_count}
+                      </span>
+                      <span className="rounded border border-[#B79E7E] px-2 py-0.5 font-semibold text-[#302424]">
+                        Additional: {uc.additional_count}
+                      </span>
+                      <span className="rounded bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-900">
+                        Published: {uc.published_count}
+                      </span>
+                      <span className="rounded bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">
+                        Missing Ans / Pending: {uc.missing_answer_count}
+                      </span>
+                    </div>
+                  </button>
+                  {isOpen && (
+                    <div className="overflow-x-auto border-t border-[#E7DCCB]">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-[#E7DCCB]/50 text-[#302424]">
+                          <tr>
+                            <th className="px-4 py-2">Section</th>
+                            <th className="px-3 py-2">Book Back</th>
+                            <th className="px-3 py-2">Additional</th>
+                            <th className="px-3 py-2">Published</th>
+                            <th className="px-3 py-2">Missing Ans</th>
+                            <th className="px-3 py-2">Total</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {uc.sections.map((s) => (
+                            <tr key={s.section_key} className="border-t border-[#E7DCCB]/50">
+                              <td className="px-4 py-2 font-medium text-[#302424]">
+                                {s.section_order}. {s.section_title}
+                              </td>
+                              <td className="px-3 py-2">{s.book_back_count}</td>
+                              <td className="px-3 py-2">{s.additional_count}</td>
+                              <td className="px-3 py-2 text-emerald-900 font-semibold">{s.published_count}</td>
+                              <td className="px-3 py-2 text-amber-900">{s.missing_answer_count}</td>
+                              <td className="px-3 py-2 font-bold">{s.total_count}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* TAB 1C: Duplicate Questions Detector */}
+      {tab === 'duplicates' && (
+        <section className="space-y-4 rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-heading text-base font-bold text-[#302424]">
+                Duplicate Question Detector ({duplicates.length} groups)
+              </h2>
+              <p className="text-xs text-[#433333]">
+                Identifies repeated questions across Book Back, Additional Questions, or Units.
+              </p>
+            </div>
+            <select
+              value={dupUnitFilter}
+              onChange={(e) => setDupUnitFilter(e.target.value)}
+              className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+            >
+              <option value="">All Units</option>
+              {allChapters.map((c) => (
+                <option key={c.id} value={c.id}>
+                  Unit {c.unit_number} – {c.title}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="space-y-3">
+            {duplicates.map((grp, gidx) => (
+              <div key={gidx} className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-4 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-[#302424]">
+                    Duplicate Group #{gidx + 1} · {grp.count} matches
+                  </span>
+                  {grp.same_unit && (
+                    <span className="rounded bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">
+                      Same Unit
+                    </span>
+                  )}
+                </div>
+                {grp.items.map((it) => (
+                  <div
+                    key={it.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E7DCCB] bg-[#FCF4EE] px-3 py-2 text-xs"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <span className="font-bold text-[#302424]">Unit {it.unit_number}</span> ·{' '}
+                      <span className="font-semibold">{it.source_type}</span> · {it.section_title} ({it.marks}M)
+                      <p className="mt-0.5 truncate text-[#433333]">{it.question_text}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => deleteQuestion(it.id).then(loadDuplicates)}
+                      className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-800 hover:bg-red-100"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
@@ -1246,10 +1521,54 @@ export function AdminPage() {
 
       {/* Edit Modal */}
       {editingQ && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#302424]/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#302424]/50 p-4 overflow-y-auto">
           <div className="w-full max-w-2xl rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-6 space-y-4">
             <h3 className="font-heading text-lg font-bold text-[#302424]">Edit Question</h3>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs font-semibold">Unit / Chapter</label>
+                <select
+                  value={editChapterId}
+                  onChange={(e) => setEditChapterId(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                >
+                  {allChapters.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      Unit {c.unit_number} – {c.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold">Source Type</label>
+                <select
+                  value={editSourceType}
+                  onChange={(e) => setEditSourceType(e.target.value as 'BOOK BACK' | 'ADDITIONAL QUESTIONS')}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                >
+                  <option value="BOOK BACK">BOOK BACK</option>
+                  <option value="ADDITIONAL QUESTIONS">ADDITIONAL QUESTIONS</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold">Section Name</label>
+                <input
+                  type="text"
+                  value={editSectionTitle}
+                  onChange={(e) => setEditSectionTitle(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold">PDF Page</label>
+                <input
+                  type="number"
+                  value={editPdfPage}
+                  onChange={(e) => setEditPdfPage(e.target.value)}
+                  placeholder="Optional"
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                />
+              </div>
               <div>
                 <label className="block text-xs font-semibold">Marks</label>
                 <select
@@ -1257,7 +1576,7 @@ export function AdminPage() {
                   onChange={(e) => setEditMarks(Number(e.target.value))}
                   className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
                 >
-                  {[1, 2, 4, 7].map((m) => (
+                  {[1, 2, 3, 4, 5, 7].map((m) => (
                     <option key={m} value={m}>
                       {m}-Mark
                     </option>
@@ -1286,14 +1605,26 @@ export function AdminPage() {
                 className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2.5 text-xs"
               />
             </div>
-            <div>
-              <label className="block text-xs font-semibold">Answer Text</label>
-              <textarea
-                rows={5}
-                value={editAText}
-                onChange={(e) => setEditAText(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2.5 text-xs"
-              />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+              <div className="sm:col-span-1">
+                <label className="block text-xs font-semibold">MCQ Option (a/b/c/d)</label>
+                <input
+                  type="text"
+                  value={editCorrectOpt}
+                  onChange={(e) => setEditCorrectOpt(e.target.value)}
+                  placeholder="e.g., c"
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2 text-xs"
+                />
+              </div>
+              <div className="sm:col-span-3">
+                <label className="block text-xs font-semibold">Answer Text</label>
+                <textarea
+                  rows={4}
+                  value={editAText}
+                  onChange={(e) => setEditAText(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2.5 text-xs"
+                />
+              </div>
             </div>
             <div className="flex justify-end gap-2">
               <button
@@ -1312,6 +1643,165 @@ export function AdminPage() {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Add Question Modal */}
+      {addingQ && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#302424]/50 p-4 overflow-y-auto">
+          <form
+            onSubmit={handleCreateQuestion}
+            className="w-full max-w-2xl rounded-2xl border border-[#E7DCCB] bg-[#FCF4EE] p-6 space-y-4"
+          >
+            <h3 className="font-heading text-lg font-bold text-[#302424]">Add Question</h3>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs font-semibold">Unit / Chapter *</label>
+                <select
+                  value={addChapterId}
+                  onChange={(e) => setAddChapterId(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                >
+                  {allChapters.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      Unit {c.unit_number} – {c.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold">Source Type *</label>
+                <select
+                  value={addSourceType}
+                  onChange={(e) => setAddSourceType(e.target.value as 'BOOK BACK' | 'ADDITIONAL QUESTIONS')}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                >
+                  <option value="BOOK BACK">BOOK BACK</option>
+                  <option value="ADDITIONAL QUESTIONS">ADDITIONAL QUESTIONS</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold">Section Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={addSectionTitle}
+                  onChange={(e) => setAddSectionTitle(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold">Marks *</label>
+                <select
+                  value={addMarks}
+                  onChange={(e) => setAddMarks(Number(e.target.value))}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                >
+                  {[1, 2, 3, 4, 5, 7].map((m) => (
+                    <option key={m} value={m}>
+                      {m}-Mark
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold">Question Type</label>
+                <select
+                  value={addQType}
+                  onChange={(e) => setAddQType(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                >
+                  <option value="mcq">MCQ</option>
+                  <option value="fill_blank">Fill in the Blanks</option>
+                  <option value="true_false">True or False</option>
+                  <option value="match">Match the Following</option>
+                  <option value="assertion_reason">Assertion &amp; Reasoning</option>
+                  <option value="one_sentence">Answer in a Sentence</option>
+                  <option value="short_answer">Short Answer / Briefly</option>
+                  <option value="numerical">Numerical Problems</option>
+                  <option value="hots">HOTS</option>
+                  <option value="long_answer">Long Answer / Detail</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold">Status</label>
+                <select
+                  value={addStatus}
+                  onChange={(e) => setAddStatus(e.target.value as 'published' | 'pending')}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                >
+                  <option value="published">Published</option>
+                  <option value="pending">Pending Review</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold">Source PDF Filename</label>
+                <input
+                  type="text"
+                  value={addPdfFilename}
+                  onChange={(e) => setAddPdfFilename(e.target.value)}
+                  placeholder="Optional PDF reference"
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold">PDF Page</label>
+                <input
+                  type="number"
+                  value={addPdfPage}
+                  onChange={(e) => setAddPdfPage(e.target.value)}
+                  placeholder="e.g., 12"
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-2 text-xs"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold">Question Text *</label>
+              <textarea
+                rows={3}
+                required
+                value={addQText}
+                onChange={(e) => setAddQText(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2.5 text-xs"
+              />
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+              <div className="sm:col-span-1">
+                <label className="block text-xs font-semibold">MCQ Option</label>
+                <input
+                  type="text"
+                  value={addCorrectOpt}
+                  onChange={(e) => setAddCorrectOpt(e.target.value)}
+                  placeholder="e.g., a"
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2 text-xs"
+                />
+              </div>
+              <div className="sm:col-span-3">
+                <label className="block text-xs font-semibold">Answer Text</label>
+                <textarea
+                  rows={3}
+                  value={addAText}
+                  onChange={(e) => setAddAText(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] p-2.5 text-xs"
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setAddingQ(false)}
+                className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] px-4 py-2 text-xs font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="rounded-xl bg-[#302424] px-4 py-2 text-xs font-semibold text-[#FCF4EE]"
+              >
+                Create Question
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </div>

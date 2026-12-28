@@ -10,7 +10,12 @@ from .core.database import Base, engine, session_scope
 from .models.tables import BugReport
 from .routers import admin, auth, bugdrop, curriculum, exams, learning, onboarding
 from .services.onboarding_seed import ensure_onboarding_schema, seed_onboarding_data
-from .services.seed import seed_curriculum_if_needed
+from .services.seed import (
+    TWO_SOURCE_SYNC_MARKER,
+    ensure_two_source_schema,
+    seed_curriculum_if_needed,
+    sync_two_source_dataset,
+)
 
 
 @asynccontextmanager
@@ -29,6 +34,24 @@ async def lifespan(_app: FastAPI):
             Base.metadata.create_all(bind=engine)
             with session_scope() as db:
                 seed_curriculum_if_needed(db)
+        else:
+            # Fast-path check for two-source section schema & v2 sync
+            v2_ready = False
+            try:
+                with engine.connect() as conn:
+                    conn.execute(text("SELECT section_key, source_type FROM questions LIMIT 1")).first()
+                    m_row = conn.execute(
+                        text("SELECT 1 FROM pdf_uploads WHERE filename = :fn AND status = 'reviewed' LIMIT 1"),
+                        {"fn": TWO_SOURCE_SYNC_MARKER},
+                    ).first()
+                    v2_ready = m_row is not None
+            except Exception:
+                v2_ready = False
+
+            if not v2_ready:
+                ensure_two_source_schema(engine)
+                with session_scope() as db:
+                    sync_two_source_dataset(db)
 
         # Ensure onboarding tables/columns & Sathyamangalam school seeds exist cleanly
         onboarding_ready = False

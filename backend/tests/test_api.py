@@ -415,3 +415,124 @@ def test_bugdrop_report_flow():
         assert del_res.status_code == 200
 
 
+def test_two_source_section_organisation():
+    with TestClient(app) as client:
+        stu_res = client.post(
+            "/api/auth/dev-login",
+            json={"email": "twosrc_student@sslc.local", "full_name": "Unit1 Verifier", "role": "student"},
+        )
+        assert stu_res.status_code == 200
+        stu_headers = {"Authorization": f"Bearer {stu_res.json()['access_token']}"}
+
+        adm_res = client.post(
+            "/api/auth/dev-login",
+            json={"email": "twosrc_admin@sslc.local", "full_name": "TwoSource Admin", "role": "admin"},
+        )
+        assert adm_res.status_code == 200
+        adm_headers = {"Authorization": f"Bearer {adm_res.json()['access_token']}"}
+
+        # 1. Verify /api/subjects carries per-unit actual PDF sections across all 23 units
+        subj_res = client.get("/api/subjects", headers=stu_headers)
+        assert subj_res.status_code == 200
+        all_chapters = [ch for s in subj_res.json() for ch in s["chapters"]]
+        assert len(all_chapters) == 23
+        for ch in all_chapters:
+            assert len(ch["sections"]) >= 4, f"Unit {ch['unit_number']} missing sections"
+            assert ch["total_questions"] == ch["book_back_count"] + ch["additional_count"]
+
+        # Verify distinct unit sections (e.g. Unit 1 vs Unit 6 vs Unit 23)
+        u1_keys = [s["section_key"] for s in all_chapters[0]["sections"]]
+        u6_keys = [s["section_key"] for s in all_chapters[5]["sections"]]
+        u23_keys = [s["section_key"] for s in all_chapters[22]["sections"]]
+        assert u1_keys != u6_keys
+        assert u6_keys != u23_keys
+        assert "choose_correct_answer" in u1_keys
+        assert "fill_in_the_blanks" in u1_keys
+
+        # 2. Verify Unit 1 Choose the Correct Answer: strictly separated Book Back (10) & Additional (18)
+        u1_detail = client.get("/api/chapters/1", headers=stu_headers).json()
+        assert u1_detail["total_sections"] == len(u1_detail["sections"])
+        assert u1_detail["book_back_count"] == 47
+        assert u1_detail["additional_count"] == 77
+
+        bb_mcq = client.get(
+            "/api/chapters/1/questions?section_key=choose_correct_answer&source_type=BOOK%20BACK",
+            headers=stu_headers,
+        ).json()
+        ad_mcq = client.get(
+            "/api/chapters/1/questions?section_key=choose_correct_answer&source_type=ADDITIONAL%20QUESTIONS",
+            headers=stu_headers,
+        ).json()
+        assert len(bb_mcq) == 10
+        assert len(ad_mcq) == 18
+        assert all(q["source_type"] == "BOOK BACK" for q in bb_mcq)
+        assert all(q["source_type"] == "ADDITIONAL QUESTIONS" for q in ad_mcq)
+        assert all(len(q["options_json"]) >= 2 and q["answer"]["answer_text"] for q in bb_mcq)
+        assert all(len(q["options_json"]) >= 2 and q["answer"]["answer_text"] for q in ad_mcq)
+        assert not ({q["id"] for q in bb_mcq} & {q["id"] for q in ad_mcq})
+
+        # 3. Verify Unit 1 Fill in the Blanks separated Book Back (5) & Additional (12)
+        bb_fill = client.get(
+            "/api/chapters/1/questions?section_key=fill_in_the_blanks&source_type=BOOK%20BACK",
+            headers=stu_headers,
+        ).json()
+        ad_fill = client.get(
+            "/api/chapters/1/questions?section_key=fill_in_the_blanks&source_type=ADDITIONAL%20QUESTIONS",
+            headers=stu_headers,
+        ).json()
+        assert len(bb_fill) == 5
+        assert len(ad_fill) == 12
+        assert all(q["answer"]["answer_text"] for q in bb_fill + ad_fill)
+
+        # 4. Verify zero duplicate question texts within Unit 1 same (source_type, section_key)
+        all_u1 = client.get("/api/chapters/1/questions", headers=stu_headers).json()
+        seen_keys = set()
+        for q in all_u1:
+            k = (q["source_type"], q["section_key"], q["marks"], q["question_text"].strip().lower()[:100])
+            assert k not in seen_keys, f"Duplicate found in Unit 1: {k}"
+            seen_keys.add(k)
+
+        # 5. Verify completed progress toggle is preserved across section views
+        qid = bb_mcq[0]["id"]
+        assert client.post(f"/api/progress/{qid}", json={"is_completed": True}, headers=stu_headers).status_code == 200
+        bb_after = client.get(
+            "/api/chapters/1/questions?section_key=choose_correct_answer&source_type=BOOK%20BACK",
+            headers=stu_headers,
+        ).json()
+        assert bb_after[0]["is_completed"] is True
+
+        # 6. Admin endpoints: question-counts, duplicates, missing_answer filter, 3-mark CRUD
+        cnt_res = client.get("/api/admin/question-counts", headers=adm_headers)
+        assert cnt_res.status_code == 200
+        assert len(cnt_res.json()) == 23
+
+        dup_res = client.get("/api/admin/duplicates", headers=adm_headers)
+        assert dup_res.status_code == 200
+
+        miss_res = client.get("/api/admin/questions?missing_answer=true&limit=20", headers=adm_headers)
+        assert miss_res.status_code == 200
+        assert len(miss_res.json()) > 0
+
+        cr_res = client.post(
+            "/api/admin/questions",
+            json={
+                "subject_id": u1_detail["subject_id"],
+                "chapter_id": u1_detail["id"],
+                "marks": 3,
+                "question_type": "short_answer",
+                "source_type": "ADDITIONAL QUESTIONS",
+                "section_title": "Answer Briefly",
+                "question_text": "Temp 3-mark test question",
+                "answer_text": "Temp 3-mark answer",
+                "status": "pending",
+            },
+            headers=adm_headers,
+        )
+        assert cr_res.status_code == 201
+        created_id = cr_res.json()["id"]
+        assert cr_res.json()["marks"] == 3
+        assert cr_res.json()["source_type"] == "ADDITIONAL QUESTIONS"
+        assert client.delete(f"/api/admin/questions/{created_id}", headers=adm_headers).status_code == 200
+
+
+

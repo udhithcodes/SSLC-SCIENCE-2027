@@ -21,6 +21,7 @@ from ..schemas.schemas import (
     ChapterDetailOut,
     QuestionOut,
     SearchResultsOut,
+    SectionSummaryOut,
     SubjectWithChaptersOut,
 )
 
@@ -48,8 +49,12 @@ def _serialize_question(
         original_number=q.original_number,
         marks=q.marks,
         question_type=q.question_type,
+        source_type=getattr(q, "source_type", "BOOK BACK") or "BOOK BACK",
         source_group=q.source_group,
         source_section=q.source_section,
+        section_key=getattr(q, "section_key", "general") or "general",
+        section_title=getattr(q, "section_title", "General Questions") or "General Questions",
+        section_order=getattr(q, "section_order", 1) or 1,
         question_text=q.question_text,
         options_json=q.options_json or [],
         match_pairs_json=q.match_pairs_json or {},
@@ -59,6 +64,7 @@ def _serialize_question(
         needs_mark_verification=q.needs_mark_verification,
         in_unit_test=q.in_unit_test,
         review_note=q.review_note,
+        pdf_filename=getattr(q, "pdf_filename", "") or "",
         pdf_page=q.pdf_page,
         answer=AnswerOut.model_validate(ans, from_attributes=True) if ans else None,
         is_bookmarked=q.id in bookmarked_ids,
@@ -77,20 +83,76 @@ def list_subjects_and_chapters(
         chapters = db.query(Chapter).order_by(Chapter.unit_number).all()
 
         counts_rows = (
-            db.query(Question.chapter_id, Question.marks, func.count(Question.id))
-            .filter(Question.status == "published")
-            .group_by(Question.chapter_id, Question.marks)
+            db.query(Question.chapter_id, Question.marks, Question.source_type, Question.status, func.count(Question.id))
+            .filter(Question.status != "archived")
+            .group_by(Question.chapter_id, Question.marks, Question.source_type, Question.status)
             .all()
         )
         chapter_mark_counts: Dict[str, Dict[str, int]] = {}
         chapter_totals: Dict[str, int] = {}
-        for cid, m, cnt in counts_rows:
-            chapter_mark_counts.setdefault(cid, {"1": 0, "2": 0, "4": 0, "7": 0})
-            chapter_mark_counts[cid][str(m)] = cnt
+        chapter_bb: Dict[str, int] = {}
+        chapter_add: Dict[str, int] = {}
+        for cid, m, src_t, st, cnt in counts_rows:
+            if st != "published":
+                continue
+            chapter_mark_counts.setdefault(cid, {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "7": 0})
+            chapter_mark_counts[cid][str(m)] = chapter_mark_counts[cid].get(str(m), 0) + cnt
             chapter_totals[cid] = chapter_totals.get(cid, 0) + cnt
+            if src_t == "BOOK BACK":
+                chapter_bb[cid] = chapter_bb.get(cid, 0) + cnt
+            else:
+                chapter_add[cid] = chapter_add.get(cid, 0) + cnt
+
+        sec_rows = (
+            db.query(
+                Question.chapter_id,
+                Question.section_key,
+                Question.section_title,
+                Question.section_order,
+                Question.source_type,
+                Question.status,
+                func.count(Question.id),
+            )
+            .filter(Question.status != "archived")
+            .group_by(
+                Question.chapter_id,
+                Question.section_key,
+                Question.section_title,
+                Question.section_order,
+                Question.source_type,
+                Question.status,
+            )
+            .all()
+        )
+        sections_by_chapter: Dict[str, Dict[str, Dict]] = {}
+        for cid, skey, stitle, sorder, src_t, st, cnt in sec_rows:
+            cmap = sections_by_chapter.setdefault(cid, {})
+            entry = cmap.setdefault(
+                skey,
+                {
+                    "section_key": skey,
+                    "section_title": stitle,
+                    "section_order": sorder,
+                    "book_back_count": 0,
+                    "additional_count": 0,
+                    "total_count": 0,
+                    "pending_count": 0,
+                },
+            )
+            if sorder < entry["section_order"]:
+                entry["section_order"] = sorder
+            if st == "published":
+                if src_t == "BOOK BACK":
+                    entry["book_back_count"] += cnt
+                else:
+                    entry["additional_count"] += cnt
+                entry["total_count"] += cnt
+            elif st == "pending":
+                entry["pending_count"] += cnt
 
         chapters_by_subject: Dict[str, List[dict]] = {}
         for ch in chapters:
+            secs = sorted(sections_by_chapter.get(ch.id, {}).values(), key=lambda x: (x["section_order"], x["section_title"]))
             chapters_by_subject.setdefault(ch.subject_id, []).append({
                 "id": ch.id,
                 "subject_id": ch.subject_id,
@@ -100,7 +162,10 @@ def list_subjects_and_chapters(
                 "description": ch.description,
                 "display_order": ch.display_order,
                 "total_questions": chapter_totals.get(ch.id, 0),
-                "counts_by_marks": chapter_mark_counts.get(ch.id, {"1": 0, "2": 0, "4": 0, "7": 0}),
+                "book_back_count": chapter_bb.get(ch.id, 0),
+                "additional_count": chapter_add.get(ch.id, 0),
+                "counts_by_marks": chapter_mark_counts.get(ch.id, {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "7": 0}),
+                "sections": secs,
             })
 
         base_data = [
@@ -163,16 +228,69 @@ def get_chapter_detail(
     subj = db.get(Subject, ch.subject_id)
 
     counts_rows = (
-        db.query(Question.marks, func.count(Question.id))
+        db.query(Question.marks, Question.source_type, func.count(Question.id))
         .filter(Question.chapter_id == ch.id, Question.status == "published")
-        .group_by(Question.marks)
+        .group_by(Question.marks, Question.source_type)
         .all()
     )
-    counts_by_marks = {"1": 0, "2": 0, "4": 0, "7": 0}
+    counts_by_marks = {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "7": 0}
     total = 0
-    for m, cnt in counts_rows:
-        counts_by_marks[str(m)] = cnt
+    book_back_count = 0
+    additional_count = 0
+    for m, src_t, cnt in counts_rows:
+        counts_by_marks[str(m)] = counts_by_marks.get(str(m), 0) + cnt
         total += cnt
+        if src_t == "BOOK BACK":
+            book_back_count += cnt
+        else:
+            additional_count += cnt
+
+    sec_rows = (
+        db.query(
+            Question.section_key,
+            Question.section_title,
+            Question.section_order,
+            Question.source_type,
+            Question.status,
+            func.count(Question.id),
+        )
+        .filter(Question.chapter_id == ch.id, Question.status != "archived")
+        .group_by(
+            Question.section_key,
+            Question.section_title,
+            Question.section_order,
+            Question.source_type,
+            Question.status,
+        )
+        .all()
+    )
+    sec_map: Dict[str, Dict] = {}
+    for skey, stitle, sorder, src_t, st, cnt in sec_rows:
+        entry = sec_map.setdefault(
+            skey,
+            {
+                "section_key": skey,
+                "section_title": stitle,
+                "section_order": sorder,
+                "book_back_count": 0,
+                "additional_count": 0,
+                "total_count": 0,
+                "pending_count": 0,
+            },
+        )
+        if st == "published":
+            if src_t == "BOOK BACK":
+                entry["book_back_count"] += cnt
+            else:
+                entry["additional_count"] += cnt
+            entry["total_count"] += cnt
+        elif st == "pending":
+            entry["pending_count"] += cnt
+
+    sections = [
+        SectionSummaryOut(**v)
+        for v in sorted(sec_map.values(), key=lambda x: (x["section_order"], x["section_title"]))
+    ]
 
     completed_count = 0
     if user:
@@ -200,8 +318,12 @@ def get_chapter_detail(
         description=ch.description,
         display_order=ch.display_order,
         total_questions=total,
+        book_back_count=book_back_count,
+        additional_count=additional_count,
+        total_sections=len(sections),
         counts_by_marks=counts_by_marks,
         completed_count=completed_count,
+        sections=sections,
         notes_json=ch.notes_json or {},
     )
 
@@ -213,10 +335,19 @@ def get_chapter_questions(
     q: Optional[str] = Query(default=None),
     question_type: Optional[str] = Query(default=None),
     source_group: Optional[str] = Query(default=None),
+    section_key: Optional[str] = Query(default=None),
+    source_type: Optional[str] = Query(default=None),
     db: Session = Depends(get_db),
     user: Optional[Profile] = Depends(get_optional_user),
 ):
-    is_default_query = marks is None and not (q and q.strip()) and not question_type and not source_group
+    is_default_query = (
+        marks is None
+        and not (q and q.strip())
+        and not question_type
+        and not source_group
+        and not section_key
+        and not source_type
+    )
     cache_key = f"curriculum:unit_qs:{unit_number}"
 
     if is_default_query:
@@ -269,17 +400,22 @@ def get_chapter_questions(
         query = query.filter(Question.question_type == question_type)
     if source_group:
         query = query.filter(Question.source_group == source_group)
+    if section_key:
+        query = query.filter(Question.section_key == section_key)
+    if source_type:
+        query = query.filter(Question.source_type == source_type)
     if q and q.strip():
         term = f"%{q.strip()}%"
         query = query.outerjoin(Answer, Answer.question_id == Question.id).filter(
             or_(
                 Question.question_text.ilike(term),
                 Question.source_section.ilike(term),
+                Question.section_title.ilike(term),
                 Answer.answer_text.ilike(term),
             )
         )
 
-    questions = query.order_by(Question.marks, Question.question_number).all()
+    questions = query.order_by(Question.section_order, Question.source_type, Question.marks, Question.question_number).all()
 
     subj_map = {subj.id: subj} if subj else {}
     chap_map = {ch.id: ch}

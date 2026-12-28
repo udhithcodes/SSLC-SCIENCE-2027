@@ -44,7 +44,7 @@ export function Layout({ children }: LayoutProps) {
 
   const [subjects, setSubjects] = useState<SubjectWithChapters[]>(() => {
     try {
-      const cached = sessionStorage.getItem('sslc_subjects_cache');
+      const cached = sessionStorage.getItem('sslc_subjects_v2_cache');
       return cached ? JSON.parse(cached) : [];
     } catch {
       return [];
@@ -56,6 +56,7 @@ export function Layout({ children }: LayoutProps) {
     biology: true,
     'computer-science': true,
   });
+  const [expandedUnits, setExpandedUnits] = useState<Record<number, boolean>>({ 1: true });
   const [sidebarOpenMobile, setSidebarOpenMobile] = useState(false);
   const [sidebarCollapsedDesktop, setSidebarCollapsedDesktop] = useState(false);
   const [chapterFilter, setChapterFilter] = useState('');
@@ -67,7 +68,7 @@ export function Layout({ children }: LayoutProps) {
       .then((data) => {
         setSubjects(data);
         try {
-          sessionStorage.setItem('sslc_subjects_cache', JSON.stringify(data));
+          sessionStorage.setItem('sslc_subjects_v2_cache', JSON.stringify(data));
         } catch {
           // ignore storage quota errors
         }
@@ -77,6 +78,11 @@ export function Layout({ children }: LayoutProps) {
 
   useEffect(() => {
     setSidebarOpenMobile(false);
+    const m = location.pathname.match(/^\/unit\/(\d+)/);
+    if (m) {
+      const u = Number(m[1]);
+      setExpandedUnits((prev) => (prev[u] ? prev : { ...prev, [u]: true }));
+    }
   }, [location.pathname]);
 
   const filteredSubjects = useMemo(() => {
@@ -89,7 +95,8 @@ export function Layout({ children }: LayoutProps) {
           (ch) =>
             ch.title.toLowerCase().includes(q) ||
             `unit ${ch.unit_number}`.includes(q) ||
-            String(ch.unit_number) === q,
+            String(ch.unit_number) === q ||
+            (ch.sections || []).some((sec) => sec.section_title.toLowerCase().includes(q)),
         ),
       }))
       .filter((subj) => subj.chapters.length > 0 || subj.name.toLowerCase().includes(q));
@@ -97,6 +104,10 @@ export function Layout({ children }: LayoutProps) {
 
   const toggleSubject = (slug: string) => {
     setExpandedSubjects((prev) => ({ ...prev, [slug]: !prev[slug] }));
+  };
+
+  const toggleUnit = (unitNum: number) => {
+    setExpandedUnits((prev) => ({ ...prev, [unitNum]: !prev[unitNum] }));
   };
 
   const prefetchUnit = (unitNumber: number) => {
@@ -177,7 +188,7 @@ export function Layout({ children }: LayoutProps) {
             type="text"
             value={chapterFilter}
             onChange={(e) => setChapterFilter(e.target.value)}
-            placeholder="Find unit or chapter..."
+            placeholder="Find unit or section..."
             className="w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] py-1.5 pl-8 pr-3 text-xs text-[#302424] placeholder-[#AC9F92] focus:border-[#B79E7E] focus:outline-none"
           />
         </div>
@@ -219,25 +230,90 @@ export function Layout({ children }: LayoutProps) {
 
                 {isOpen && (
                   <div className="ml-2 space-y-0.5 border-l-2 border-[#E7DCCB] pl-2">
-                    {subj.chapters.map((ch) => (
-                      <NavLink
-                        key={ch.id}
-                        to={`/unit/${ch.unit_number}`}
-                        onMouseEnter={() => prefetchUnit(ch.unit_number)}
-                        onMouseLeave={cancelPrefetch}
-                        className={({ isActive }) =>
-                          `flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors ${
-                            isActive
-                              ? 'bg-[#302424] font-semibold text-[#FCF4EE]'
-                              : 'text-[#433333] hover:bg-[#E7DCCB]/70'
-                          }`
-                        }
-                      >
-                        <span className="truncate">
-                          Unit {ch.unit_number} – {ch.title}
-                        </span>
-                      </NavLink>
-                    ))}
+                    {subj.chapters.map((ch) => {
+                      const hasSections = (ch.sections || []).length > 0;
+                      const qFilter = chapterFilter.trim().toLowerCase();
+                      const isUnitExpanded =
+                        Boolean(expandedUnits[ch.unit_number]) ||
+                        (Boolean(qFilter) &&
+                          (ch.sections || []).some((s) => s.section_title.toLowerCase().includes(qFilter)));
+                      const visibleSections = qFilter
+                        ? (ch.sections || []).filter(
+                            (s) =>
+                              s.section_title.toLowerCase().includes(qFilter) ||
+                              ch.title.toLowerCase().includes(qFilter) ||
+                              `unit ${ch.unit_number}`.includes(qFilter),
+                          )
+                        : ch.sections || [];
+
+                      return (
+                        <div key={ch.id} className="space-y-0.5">
+                          <div className="flex items-center gap-0.5">
+                            {hasSections && (
+                              <button
+                                type="button"
+                                aria-label={`Toggle Unit ${ch.unit_number} sections`}
+                                onClick={() => toggleUnit(ch.unit_number)}
+                                className="rounded p-1 text-[#AC9F92] hover:bg-[#E7DCCB]/70 hover:text-[#302424]"
+                              >
+                                {isUnitExpanded ? (
+                                  <ChevronDown className="h-3 w-3" />
+                                ) : (
+                                  <ChevronRight className="h-3 w-3" />
+                                )}
+                              </button>
+                            )}
+                            <NavLink
+                              to={`/unit/${ch.unit_number}`}
+                              end
+                              onMouseEnter={() => prefetchUnit(ch.unit_number)}
+                              onMouseLeave={cancelPrefetch}
+                              onClick={() =>
+                                setExpandedUnits((prev) => ({ ...prev, [ch.unit_number]: true }))
+                              }
+                              className={({ isActive }) =>
+                                `flex flex-1 items-center justify-between rounded-md px-2 py-1.5 text-xs transition-colors min-w-0 ${
+                                  isActive
+                                    ? 'bg-[#302424] font-semibold text-[#FCF4EE]'
+                                    : 'text-[#433333] hover:bg-[#E7DCCB]/70'
+                                }`
+                              }
+                            >
+                              <span className="truncate">
+                                Unit {ch.unit_number} – {ch.title}
+                              </span>
+                            </NavLink>
+                          </div>
+
+                          {hasSections && isUnitExpanded && (
+                            <div className="ml-4 space-y-0.5 border-l border-[#E7DCCB] pl-2 py-0.5">
+                              {visibleSections.map((sec) => (
+                                <NavLink
+                                  key={sec.section_key}
+                                  to={`/unit/${ch.unit_number}/section/${sec.section_key}`}
+                                  onMouseEnter={() => prefetchUnit(ch.unit_number)}
+                                  onMouseLeave={cancelPrefetch}
+                                  className={({ isActive }) =>
+                                    `flex items-center justify-between gap-1 rounded px-2 py-1 text-[11px] leading-tight transition-colors ${
+                                      isActive
+                                        ? 'bg-[#B79E7E]/45 font-bold text-[#302424]'
+                                        : 'text-[#6B5B53] hover:bg-[#E7DCCB]/60 hover:text-[#302424]'
+                                    }`
+                                  }
+                                >
+                                  <span className="truncate">
+                                    {sec.section_order}. {sec.section_title}
+                                  </span>
+                                  <span className="shrink-0 text-[10px] font-medium text-[#AC9F92]">
+                                    {sec.total_count > 0 ? sec.total_count : sec.pending_count > 0 ? `${sec.pending_count}p` : 0}
+                                  </span>
+                                </NavLink>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>

@@ -187,6 +187,16 @@ class AuthTokenOut(BaseModel):
     profile: ProfileOut
 
 
+class SectionSummaryOut(BaseModel):
+    section_key: str
+    section_title: str
+    section_order: int
+    book_back_count: int = 0
+    additional_count: int = 0
+    total_count: int = 0
+    pending_count: int = 0
+
+
 class ChapterBriefOut(BaseModel):
     id: str
     subject_id: str
@@ -196,8 +206,11 @@ class ChapterBriefOut(BaseModel):
     description: str
     display_order: int
     total_questions: int = 0
+    book_back_count: int = 0
+    additional_count: int = 0
     counts_by_marks: Dict[str, int] = Field(default_factory=dict)
     completed_count: int = 0
+    sections: List[SectionSummaryOut] = Field(default_factory=list)
 
 
 class SubjectWithChaptersOut(BaseModel):
@@ -212,6 +225,7 @@ class SubjectWithChaptersOut(BaseModel):
 class ChapterDetailOut(ChapterBriefOut):
     subject_name: str
     subject_slug: str
+    total_sections: int = 0
     notes_json: Dict[str, Any] = Field(default_factory=dict)
 
 
@@ -234,8 +248,12 @@ class QuestionOut(BaseModel):
     original_number: str
     marks: int
     question_type: str
+    source_type: str = "BOOK BACK"
     source_group: str
     source_section: str
+    section_key: str = "general"
+    section_title: str = "General Questions"
+    section_order: int = 1
     question_text: str
     options_json: List[Dict[str, Any]] = Field(default_factory=list)
     match_pairs_json: Dict[str, Any] = Field(default_factory=dict)
@@ -245,6 +263,7 @@ class QuestionOut(BaseModel):
     needs_mark_verification: bool
     in_unit_test: bool
     review_note: str = ""
+    pdf_filename: str = ""
     pdf_page: Optional[int] = None
     answer: Optional[AnswerOut] = None
     is_bookmarked: bool = False
@@ -446,8 +465,14 @@ class AdminQuestionUpdateIn(BaseModel):
     chapter_id: Optional[str] = None
     marks: Optional[int] = Field(default=None, ge=1, le=7)
     question_type: Optional[str] = None
+    source_type: Optional[str] = Field(default=None, pattern="^(BOOK BACK|ADDITIONAL QUESTIONS)$")
     source_group: Optional[str] = None
     source_section: Optional[str] = None
+    section_key: Optional[str] = None
+    section_title: Optional[str] = None
+    section_order: Optional[int] = None
+    pdf_filename: Optional[str] = None
+    pdf_page: Optional[int] = None
     question_text: Optional[str] = None
     options_json: Optional[List[Dict[str, Any]]] = None
     status: Optional[str] = Field(default=None, pattern="^(published|pending|archived)$")
@@ -464,8 +489,14 @@ class AdminQuestionCreateIn(BaseModel):
     chapter_id: str
     marks: int = Field(..., ge=1, le=7)
     question_type: str = "short_answer"
-    source_group: str = "Admin Added"
+    source_type: str = Field(default="BOOK BACK", pattern="^(BOOK BACK|ADDITIONAL QUESTIONS)$")
+    source_group: str = "Textbook Evaluation"
     source_section: str = "Manual Entry"
+    section_key: str = "general"
+    section_title: str = "General Questions"
+    section_order: int = 1
+    pdf_filename: str = ""
+    pdf_page: Optional[int] = None
     original_number: str = "1"
     question_text: str
     options_json: List[Dict[str, Any]] = Field(default_factory=list)
@@ -475,6 +506,51 @@ class AdminQuestionCreateIn(BaseModel):
     status: str = Field(default="pending", pattern="^(published|pending|archived)$")
     needs_mark_verification: bool = False
     review_note: str = ""
+
+
+class AdminSectionCountRowOut(BaseModel):
+    section_key: str
+    section_title: str
+    section_order: int
+    book_back_count: int
+    additional_count: int
+    published_count: int
+    pending_count: int
+    missing_answer_count: int
+    total_count: int
+
+
+class AdminUnitCountSummaryOut(BaseModel):
+    chapter_id: str
+    unit_number: int
+    unit_title: str
+    subject_name: str
+    book_back_count: int
+    additional_count: int
+    published_count: int
+    pending_count: int
+    missing_answer_count: int
+    total_count: int
+    sections: List[AdminSectionCountRowOut] = Field(default_factory=list)
+
+
+class AdminDuplicateItemOut(BaseModel):
+    id: str
+    unit_number: int
+    chapter_title: str
+    source_type: str
+    section_title: str
+    marks: int
+    status: str
+    question_text: str
+    pdf_page: Optional[int] = None
+
+
+class AdminDuplicateGroupOut(BaseModel):
+    normalized_key: str
+    count: int
+    same_unit: bool
+    items: List[AdminDuplicateItemOut] = Field(default_factory=list)
 
 
 class AdminChapterCreateIn(BaseModel):

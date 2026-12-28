@@ -171,8 +171,9 @@ class PdfUpload(Base):
 class Question(Base):
     __tablename__ = "questions"
     __table_args__ = (
-        CheckConstraint("marks IN (1, 2, 4, 7)", name="ck_questions_marks"),
+        CheckConstraint("marks IN (1, 2, 3, 4, 5, 7)", name="ck_questions_marks"),
         CheckConstraint("status IN ('published', 'pending', 'archived')", name="ck_questions_status"),
+        CheckConstraint("source_type IN ('BOOK BACK', 'ADDITIONAL QUESTIONS')", name="ck_questions_source_type"),
     )
 
     id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True, default=new_uuid)
@@ -183,8 +184,12 @@ class Question(Base):
     original_number: Mapped[str] = mapped_column(String(32), default="", nullable=False)
     marks: Mapped[int] = mapped_column(Integer, nullable=False, index=True)
     question_type: Mapped[str] = mapped_column(String(40), default="short_answer", nullable=False)
+    source_type: Mapped[str] = mapped_column(String(32), default="BOOK BACK", nullable=False, index=True)
     source_group: Mapped[str] = mapped_column(String(80), default="Textbook Evaluation", nullable=False)
     source_section: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    section_key: Mapped[str] = mapped_column(String(80), default="general", nullable=False, index=True)
+    section_title: Mapped[str] = mapped_column(String(180), default="General Questions", nullable=False)
+    section_order: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     question_text: Mapped[str] = mapped_column(Text, nullable=False)
     options_json: Mapped[List[Dict[str, Any]]] = mapped_column(JsonType, default=list, nullable=False)
     match_pairs_json: Mapped[Dict[str, Any]] = mapped_column(JsonType, default=dict, nullable=False)
@@ -194,6 +199,7 @@ class Question(Base):
     needs_mark_verification: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     in_unit_test: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     review_note: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    pdf_filename: Mapped[str] = mapped_column(String(255), default="", nullable=False)
     pdf_page: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)

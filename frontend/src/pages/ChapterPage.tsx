@@ -25,7 +25,8 @@ const MARK_TABS: Array<{ marks: 1 | 2 | 4 | 7; label: string }> = [
 const PAGE_BATCH = 20;
 
 export function ChapterPage() {
-  const { unitNumber } = useParams<{ unitNumber: string }>();
+  const { unitNumber, sectionKey } = useParams<{ unitNumber: string; sectionKey?: string }>();
+  const [activeSourceTab, setActiveSourceTab] = useState<'BOOK BACK' | 'ADDITIONAL QUESTIONS'>('BOOK BACK');
   const unitNum = Number(unitNumber || 1);
 
   const chapKey = `chapter:${unitNum}`;
@@ -44,6 +45,11 @@ export function ChapterPage() {
   const [loading, setLoading] = useState(() => !(cachedChap?.data && cachedQs?.data));
   const [error, setError] = useState('');
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_BATCH);
+    setSearchTerm('');
+  }, [unitNum, sectionKey]);
 
   useEffect(() => {
     let active = true;
@@ -364,132 +370,478 @@ export function ChapterPage() {
         )}
       </section>
 
-      {/* Four Mark Category Tabs + Controls */}
-      <section className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {/* 1-Mark / 2-Mark / 4-Mark / 7-Mark Tabs */}
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist">
-            {MARK_TABS.map((tab) => {
-              const count = chapter.counts_by_marks?.[String(tab.marks)] ?? 0;
-              const isActive = activeMarks === tab.marks;
-              return (
-                <button
-                  key={tab.marks}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => {
-                    setActiveMarks(tab.marks);
-                    setSourceFilter('ALL');
-                  }}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? 'bg-[#302424] text-[#FCF4EE]'
-                      : 'border border-[#E7DCCB] bg-[#FFFAF5] text-[#302424] hover:bg-[#E7DCCB]'
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  <span
-                    className={`rounded-md px-1.5 py-0.5 text-xs ${
-                      isActive ? 'bg-[#B79E7E] text-[#302424]' : 'bg-[#E7DCCB] text-[#302424]'
-                    }`}
+      {/* Two-Source Section View OR Unit Overview & Mark Filter */}
+      {(() => {
+        const sections = chapter.sections || [];
+        const activeSectionObj = sectionKey
+          ? sections.find((s) => s.section_key === sectionKey)
+          : undefined;
+        const unitCompletedCount = questions.filter((q) => q.is_completed).length;
+        const unitBookBackCount = questions.filter(
+          (q) => (q.source_type || (q.in_unit_test || q.source_group?.toLowerCase().includes('additional') ? 'ADDITIONAL QUESTIONS' : 'BOOK BACK')) === 'BOOK BACK',
+        ).length;
+        const unitAdditionalCount = questions.length - unitBookBackCount;
+
+        if (activeSectionObj || sectionKey) {
+          const secTitle = activeSectionObj?.section_title || sectionKey?.replace(/_/g, ' ') || 'Section';
+          const secQuestions = questions.filter((q) => q.section_key === sectionKey);
+          const bbQuestions = secQuestions.filter(
+            (q) => (q.source_type || (q.in_unit_test || q.source_group?.toLowerCase().includes('additional') ? 'ADDITIONAL QUESTIONS' : 'BOOK BACK')) === 'BOOK BACK',
+          );
+          const addQuestions = secQuestions.filter(
+            (q) => (q.source_type || (q.in_unit_test || q.source_group?.toLowerCase().includes('additional') ? 'ADDITIONAL QUESTIONS' : 'BOOK BACK')) === 'ADDITIONAL QUESTIONS',
+          );
+          const bbCompleted = bbQuestions.filter((q) => q.is_completed).length;
+          const addCompleted = addQuestions.filter((q) => q.is_completed).length;
+          const combinedCompleted = bbCompleted + addCompleted;
+          const combinedTotal = secQuestions.length;
+          const pendingInSec = activeSectionObj?.pending_count || 0;
+
+          const activePool = activeSourceTab === 'BOOK BACK' ? bbQuestions : addQuestions;
+          const qTerm = searchTerm.trim().toLowerCase();
+          const secFiltered = qTerm
+            ? activePool.filter(
+                (q) =>
+                  q.question_text.toLowerCase().includes(qTerm) ||
+                  (q.answer?.answer_text || '').toLowerCase().includes(qTerm) ||
+                  q.source_section.toLowerCase().includes(qTerm),
+              )
+            : activePool;
+          const secVisible = secFiltered.slice(0, visibleCount);
+          const secHasMore = visibleCount < secFiltered.length;
+
+          return (
+            <div className="space-y-4">
+              {/* Breadcrumb + Quick Section Switcher */}
+              <section className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#433333]">
+                    <Link to="/dashboard" className="hover:text-[#302424] hover:underline">
+                      Science
+                    </Link>
+                    <span>/</span>
+                    <span>{chapter.subject_name}</span>
+                    <span>/</span>
+                    <Link
+                      to={`/unit/${chapter.unit_number}`}
+                      className="font-semibold text-[#302424] hover:underline"
+                    >
+                      Unit {chapter.unit_number} – {chapter.title}
+                    </Link>
+                    <span>/</span>
+                    <span className="rounded-md bg-[#302424] px-2 py-0.5 font-semibold text-[#FCF4EE]">
+                      {secTitle}
+                    </span>
+                  </div>
+
+                  <Link
+                    to={`/unit/${chapter.unit_number}`}
+                    className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-1 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB]"
                   >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                    Unit Overview
+                  </Link>
+                </div>
 
-          {/* Search within chapter & Show/Hide All */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 sm:w-56 sm:flex-none">
-              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#AC9F92]" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search in this unit..."
-                className="w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] py-1.5 pl-8 pr-3 text-xs text-[#302424] placeholder-[#AC9F92] focus:border-[#B79E7E] focus:outline-none"
-              />
-            </div>
+                {/* Combined & Source Statistics */}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <div className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3.5 py-2.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[#AC9F92]">
+                      Book Back
+                    </p>
+                    <p className="mt-0.5 text-sm font-bold text-[#302424]">
+                      {bbQuestions.length} Questions{' '}
+                      <span className="text-xs font-medium text-[#433333]">
+                        ({bbCompleted} completed)
+                      </span>
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3.5 py-2.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[#AC9F92]">
+                      Additional Questions
+                    </p>
+                    <p className="mt-0.5 text-sm font-bold text-[#302424]">
+                      {addQuestions.length} Questions{' '}
+                      <span className="text-xs font-medium text-[#433333]">
+                        ({addCompleted} completed)
+                      </span>
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3.5 py-2.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[#AC9F92]">
+                      Combined Section Total
+                    </p>
+                    <p className="mt-0.5 text-sm font-bold text-[#302424]">
+                      {combinedTotal} Questions{' '}
+                      <span className="text-xs font-medium text-[#433333]">
+                        ({combinedCompleted} completed)
+                      </span>
+                    </p>
+                  </div>
+                </div>
 
-            {sourceGroups.length > 1 && (
-              <select
-                value={sourceFilter}
-                onChange={(e) => setSourceFilter(e.target.value)}
-                className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-2.5 py-1.5 text-xs font-medium text-[#302424] focus:outline-none"
-              >
-                <option value="ALL">All Sources</option>
-                {sourceGroups.map((g) => (
-                  <option key={g} value={g}>
-                    {g}
-                  </option>
-                ))}
-              </select>
-            )}
+                {/* Two-Source Tabs + Section Controls */}
+                <div className="flex flex-col gap-3 pt-1 lg:flex-row lg:items-center lg:justify-between">
+                  <div className="flex flex-wrap gap-2" role="tablist" aria-label="Question Sources">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeSourceTab === 'BOOK BACK'}
+                      onClick={() => setActiveSourceTab('BOOK BACK')}
+                      className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold tracking-wide uppercase transition-colors ${
+                        activeSourceTab === 'BOOK BACK'
+                          ? 'bg-[#302424] text-[#FCF4EE]'
+                          : 'border border-[#E7DCCB] bg-[#FFFAF5] text-[#302424] hover:bg-[#E7DCCB]'
+                      }`}
+                    >
+                      <span>BOOK BACK QUESTIONS</span>
+                      <span
+                        className={`rounded-md px-1.5 py-0.5 text-xs ${
+                          activeSourceTab === 'BOOK BACK'
+                            ? 'bg-[#B79E7E] text-[#302424]'
+                            : 'bg-[#E7DCCB] text-[#302424]'
+                        }`}
+                      >
+                        {bbQuestions.length}
+                      </span>
+                    </button>
 
-            <button
-              type="button"
-              onClick={() => setGlobalShowAnswers((prev) => (prev === false ? true : false))}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-1.5 text-xs font-medium text-[#302424] hover:bg-[#E7DCCB]"
-            >
-              {globalShowAnswers === false ? (
-                <>
-                  <Eye className="h-3.5 w-3.5" /> Show All Answers
-                </>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeSourceTab === 'ADDITIONAL QUESTIONS'}
+                      onClick={() => setActiveSourceTab('ADDITIONAL QUESTIONS')}
+                      className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold tracking-wide uppercase transition-colors ${
+                        activeSourceTab === 'ADDITIONAL QUESTIONS'
+                          ? 'bg-[#302424] text-[#FCF4EE]'
+                          : 'border border-[#E7DCCB] bg-[#FFFAF5] text-[#302424] hover:bg-[#E7DCCB]'
+                      }`}
+                    >
+                      <span>ADDITIONAL QUESTIONS</span>
+                      <span
+                        className={`rounded-md px-1.5 py-0.5 text-xs ${
+                          activeSourceTab === 'ADDITIONAL QUESTIONS'
+                            ? 'bg-[#B79E7E] text-[#302424]'
+                            : 'bg-[#E7DCCB] text-[#302424]'
+                        }`}
+                      >
+                        {addQuestions.length}
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="relative flex-1 sm:w-56 sm:flex-none">
+                      <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#AC9F92]" />
+                      <input
+                        type="text"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        placeholder={`Search in ${secTitle}...`}
+                        className="w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] py-1.5 pl-8 pr-3 text-xs text-[#302424] placeholder-[#AC9F92] focus:border-[#B79E7E] focus:outline-none"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setGlobalShowAnswers((prev) => (prev === false ? true : false))}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-1.5 text-xs font-medium text-[#302424] hover:bg-[#E7DCCB]"
+                    >
+                      {globalShowAnswers === false ? (
+                        <>
+                          <Eye className="h-3.5 w-3.5" /> Show All Answers
+                        </>
+                      ) : (
+                        <>
+                          <EyeOff className="h-3.5 w-3.5" /> Hide All Answers
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              {/* Questions for Selected Source Tab */}
+              {secFiltered.length === 0 ? (
+                <div className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-8 text-center">
+                  <p className="text-sm font-semibold text-[#302424]">
+                    {qTerm
+                      ? `No ${activeSourceTab} match "${searchTerm}" in ${secTitle}.`
+                      : `No ${activeSourceTab === 'BOOK BACK' ? 'Book Back Questions' : 'Additional Questions'} available in "${secTitle}" for Unit ${chapter.unit_number}.`}
+                  </p>
+                  <p className="mt-1.5 text-xs text-[#433333]">
+                    {pendingInSec > 0 && activeSourceTab === 'ADDITIONAL QUESTIONS'
+                      ? `${pendingInSec} questions from the Unit Test / source PDF do not have printed answers in the guide and are queued for Admin verification.`
+                      : 'The Don Science Guide PDF does not include questions under this source for this section.'}
+                  </p>
+                  {!qTerm && (activeSourceTab === 'BOOK BACK' ? addQuestions.length > 0 : bbQuestions.length > 0) && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveSourceTab(activeSourceTab === 'BOOK BACK' ? 'ADDITIONAL QUESTIONS' : 'BOOK BACK')
+                      }
+                      className="mt-4 rounded-xl bg-[#302424] px-4 py-2 text-xs font-semibold text-[#FCF4EE]"
+                    >
+                      Switch to {activeSourceTab === 'BOOK BACK' ? 'Additional Questions' : 'Book Back Questions'} (
+                      {activeSourceTab === 'BOOK BACK' ? addQuestions.length : bbQuestions.length})
+                    </button>
+                  )}
+                </div>
               ) : (
-                <>
-                  <EyeOff className="h-3.5 w-3.5" /> Hide All Answers
-                </>
+                <div className="space-y-4">
+                  {secVisible.map((q, idx) => (
+                    <QuestionCard
+                      key={q.id}
+                      question={q}
+                      displayIndex={idx + 1}
+                      forceShowAnswer={globalShowAnswers}
+                      onToggleBookmark={handleToggleBookmark}
+                      onToggleCompleted={handleToggleCompleted}
+                    />
+                  ))}
+                  {secHasMore && (
+                    <div ref={loadMoreRef} className="flex items-center justify-center gap-3 py-4">
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount((v) => v + PAGE_BATCH)}
+                        className="rounded-xl border border-[#B79E7E] bg-[#FFFAF5] px-4 py-2 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB]"
+                      >
+                        Load More ({secFiltered.length - secVisible.length} remaining)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount(secFiltered.length)}
+                        className="rounded-xl bg-[#302424] px-4 py-2 text-xs font-semibold text-[#FCF4EE] hover:bg-[#433333]"
+                      >
+                        Show All ({secFiltered.length})
+                      </button>
+                    </div>
+                  )}
+                </div>
               )}
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Questions List */}
-      {filteredQuestions.length === 0 ? (
-        <div className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-8 text-center">
-          <p className="text-sm font-medium text-[#302424]">
-            No {activeMarks}-mark questions match your current filter in Unit {chapter.unit_number}.
-          </p>
-          <p className="mt-1 text-xs text-[#AC9F92]">
-            Switch to another mark tab or clear the search filter.
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {visibleQuestions.map((q, idx) => (
-            <QuestionCard
-              key={q.id}
-              question={q}
-              displayIndex={idx + 1}
-              forceShowAnswer={globalShowAnswers}
-              onToggleBookmark={handleToggleBookmark}
-              onToggleCompleted={handleToggleCompleted}
-            />
-          ))}
-          {hasMore && (
-            <div ref={loadMoreRef} className="flex items-center justify-center gap-3 py-4">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((v) => v + PAGE_BATCH)}
-                className="rounded-xl border border-[#B79E7E] bg-[#FFFAF5] px-4 py-2 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB]"
-              >
-                Load More ({filteredQuestions.length - visibleQuestions.length} remaining)
-              </button>
-              <button
-                type="button"
-                onClick={() => setVisibleCount(filteredQuestions.length)}
-                className="rounded-xl bg-[#302424] px-4 py-2 text-xs font-semibold text-[#FCF4EE] hover:bg-[#433333]"
-              >
-                Show All ({filteredQuestions.length})
-              </button>
             </div>
-          )}
-        </div>
-      )}
+          );
+        }
+
+        return (
+          <div className="space-y-5">
+            {/* Dynamic Unit Dashboard */}
+            <section className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-heading text-base font-bold text-[#302424]">
+                  Unit {chapter.unit_number} Dashboard
+                </h2>
+                <span className="text-xs font-medium text-[#433333]">
+                  Learning Progress: {unitCompletedCount} / {questions.length} completed (
+                  {questions.length > 0 ? Math.round((unitCompletedCount / questions.length) * 100) : 0}%)
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-3">
+                  <p className="text-[11px] font-semibold uppercase text-[#AC9F92]">Total Sections</p>
+                  <p className="mt-1 font-heading text-xl font-bold text-[#302424]">{sections.length}</p>
+                </div>
+                <div className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-3">
+                  <p className="text-[11px] font-semibold uppercase text-[#AC9F92]">Book Back Questions</p>
+                  <p className="mt-1 font-heading text-xl font-bold text-[#302424]">{unitBookBackCount}</p>
+                </div>
+                <div className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-3">
+                  <p className="text-[11px] font-semibold uppercase text-[#AC9F92]">Additional Questions</p>
+                  <p className="mt-1 font-heading text-xl font-bold text-[#302424]">{unitAdditionalCount}</p>
+                </div>
+                <div className="rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-3">
+                  <p className="text-[11px] font-semibold uppercase text-[#AC9F92]">Total Questions</p>
+                  <p className="mt-1 font-heading text-xl font-bold text-[#302424]">{questions.length}</p>
+                </div>
+              </div>
+
+              {/* Dynamic Mark Distribution Strip (1, 2, 3, 4, 5, 7 Marks) */}
+              <div className="flex flex-wrap items-center gap-2">
+                {[1, 2, 3, 4, 5, 7].map((m) => (
+                  <span
+                    key={m}
+                    className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-2.5 py-1 text-xs font-medium text-[#302424]"
+                  >
+                    {m}-Mark: <span className="font-bold">{chapter.counts_by_marks?.[String(m)] ?? 0}</span>
+                  </span>
+                ))}
+              </div>
+
+              {/* Actual Sections Directory for This Unit */}
+              {sections.length > 0 && (
+                <div>
+                  <h3 className="mb-2.5 font-heading text-xs font-bold uppercase tracking-wider text-[#433333]">
+                    Sections in Unit {chapter.unit_number} ({sections.length})
+                  </h3>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                    {sections.map((sec) => {
+                      const secQs = questions.filter((q) => q.section_key === sec.section_key);
+                      const secDone = secQs.filter((q) => q.is_completed).length;
+                      return (
+                        <Link
+                          key={sec.section_key}
+                          to={`/unit/${chapter.unit_number}/section/${sec.section_key}`}
+                          className="group rounded-xl border border-[#E7DCCB] bg-[#FFFAF5] p-3.5 transition-colors hover:border-[#302424] hover:bg-[#F0EADA]/50"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="text-sm font-bold text-[#302424] group-hover:underline">
+                              {sec.section_order}. {sec.section_title}
+                            </p>
+                            <span className="shrink-0 rounded-md bg-[#E7DCCB] px-2 py-0.5 text-[11px] font-bold text-[#302424]">
+                              {sec.total_count}
+                            </span>
+                          </div>
+                          <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[#433333]">
+                            <span>Book Back: {sec.book_back_count}</span>
+                            <span>·</span>
+                            <span>Additional: {sec.additional_count}</span>
+                            {sec.pending_count > 0 && (
+                              <>
+                                <span>·</span>
+                                <span className="text-amber-800">{sec.pending_count} pending</span>
+                              </>
+                            )}
+                          </div>
+                          {sec.total_count > 0 && (
+                            <p className="mt-1 text-[11px] font-medium text-[#AC9F92]">
+                              {secDone} / {sec.total_count} completed
+                            </p>
+                          )}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </section>
+
+            {/* Mark Category Explorer (Preserved) */}
+            <section className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-4">
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist">
+                  {MARK_TABS.map((tab) => {
+                    const count = chapter.counts_by_marks?.[String(tab.marks)] ?? 0;
+                    const isActive = activeMarks === tab.marks;
+                    return (
+                      <button
+                        key={tab.marks}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => {
+                          setActiveMarks(tab.marks);
+                          setSourceFilter('ALL');
+                        }}
+                        className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+                          isActive
+                            ? 'bg-[#302424] text-[#FCF4EE]'
+                            : 'border border-[#E7DCCB] bg-[#FFFAF5] text-[#302424] hover:bg-[#E7DCCB]'
+                        }`}
+                      >
+                        <span>{tab.label}</span>
+                        <span
+                          className={`rounded-md px-1.5 py-0.5 text-xs ${
+                            isActive ? 'bg-[#B79E7E] text-[#302424]' : 'bg-[#E7DCCB] text-[#302424]'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Search within chapter & Show/Hide All */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="relative flex-1 sm:w-56 sm:flex-none">
+                    <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#AC9F92]" />
+                    <input
+                      type="text"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      placeholder="Search in this unit..."
+                      className="w-full rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] py-1.5 pl-8 pr-3 text-xs text-[#302424] placeholder-[#AC9F92] focus:border-[#B79E7E] focus:outline-none"
+                    />
+                  </div>
+
+                  {sourceGroups.length > 1 && (
+                    <select
+                      value={sourceFilter}
+                      onChange={(e) => setSourceFilter(e.target.value)}
+                      className="rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-2.5 py-1.5 text-xs font-medium text-[#302424] focus:outline-none"
+                    >
+                      <option value="ALL">All Sources</option>
+                      {sourceGroups.map((g) => (
+                        <option key={g} value={g}>
+                          {g}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setGlobalShowAnswers((prev) => (prev === false ? true : false))}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7DCCB] bg-[#FFFAF5] px-3 py-1.5 text-xs font-medium text-[#302424] hover:bg-[#E7DCCB]"
+                  >
+                    {globalShowAnswers === false ? (
+                      <>
+                        <Eye className="h-3.5 w-3.5" /> Show All Answers
+                      </>
+                    ) : (
+                      <>
+                        <EyeOff className="h-3.5 w-3.5" /> Hide All Answers
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* Questions List */}
+            {filteredQuestions.length === 0 ? (
+              <div className="rounded-xl border border-[#E7DCCB] bg-[#FCF4EE] p-8 text-center">
+                <p className="text-sm font-medium text-[#302424]">
+                  No {activeMarks}-mark questions match your current filter in Unit {chapter.unit_number}.
+                </p>
+                <p className="mt-1 text-xs text-[#AC9F92]">
+                  Switch to another mark tab or clear the search filter.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {visibleQuestions.map((q, idx) => (
+                  <QuestionCard
+                    key={q.id}
+                    question={q}
+                    displayIndex={idx + 1}
+                    forceShowAnswer={globalShowAnswers}
+                    onToggleBookmark={handleToggleBookmark}
+                    onToggleCompleted={handleToggleCompleted}
+                  />
+                ))}
+                {hasMore && (
+                  <div ref={loadMoreRef} className="flex items-center justify-center gap-3 py-4">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((v) => v + PAGE_BATCH)}
+                      className="rounded-xl border border-[#B79E7E] bg-[#FFFAF5] px-4 py-2 text-xs font-semibold text-[#302424] hover:bg-[#E7DCCB]"
+                    >
+                      Load More ({filteredQuestions.length - visibleQuestions.length} remaining)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(filteredQuestions.length)}
+                      className="rounded-xl bg-[#302424] px-4 py-2 text-xs font-semibold text-[#FCF4EE] hover:bg-[#433333]"
+                    >
+                      Show All ({filteredQuestions.length})
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 }
