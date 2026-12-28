@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session, joinedload
 from ..core.cache import cache_get, cache_set
 from ..core.database import get_db
 from ..core.security import get_optional_user
+from ..services.seed import ensure_v2_synced_once
 from ..models.tables import (
     Answer,
     Bookmark,
@@ -77,6 +78,7 @@ def list_subjects_and_chapters(
     db: Session = Depends(get_db),
     user: Optional[Profile] = Depends(get_optional_user),
 ):
+    ensure_v2_synced_once(db)
     base_data = cache_get("curriculum:subjects_base", max_age_seconds=120.0)
     if base_data is None:
         subjects = db.query(Subject).order_by(Subject.display_order).all()
@@ -222,6 +224,7 @@ def get_chapter_detail(
     db: Session = Depends(get_db),
     user: Optional[Profile] = Depends(get_optional_user),
 ):
+    ensure_v2_synced_once(db)
     ch = db.query(Chapter).filter(Chapter.unit_number == unit_number).first()
     if not ch:
         raise HTTPException(status_code=404, detail=f"Unit {unit_number} not found")
@@ -340,6 +343,7 @@ def get_chapter_questions(
     db: Session = Depends(get_db),
     user: Optional[Profile] = Depends(get_optional_user),
 ):
+    ensure_v2_synced_once(db)
     is_default_query = (
         marks is None
         and not (q and q.strip())
@@ -462,6 +466,7 @@ def global_search(
     db: Session = Depends(get_db),
     user: Optional[Profile] = Depends(get_optional_user),
 ):
+    ensure_v2_synced_once(db)
     raw = q.strip()
     term = f"%{raw}%"
     subjects = db.query(Subject).all()

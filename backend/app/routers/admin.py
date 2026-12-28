@@ -57,6 +57,7 @@ from ..services.onboarding_seed import (
     normalize_school_name,
 )
 from ..services.pdf_extractor import extract_questions_from_pdf
+from ..services.seed import ensure_v2_synced_once
 from .curriculum import _serialize_question
 from .onboarding import serialize_school
 
@@ -73,6 +74,7 @@ def get_admin_analytics(
     _admin: Profile = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
+    ensure_v2_synced_once(db)
     total_students = db.query(func.count(Profile.id)).filter(Profile.role == "student").scalar() or 0
     week_ago = utcnow() - timedelta(days=7)
     active_students = (
@@ -174,6 +176,7 @@ def admin_question_counts(
     _admin: Profile = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
+    ensure_v2_synced_once(db)
     subj_map = {s.id: s for s in db.query(Subject).all()}
     chapters = db.query(Chapter).order_by(Chapter.unit_number).all()
     rows = (
@@ -269,6 +272,7 @@ def admin_detect_duplicates(
     _admin: Profile = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
+    ensure_v2_synced_once(db)
     chap_map = {c.id: c for c in db.query(Chapter).all()}
     query = db.query(Question).filter(Question.status != "archived")
     if chapter_id:

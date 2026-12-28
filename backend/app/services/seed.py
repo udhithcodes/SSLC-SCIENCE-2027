@@ -1,10 +1,11 @@
 import json
 from pathlib import Path
 import re
+import threading
 from typing import Any, Dict, List, Optional, Tuple
-from sqlalchemy import func, text
+from sqlalchemy import func, insert, text
 from sqlalchemy.engine import Engine
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session
 
 from ..core.cache import cache_invalidate
 from ..core.config import BACKEND_DIR, REPO_ROOT
@@ -206,11 +207,33 @@ def ensure_two_source_schema(engine: Engine) -> None:
             conn.execute(text("CREATE INDEX IF NOT EXISTS idx_questions_chapter_section_source ON questions(chapter_id, section_key, source_type, section_order)"))
 
 
+_V2_SYNC_LOCK = threading.Lock()
+_V2_SYNC_DONE = False
+
+
+def ensure_v2_synced_once(db: Session) -> None:
+    """Fast thread-safe lazy sync so auth routes never block on data backfill."""
+    global _V2_SYNC_DONE
+    if _V2_SYNC_DONE:
+        return
+    with _V2_SYNC_LOCK:
+        if _V2_SYNC_DONE:
+            return
+        bind = db.get_bind()
+        ensure_two_source_schema(bind)
+        marker = db.query(PdfUpload).filter(PdfUpload.filename == TWO_SOURCE_SYNC_MARKER).first()
+        if marker and marker.status == "reviewed":
+            _V2_SYNC_DONE = True
+            return
+        sync_two_source_dataset(db)
+        _V2_SYNC_DONE = True
+
+
 def sync_two_source_dataset(db: Session) -> Dict[str, int]:
     """
-    In-place sync of all 23 units from updated extracted JSONs.
-    Matches existing questions by normalized text so Question IDs, StudentProgress,
-    Bookmarks, and ExamQuestion history are strictly preserved.
+    Batched in-place sync of all 23 units from updated extracted JSONs.
+    Executes via bulk batch updates/inserts (~10 queries total even on remote Neon)
+    while strictly preserving Question IDs, StudentProgress, Bookmarks, and ExamQuestion history.
     """
     marker = db.query(PdfUpload).filter(PdfUpload.filename == TWO_SOURCE_SYNC_MARKER).first()
     if marker and marker.status == "reviewed":
@@ -234,10 +257,29 @@ def sync_two_source_dataset(db: Session) -> Dict[str, int]:
     for qid, in db.query(ExamQuestion.question_id).all():
         referenced_ids.add(qid)
 
-    updated_cnt = 0
-    inserted_cnt = 0
-    archived_cnt = 0
-    deleted_cnt = 0
+    # Load ALL existing questions and answer IDs in 2 queries (not 23!)
+    all_existing = db.query(
+        Question.id,
+        Question.chapter_id,
+        Question.question_text,
+        Question.diagrams_json,
+    ).all()
+    existing_by_chap: Dict[str, List[Tuple[str, str, Any]]] = {}
+    for qid, cid, qtxt, diags in all_existing:
+        existing_by_chap.setdefault(cid, []).append((qid, qtxt, diags))
+
+    ans_id_by_qid: Dict[str, str] = {
+        qid: aid for aid, qid in db.query(Answer.id, Answer.question_id).all()
+    }
+
+    q_updates: List[Dict[str, Any]] = []
+    a_updates: List[Dict[str, Any]] = []
+    q_inserts: List[Dict[str, Any]] = []
+    a_inserts: List[Dict[str, Any]] = []
+    archive_ids: List[str] = []
+    delete_ids: List[str] = []
+
+    now_ts = utcnow()
 
     for json_file in sorted(extracted_dir.glob("unit_*.json")):
         try:
@@ -263,6 +305,7 @@ def sync_two_source_dataset(db: Session) -> Dict[str, int]:
             upload_rec = upload_map.get(pdf_filename)
             if upload_rec is None:
                 upload_rec = PdfUpload(
+                    id=new_uuid(),
                     filename=pdf_filename,
                     storage_path=f"pdf/{pdf_filename}",
                     subject_id=ch.subject_id,
@@ -271,27 +314,19 @@ def sync_two_source_dataset(db: Session) -> Dict[str, int]:
                     pending_count=0,
                 )
                 db.add(upload_rec)
-                db.flush()
                 upload_map[pdf_filename] = upload_rec
 
-        existing_qs = (
-            db.query(Question)
-            .options(joinedload(Question.answer))
-            .filter(Question.chapter_id == ch.id)
-            .all()
-        )
-        by_norm: Dict[str, List[Question]] = {}
-        by_short: Dict[str, List[Question]] = {}
-        for eq in existing_qs:
-            n = _norm_qtext(eq.question_text)
+        chap_existing = existing_by_chap.get(ch.id, [])
+        by_norm: Dict[str, List[Tuple[str, Any]]] = {}
+        by_short: Dict[str, List[Tuple[str, Any]]] = {}
+        for eq_id, eq_txt, eq_diags in chap_existing:
+            n = _norm_qtext(eq_txt)
             if n:
-                by_norm.setdefault(n[:90], []).append(eq)
-                by_short.setdefault(n[:45], []).append(eq)
+                by_norm.setdefault(n[:90], []).append((eq_id, eq_diags))
+                by_short.setdefault(n[:45], []).append((eq_id, eq_diags))
 
         matched_ids: set[str] = set()
         mark_counters: Dict[int, int] = {m: 0 for m in VALID_MARKS}
-        new_q_batch: List[Question] = []
-        new_a_batch: List[Answer] = []
 
         for raw_q in data.get("questions") or []:
             qtext = (raw_q.get("question_text") or "").strip()
@@ -330,136 +365,293 @@ def sync_two_source_dataset(db: Session) -> Dict[str, int]:
                     )
 
             mp = raw_q.get("match_pairs") or {}
+            ans_matches = mp.get("answers", []) if isinstance(mp, dict) else []
             q_pdf = (raw_q.get("pdf_filename") or pdf_filename or "")[:255]
+            orig_num = str(raw_q.get("original_number") or mark_counters[marks])[:32]
+            src_group = raw_q.get("source_group", "Textbook Evaluation")
+            src_sec = (raw_q.get("source_section", "") or "")[:255]
+            qtype = raw_q.get("question_type", "short_answer")
+            opts = raw_q.get("options") or []
+            in_ut = bool(raw_q.get("in_unit_test", False))
+            rev_note = raw_q.get("review_note", "")
+            pdf_pg = raw_q.get("pdf_page")
+            expl = raw_q.get("explanation", "")
 
-            # Find existing match not yet claimed
             n = _norm_qtext(qtext)
-            candidate: Optional[Question] = None
+            cand_id: Optional[str] = None
+            cand_diags: Any = []
             for pool in (by_norm.get(n[:90], []), by_short.get(n[:45], [])):
-                for item in pool:
-                    if item.id not in matched_ids:
-                        # Prefer same source_type or same marks when ambiguous
-                        candidate = item
+                for item_id, item_diags in pool:
+                    if item_id not in matched_ids:
+                        cand_id = item_id
+                        cand_diags = item_diags
                         break
-                if candidate:
+                if cand_id:
                     break
 
-            if candidate is not None:
-                matched_ids.add(candidate.id)
-                candidate.question_number = mark_counters[marks]
-                candidate.original_number = str(raw_q.get("original_number") or mark_counters[marks])[:32]
-                candidate.marks = marks
-                candidate.question_type = raw_q.get("question_type", "short_answer")
-                candidate.source_type = src_type
-                candidate.source_group = raw_q.get("source_group", "Textbook Evaluation")
-                candidate.source_section = (raw_q.get("source_section", "") or "")[:255]
-                candidate.section_key = sec_key[:80]
-                candidate.section_title = sec_title[:180]
-                candidate.section_order = sec_order
-                candidate.question_text = qtext
-                candidate.options_json = raw_q.get("options") or []
-                candidate.match_pairs_json = mp
-                if diagrams:
-                    candidate.diagrams_json = diagrams
-                candidate.status = status_val
-                candidate.mark_confidence = conf
-                candidate.needs_mark_verification = needs_ver
-                candidate.in_unit_test = bool(raw_q.get("in_unit_test", False))
-                candidate.review_note = raw_q.get("review_note", "")
-                candidate.pdf_filename = q_pdf
-                candidate.pdf_page = raw_q.get("pdf_page")
-                candidate.updated_at = utcnow()
-                if candidate.answer is None:
-                    candidate.answer = Answer(id=new_uuid(), question_id=candidate.id)
-                    db.add(candidate.answer)
-                candidate.answer.answer_text = atext
-                candidate.answer.correct_option = copt
-                candidate.answer.explanation = raw_q.get("explanation", "")
-                candidate.answer.match_answers_json = mp.get("answers", []) if isinstance(mp, dict) else []
-                candidate.answer.updated_at = utcnow()
-                updated_cnt += 1
+            if cand_id is not None:
+                matched_ids.add(cand_id)
+                final_diags = diagrams if diagrams else (cand_diags or [])
+                q_updates.append(
+                    {
+                        "id": cand_id,
+                        "question_number": mark_counters[marks],
+                        "original_number": orig_num,
+                        "marks": marks,
+                        "question_type": qtype,
+                        "source_type": src_type,
+                        "source_group": src_group,
+                        "source_section": src_sec,
+                        "section_key": sec_key[:80],
+                        "section_title": sec_title[:180],
+                        "section_order": sec_order,
+                        "question_text": qtext,
+                        "options_json": opts,
+                        "match_pairs_json": mp,
+                        "diagrams_json": final_diags,
+                        "status": status_val,
+                        "mark_confidence": conf,
+                        "needs_mark_verification": needs_ver,
+                        "in_unit_test": in_ut,
+                        "review_note": rev_note,
+                        "pdf_filename": q_pdf,
+                        "pdf_page": pdf_pg,
+                        "updated_at": now_ts,
+                    }
+                )
+                if cand_id in ans_id_by_qid:
+                    a_updates.append(
+                        {
+                            "id": ans_id_by_qid[cand_id],
+                            "answer_text": atext,
+                            "correct_option": copt,
+                            "explanation": expl,
+                            "match_answers_json": ans_matches,
+                            "updated_at": now_ts,
+                        }
+                    )
+                else:
+                    a_inserts.append(
+                        {
+                            "id": new_uuid(),
+                            "question_id": cand_id,
+                            "answer_text": atext,
+                            "correct_option": copt,
+                            "explanation": expl,
+                            "match_answers_json": ans_matches,
+                            "diagrams_json": [],
+                            "created_at": now_ts,
+                            "updated_at": now_ts,
+                        }
+                    )
             else:
                 qid = new_uuid()
-                new_q_batch.append(
-                    Question(
-                        id=qid,
-                        subject_id=ch.subject_id,
-                        chapter_id=ch.id,
-                        pdf_upload_id=upload_rec.id if upload_rec else None,
-                        question_number=mark_counters[marks],
-                        original_number=str(raw_q.get("original_number") or mark_counters[marks])[:32],
-                        marks=marks,
-                        question_type=raw_q.get("question_type", "short_answer"),
-                        source_type=src_type,
-                        source_group=raw_q.get("source_group", "Textbook Evaluation"),
-                        source_section=(raw_q.get("source_section", "") or "")[:255],
-                        section_key=sec_key[:80],
-                        section_title=sec_title[:180],
-                        section_order=sec_order,
-                        question_text=qtext,
-                        options_json=raw_q.get("options") or [],
-                        match_pairs_json=mp,
-                        diagrams_json=diagrams,
-                        status=status_val,
-                        mark_confidence=conf,
-                        needs_mark_verification=needs_ver,
-                        in_unit_test=bool(raw_q.get("in_unit_test", False)),
-                        review_note=raw_q.get("review_note", ""),
-                        pdf_filename=q_pdf,
-                        pdf_page=raw_q.get("pdf_page"),
-                    )
+                q_inserts.append(
+                    {
+                        "id": qid,
+                        "subject_id": ch.subject_id,
+                        "chapter_id": ch.id,
+                        "pdf_upload_id": upload_rec.id if upload_rec else None,
+                        "question_number": mark_counters[marks],
+                        "original_number": orig_num,
+                        "marks": marks,
+                        "question_type": qtype,
+                        "source_type": src_type,
+                        "source_group": src_group,
+                        "source_section": src_sec,
+                        "section_key": sec_key[:80],
+                        "section_title": sec_title[:180],
+                        "section_order": sec_order,
+                        "question_text": qtext,
+                        "options_json": opts,
+                        "match_pairs_json": mp,
+                        "diagrams_json": diagrams,
+                        "status": status_val,
+                        "mark_confidence": conf,
+                        "needs_mark_verification": needs_ver,
+                        "in_unit_test": in_ut,
+                        "review_note": rev_note,
+                        "pdf_filename": q_pdf,
+                        "pdf_page": pdf_pg,
+                        "created_at": now_ts,
+                        "updated_at": now_ts,
+                    }
                 )
-                new_a_batch.append(
-                    Answer(
-                        id=new_uuid(),
-                        question_id=qid,
-                        answer_text=atext,
-                        correct_option=copt,
-                        explanation=raw_q.get("explanation", ""),
-                        match_answers_json=mp.get("answers", []) if isinstance(mp, dict) else [],
-                        diagrams_json=[],
-                    )
+                a_inserts.append(
+                    {
+                        "id": new_uuid(),
+                        "question_id": qid,
+                        "answer_text": atext,
+                        "correct_option": copt,
+                        "explanation": expl,
+                        "match_answers_json": ans_matches,
+                        "diagrams_json": [],
+                        "created_at": now_ts,
+                        "updated_at": now_ts,
+                    }
                 )
-                inserted_cnt += 1
 
-        if new_q_batch:
-            db.add_all(new_q_batch)
-            db.flush()
-            db.add_all(new_a_batch)
-
-        # Clean up unreferenced old OCR fragments; archive referenced stale fragments
-        for eq in existing_qs:
-            if eq.id not in matched_ids:
-                if eq.id in referenced_ids:
-                    eq.status = "archived"
-                    eq.updated_at = utcnow()
-                    archived_cnt += 1
+        for eq_id, _eq_txt, _eq_diags in chap_existing:
+            if eq_id not in matched_ids:
+                if eq_id in referenced_ids:
+                    archive_ids.append(eq_id)
                 else:
-                    db.delete(eq)
-                    deleted_cnt += 1
+                    delete_ids.append(eq_id)
+
+    db.flush()  # Persist any new PdfUpload / Chapter notes_json first
+
+    dialect_name = db.get_bind().dialect.name
+    if dialect_name != "sqlite":
+        from psycopg2.extras import execute_values
+
+        raw_fairy = db.connection().connection
+        raw_conn = getattr(raw_fairy, "dbapi_connection", raw_fairy)
+        with raw_conn.cursor() as cur:
+            if q_updates:
+                q_tuples = [
+                    (
+                        r["id"],
+                        r["question_number"],
+                        r["original_number"],
+                        r["marks"],
+                        r["question_type"],
+                        r["source_type"],
+                        r["source_group"],
+                        r["source_section"],
+                        r["section_key"],
+                        r["section_title"],
+                        r["section_order"],
+                        r["question_text"],
+                        json.dumps(r["options_json"]),
+                        json.dumps(r["match_pairs_json"]),
+                        json.dumps(r["diagrams_json"]),
+                        r["status"],
+                        r["mark_confidence"],
+                        r["needs_mark_verification"],
+                        r["in_unit_test"],
+                        r["review_note"],
+                        r["pdf_filename"],
+                        r["pdf_page"],
+                        r["updated_at"],
+                    )
+                    for r in q_updates
+                ]
+                execute_values(
+                    cur,
+                    """
+                    UPDATE questions AS q SET
+                        question_number = v.question_number,
+                        original_number = v.original_number,
+                        marks = v.marks,
+                        question_type = v.question_type,
+                        source_type = v.source_type,
+                        source_group = v.source_group,
+                        source_section = v.source_section,
+                        section_key = v.section_key,
+                        section_title = v.section_title,
+                        section_order = v.section_order,
+                        question_text = v.question_text,
+                        options_json = v.options_json::jsonb,
+                        match_pairs_json = v.match_pairs_json::jsonb,
+                        diagrams_json = v.diagrams_json::jsonb,
+                        status = v.status,
+                        mark_confidence = v.mark_confidence,
+                        needs_mark_verification = v.needs_mark_verification,
+                        in_unit_test = v.in_unit_test,
+                        review_note = v.review_note,
+                        pdf_filename = v.pdf_filename,
+                        pdf_page = v.pdf_page,
+                        updated_at = v.updated_at
+                    FROM (VALUES %s) AS v(
+                        id, question_number, original_number, marks, question_type,
+                        source_type, source_group, source_section, section_key,
+                        section_title, section_order, question_text, options_json,
+                        match_pairs_json, diagrams_json, status, mark_confidence,
+                        needs_mark_verification, in_unit_test, review_note,
+                        pdf_filename, pdf_page, updated_at
+                    )
+                    WHERE q.id = v.id::uuid
+                    """,
+                    q_tuples,
+                    template="(%s::uuid, %s::int, %s, %s::int, %s, %s, %s, %s, %s, %s, %s::int, %s, %s, %s, %s, %s, %s, %s::boolean, %s::boolean, %s, %s, %s::int, %s::timestamptz)",
+                    page_size=600,
+                )
+
+            if a_updates:
+                a_tuples = [
+                    (
+                        r["id"],
+                        r["answer_text"],
+                        r["correct_option"],
+                        r["explanation"],
+                        json.dumps(r["match_answers_json"]),
+                        r["updated_at"],
+                    )
+                    for r in a_updates
+                ]
+                execute_values(
+                    cur,
+                    """
+                    UPDATE answers AS a SET
+                        answer_text = v.answer_text,
+                        correct_option = v.correct_option,
+                        explanation = v.explanation,
+                        match_answers_json = v.match_answers_json::jsonb,
+                        updated_at = v.updated_at
+                    FROM (VALUES %s) AS v(
+                        id, answer_text, correct_option, explanation, match_answers_json, updated_at
+                    )
+                    WHERE a.id = v.id::uuid
+                    """,
+                    a_tuples,
+                    template="(%s::uuid, %s, %s, %s, %s, %s::timestamptz)",
+                    page_size=600,
+                )
+    else:
+        if q_updates:
+            db.bulk_update_mappings(Question, q_updates)
+        if a_updates:
+            db.bulk_update_mappings(Answer, a_updates)
+
+    # Batch inserts using SQLAlchemy Core insert (insertmanyvalues on Postgres!)
+    for i in range(0, len(q_inserts), 500):
+        db.execute(insert(Question), q_inserts[i : i + 500])
+    for i in range(0, len(a_inserts), 500):
+        db.execute(insert(Answer), a_inserts[i : i + 500])
+
+    # Batch archives & deletes
+    for i in range(0, len(archive_ids), 500):
+        db.query(Question).filter(Question.id.in_(archive_ids[i : i + 500])).update(
+            {Question.status: "archived", Question.updated_at: now_ts},
+            synchronize_session=False,
+        )
+    for i in range(0, len(delete_ids), 500):
+        db.query(Question).filter(Question.id.in_(delete_ids[i : i + 500])).delete(
+            synchronize_session=False,
+        )
 
     if marker is None:
         marker = PdfUpload(
             filename=TWO_SOURCE_SYNC_MARKER,
             storage_path="system/two_source_v2_sync",
             status="reviewed",
-            extracted_count=updated_cnt + inserted_cnt,
+            extracted_count=len(q_updates) + len(q_inserts),
             pending_count=0,
         )
         db.add(marker)
     else:
         marker.status = "reviewed"
-        marker.extracted_count = updated_cnt + inserted_cnt
-        marker.updated_at = utcnow()
+        marker.extracted_count = len(q_updates) + len(q_inserts)
+        marker.updated_at = now_ts
 
     db.commit()
     cache_invalidate("curriculum:")
     return {
         "synced": 23,
-        "updated": updated_cnt,
-        "inserted": inserted_cnt,
-        "archived": archived_cnt,
-        "deleted": deleted_cnt,
+        "updated": len(q_updates),
+        "inserted": len(q_inserts),
+        "archived": len(archive_ids),
+        "deleted": len(delete_ids),
     }
 
 

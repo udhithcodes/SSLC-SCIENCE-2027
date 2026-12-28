@@ -33,6 +33,7 @@ from ..schemas.schemas import (
     SubjectProgressOut,
 )
 from .curriculum import _serialize_question
+from ..services.seed import ensure_v2_synced_once
 
 router = APIRouter(prefix="/api", tags=["learning"])
 
@@ -266,6 +267,7 @@ def get_student_dashboard(
     user: Profile = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    ensure_v2_synced_once(db)
     progress = _compute_progress(db, user.id)
     subjects = {s.id: s for s in db.query(Subject).all()}
     chapters = {c.id: c for c in db.query(Chapter).all()}

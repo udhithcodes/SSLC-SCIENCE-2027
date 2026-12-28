@@ -37,7 +37,10 @@ async function performFetch<T>(path: string, options: RequestInit): Promise<T> {
   }
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 20000);
+  const timeoutId = setTimeout(
+    () => controller.abort(new Error('Server timed out while waking up. Please try again in a few seconds.')),
+    45000,
+  );
 
   try {
     const resp = await fetch(`${API_BASE}${path}`, {
@@ -62,6 +65,15 @@ async function performFetch<T>(path: string, options: RequestInit): Promise<T> {
       return (await resp.text()) as unknown as T;
     }
     return (await resp.json()) as T;
+  } catch (err: any) {
+    if (
+      err?.name === 'AbortError' ||
+      (typeof err === 'string' && err.toLowerCase().includes('abort')) ||
+      (err?.message && err.message.toLowerCase().includes('signal is aborted'))
+    ) {
+      throw new Error('Connection timed out while the server was warming up. Please click Continue with Google again.');
+    }
+    throw err;
   } finally {
     clearTimeout(timeoutId);
   }
